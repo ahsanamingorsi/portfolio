@@ -2,7 +2,8 @@
 // Originals are never renamed, moved or overwritten.
 // Run: npm run images
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const SRC = 'public/source/images';
@@ -32,15 +33,17 @@ for (const [file, slug, widths, crop] of jobs) {
   }
 }
 
-// Favicons and touch icons: the AAG mark (viewfinder + signal pulse) on
-// Petrol Obsidian, matching src/components/ui/Logo.tsx exactly.
+// The AAG mark, shared with src/components/ui/Logo.tsx.
+const mark = JSON.parse(await readFile('src/data/logo-mark.json', 'utf8'));
+/** The mark placed in an SVG at a given position and width. */
+const placedMark = (x, y, width, fill) =>
+  `<path transform="translate(${x} ${y}) scale(${width / mark.width})" d="${mark.path}" fill="${fill}"/>`;
+
+// Favicons and touch icons: white mark on an Electric Cobalt rounded square.
 const markSvg = `
-  <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <rect width="100" height="100" fill="#172B29"/>
-    <path d="M10,32 V10 H32 M68,10 H90 V32 M90,68 V90 H68 M32,90 H10 V68"
-      stroke="#D9D9C9" stroke-width="7" stroke-linecap="square" fill="none"/>
-    <path d="M18,52 H34 L44,26 L56,74 L66,52 H82"
-      stroke="#C4D65E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <rect width="512" height="512" rx="96" fill="#315EFB"/>
+    ${placedMark(76, (512 - (360 * mark.height) / mark.width) / 2, 360, '#FFFFFF')}
   </svg>`;
 await mkdir('public/icons', { recursive: true });
 for (const size of [32, 180, 192, 512]) {
@@ -49,6 +52,23 @@ for (const size of [32, 180, 192, 512]) {
 console.log('icons written to public/icons');
 
 // Open Graph card: brand background, the mark, name, headline and the portrait.
+// It needs Space Grotesk (OFL, not committed): download SpaceGrotesk[wght].ttf
+// from github.com/google/fonts and save it as the path below.
+const FONT = 'scripts/fonts/SpaceGrotesk.ttf';
+if (!existsSync(FONT)) {
+  console.warn(`${FONT} is missing: public/og-image.png was left unchanged`);
+  process.exit(0);
+}
+/** One line of Space Grotesk as a transparent PNG layer. */
+const line = async (text, left, top, size, weight, color) => ({
+  input: await sharp({
+    text: {
+      text: `<span foreground="${color}">${text}</span>`,
+      font: `Space Grotesk ${weight} ${size}`, fontfile: FONT, rgba: true, dpi: 72,
+    },
+  }).png().toBuffer(),
+  left, top,
+});
 const profile = await sharp(path.join(SRC, 'Profile img.png'))
   .resize({ width: 520, height: 630, fit: 'cover', position: 'top' })
   .png()
@@ -56,27 +76,26 @@ const profile = await sharp(path.join(SRC, 'Profile img.png'))
 const profileB64 = profile.toString('base64');
 const ogSvg = `
   <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="630" fill="#172B29"/>
+    <rect width="1200" height="630" fill="#101827"/>
     <defs>
       <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-        <path d="M48 0H0V48" fill="none" stroke="#D9D9C9" stroke-opacity="0.08"/>
+        <path d="M48 0H0V48" fill="none" stroke="#F4F7FF" stroke-opacity="0.08"/>
       </pattern>
       <clipPath id="clip"><rect x="680" y="0" width="520" height="630" rx="4"/></clipPath>
     </defs>
     <rect width="1200" height="630" fill="url(#grid)"/>
     <image href="data:image/png;base64,${profileB64}" x="680" y="0" width="520" height="630" clip-path="url(#clip)"/>
-    <path d="M700,40 V10 H730 M700,590 V620 H730" stroke="#C4D65E" stroke-width="4" fill="none"/>
-    <g transform="translate(64,64)">
-      <path d="M0,44 V0 H44 M88,0 H132 V44 M132,88 V132 H88 M44,132 H0 V88"
-        stroke="#D9D9C9" stroke-width="9" stroke-linecap="square" fill="none"/>
-      <path d="M22,66 H44 L58,32 L74,100 L88,66 H110"
-        stroke="#C4D65E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    </g>
-    <text x="64" y="320" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#D9D9C9" letter-spacing="-2">AHSAN AMIN</text>
-    <text x="64" y="404" font-family="Arial, sans-serif" font-size="76" font-weight="800" fill="#D9D9C9" letter-spacing="-2">GORSI</text>
-    <text x="64" y="460" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#C4D65E">Building Digital Products.</text>
-    <text x="64" y="498" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#C4D65E">Engineering Ideas Into Reality.</text>
-    <text x="64" y="552" font-family="monospace" font-size="20" fill="#93A099">Developer. Creator. Entrepreneur.</text>
+    <path d="M700,40 V10 H730 M700,590 V620 H730" stroke="#65C7FF" stroke-width="4" fill="none"/>
+    ${placedMark(64, 64, 160, '#315EFB')}
   </svg>`;
-await sharp(Buffer.from(ogSvg)).png().toFile('public/og-image.png');
+await sharp(Buffer.from(ogSvg))
+  .composite([
+    await line('AHSAN AMIN', 64, 262, 76, 'Bold', '#F4F7FF'),
+    await line('GORSI', 64, 346, 76, 'Bold', '#F4F7FF'),
+    await line('Building Digital Products.', 64, 448, 32, 'Semi-Bold', '#65C7FF'),
+    await line('Engineering Ideas Into Reality.', 64, 492, 32, 'Semi-Bold', '#65C7FF'),
+    await line('Developer. Creator. Entrepreneur.', 64, 556, 22, 'Medium', '#8296B5'),
+  ])
+  .png()
+  .toFile('public/og-image.png');
 console.log('og-image.png regenerated');

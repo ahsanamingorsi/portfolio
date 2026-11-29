@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap footer__grid">
         <div>
-          <Logo height={34} />
+          <Logo height={44} />
           <p className="footer__tag">{personal.tagline}</p>
           <p className="footer__sub">{personal.supporting}</p>
         </div>

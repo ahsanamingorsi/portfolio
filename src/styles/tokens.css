@@ -1,32 +1,31 @@
 /*
- * AAG "UNTAMED SIGNAL" design tokens. Exactly four brand colours, used in a
- * fixed ratio: Petrol Obsidian ~65%, Stone Mist ~20%, Acid Mineral ~10%,
- * Oxide Ember ~5%. Dark is the default theme; light re-maps the same roles.
- * `--accent` (Acid Mineral) is the signature highlight; `--ember` (Oxide
- * Ember) is reserved for selective, sparing details.
+ * AAG "ELECTRIC COBALT" design tokens. Dark is the default theme; light
+ * re-maps the same roles. `--primary` (Electric Cobalt) is the identity colour
+ * for fills; `--accent` is for highlights and `--accent-text` for small text.
+ * Cobalt text on Midnight Navy and Sky text on Ice White both fail contrast,
+ * so keep text on `--accent-text`.
  */
 :root {
   /* Brand */
-  --bg: #172B29;
-  --bg-2: #1E3733;
-  --card: #1C332F;
-  --border: #2E4842;
-  --text: #D9D9C9;
-  --muted: #93A099;
-  --accent: #C4D65E;
-  --ember: #C56B4B;
+  --bg: #101827;                      /* Midnight Navy */
+  --bg-2: #151F33;
+  --card: #182338;
+  --border: #2A3A57;
+  --text: #F4F7FF;                    /* Ice White */
+  --muted: #8296B5;                   /* Steel Blue */
+  --primary: #315EFB;                 /* Electric Cobalt */
+  --primary-hover: #1937A8;           /* Deep Royal */
+  --accent: #65C7FF;                  /* Sky Accent */
 
   /* Derived roles */
-  --accent-text: var(--accent);       /* small accent text: passes contrast on --bg */
-  --on-accent: #172B29;               /* text sitting on an Acid Mineral fill */
-  --on-ember: #D9D9C9;                /* text sitting on an Oxide Ember fill */
-  --logo-plate: transparent;
-  --overlay: rgba(10, 19, 18, 0.82);
+  --accent-text: var(--accent);
+  --on-primary: #FFFFFF;
+  --overlay: rgba(8, 12, 20, 0.82);
   --shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.75);
-  --grid-line: rgba(217, 217, 201, 0.12);
+  --grid-line: rgba(130, 150, 181, 0.14);
 
   /* Type */
-  --font-head: 'Archivo', 'Inter', system-ui, sans-serif;
+  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -43,18 +42,16 @@
 }
 
 :root[data-theme='light'] {
-  --bg: #D9D9C9;
-  --bg-2: #CFCFBB;
-  --card: #F1F1E6;
-  --border: #BEBEA8;
-  --text: #172B29;
-  --muted: #51645E;
-  --accent-text: #5C6A1E;             /* Acid Mineral darkened for text contrast on light */
-  --on-accent: #172B29;
-  --on-ember: #F1F1E6;
-  --logo-plate: #172B29;
-  --overlay: rgba(23, 43, 41, 0.72);
-  --shadow: 0 20px 44px -28px rgba(23, 43, 41, 0.35);
-  --grid-line: rgba(23, 43, 41, 0.08);
+  --bg: #F4F7FF;
+  --bg-2: #E8EEFC;
+  --card: #FFFFFF;
+  --border: #D3DCEF;
+  --text: #101827;
+  --muted: #526583;                   /* Steel Blue darkened for text contrast */
+  --accent: #315EFB;
+  --accent-text: #1937A8;
+  --overlay: rgba(16, 24, 39, 0.72);
+  --shadow: 0 20px 44px -28px rgba(16, 24, 39, 0.35);
+  --grid-line: rgba(16, 24, 39, 0.08);
   color-scheme: light;
 }

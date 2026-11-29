@@ -62,7 +62,7 @@ export function Hero() {
             <span className="hero__tick hero__tick--tl" aria-hidden="true" />
             <span className="hero__tick hero__tick--br" aria-hidden="true" />
           </div>
-          <div className="hero__plate"><Logo height={26} /><span>{personal.tagline}</span></div>
+          <div className="hero__plate"><Logo height={28} /><span>{personal.tagline}</span></div>
         </div>
       </div>
 
