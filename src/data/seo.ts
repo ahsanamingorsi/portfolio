@@ -1,5 +1,5 @@
 export const homeSeo = {
-  title: 'Ahsan Amin Gorsi | Developer, Creator, Entrepreneur',
+  title: 'Ahsan Amin Gorsi | Software Developer and Founder',
   description:
-    'Ahsan Amin Gorsi (AAG) is a .NET developer, technology content creator and founder of Acadivo, based in Kotli, Azad Kashmir. Ideas into technology.',
+    'Ahsan Amin Gorsi is a software developer, BS Computer Science student and founder of Acadivo, building applications with .NET and web technologies.',
 };

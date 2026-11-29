@@ -1,57 +1,60 @@
 /*
- * AAG "ELECTRIC COBALT" design tokens. Dark is the default theme; light
- * re-maps the same roles. `--primary` (the logo blue) is the identity colour
- * for fills; `--accent` is for highlights and `--accent-text` for small text.
- * Cobalt text on Midnight Navy and Sky text on Ice White both fail contrast,
- * so keep text on `--accent-text`.
+ * Design tokens. Dark is the default theme; light re-maps the same roles.
+ * `--primary` is for fills (white text on it passes 4.5:1). Use
+ * `--accent-text` and `--cyan-text` for coloured text: the brand blue and
+ * cyan are too faint on some backgrounds.
  */
 :root {
-  /* Brand */
-  --bg: #101827;                      /* Midnight Navy */
-  --bg-2: #151F33;
-  --card: #182338;
-  --border: #2A3A57;
-  --text: #F4F7FF;                    /* Ice White */
-  --muted: #8296B5;                   /* Steel Blue */
-  --primary: #0142FD;                 /* the logo blue */
-  --primary-hover: #0134CC;           /* Cobalt, darker */
-  --accent: #65C7FF;                  /* Sky Accent */
+  --bg: #0B1220;
+  --bg-2: #111827;
+  --card: #131C2E;
+  --border: #223049;
+  --border-strong: #5C6C88;
+  --text: #F9FAFB;
+  --muted: #94A3B8;
 
-  /* Derived roles */
-  --accent-text: var(--accent);
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --accent: #3B82F6;                  /* Electric blue: rules, focus, highlights */
+  --cyan: #06B6D4;
+
+  --accent-text: #3B82F6;
+  --cyan-text: #06B6D4;
   --on-primary: #FFFFFF;
-  --overlay: rgba(8, 12, 20, 0.82);
-  --shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.75);
-  --grid-line: rgba(130, 150, 181, 0.14);
+  --overlay: rgba(5, 9, 17, 0.84);
+  --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  --grid-line: rgba(148, 163, 184, 0.1);
 
   /* Type */
-  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-head: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: var(--font-head);
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  /* Shape and rhythm: sharper, less rounded, more industrial. */
-  --radius: 6px;
-  --radius-sm: 4px;
-  --wrap: 1180px;
+  /* Shape and rhythm */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --wrap: 1160px;
   --gutter: clamp(1.1rem, 4vw, 2rem);
-  --header-h: 64px;
-  --section-y: clamp(3.25rem, 6vw, 5rem);
+  --header-h: 68px;
+  --section-y: clamp(3.5rem, 7vw, 6rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: #F4F7FF;
-  --bg-2: #E8EEFC;
+  --bg: #F8FAFC;
+  --bg-2: #F1F5F9;
   --card: #FFFFFF;
-  --border: #D3DCEF;
-  --text: #101827;
-  --muted: #526583;                   /* Steel Blue darkened for text contrast */
-  --accent: #0142FD;
-  --accent-text: #1937A8;
-  --overlay: rgba(16, 24, 39, 0.72);
-  --shadow: 0 20px 44px -28px rgba(16, 24, 39, 0.35);
-  --grid-line: rgba(16, 24, 39, 0.08);
+  --border: #DEE5EF;
+  --border-strong: #64748B;
+  --text: #0B1220;
+  --muted: #475569;
+  --accent: #2563EB;
+  --accent-text: #1D4ED8;
+  --cyan-text: #0E7490;
+  --overlay: rgba(11, 18, 32, 0.72);
+  --shadow: 0 24px 48px -30px rgba(15, 23, 42, 0.32);
+  --grid-line: rgba(15, 23, 42, 0.06);
   color-scheme: light;
 }

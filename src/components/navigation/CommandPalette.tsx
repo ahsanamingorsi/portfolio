@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { sections } from '../../data/navigation';
 import { personal } from '../../data/personal';
-import { projects } from '../../data/projects';
+import { projectPath, projects } from '../../data/projects';
 import { socialLinks } from '../../data/social-links';
 import type { IconName } from '../../data/types';
 import { copyText } from '../../lib/contact';
@@ -16,7 +16,7 @@ interface Props { open: boolean; onClose: () => void; onToggleTheme: () => void 
 
 const sectionIcons: Record<string, IconName> = {
   about: 'users', skills: 'code', projects: 'layout', experience: 'briefcase', achievements: 'award',
-  creator: 'video', gallery: 'image', services: 'wrench', resume: 'file', contact: 'mail',
+  resume: 'file', contact: 'mail',
 };
 
 export default function CommandPalette({ open, onClose, onToggleTheme }: Props) {
@@ -32,7 +32,7 @@ export default function CommandPalette({ open, onClose, onToggleTheme }: Props) 
       id: s.id, group: 'Go to', label: s.label, hint: `/${s.id}`, icon: sectionIcons[s.id], run: () => navigate(`/#${s.id}`),
     })),
     ...projects.map((p): Command => ({
-      id: `p-${p.slug}`, group: 'Projects', label: p.title, hint: 'Case study', icon: 'arrowRight', run: () => navigate(`/projects/${p.slug}`),
+      id: `p-${p.slug}`, group: 'Projects', label: p.title, hint: 'Project', icon: 'arrowRight', run: () => navigate(projectPath(p.slug)),
     })),
     { id: 'theme', group: 'Actions', label: 'Switch theme', hint: 'T', icon: 'sun', run: onToggleTheme },
     {

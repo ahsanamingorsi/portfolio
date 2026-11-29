@@ -1,18 +1,17 @@
 import { images } from './images';
+import type { EducationEntry } from './types';
 
 export const personal = {
   name: 'Ahsan Amin Gorsi',
-  shortName: 'Ahsan Amin',
-  brand: 'AAG',
-  tagline: 'Ideas into technology.',
-  supporting: 'Build. Create. Innovate.',
+  /** Professional label used in the hero and footer. */
+  role: 'Software Developer | Founder | BSCS Student',
+  headline: 'Building software that solves real problems.',
+  intro:
+    'I’m a Computer Science student, software developer and founder of Acadivo. I enjoy turning ideas into useful digital products and building applications using modern web technologies.',
   siteUrl: 'https://ahsanamingorsi.com',
   email: 'ahsanamingorsi@gmail.com',
-  phoneDisplay: '+92 349 5473628',
-  phoneE164: '+923495473628',
   whatsappUrl: 'https://wa.me/923495473628',
-  location: 'Khuiratta, Kotli, Azad Kashmir, Pakistan',
-  languages: ['Urdu', 'English'],
+  location: 'Kotli, AJK',
   cvPath: 'source/Resume/Ahsan Amin - Resume.pdf',
   cvFileName: 'Ahsan Amin - Resume.pdf',
 
@@ -26,41 +25,27 @@ export const personal = {
     label: 'Open to internships and collaborations',
   },
 
-  intro:
-    'Software developer, technology enthusiast, and aspiring entrepreneur focused on building useful digital products and solving real problems through technology.',
-
-  /** Verified highlights shown under the hero. */
-  highlights: [
-    { value: '2023 to 2027', label: 'BS Computer Science, University of Kotli' },
-    { value: 'Acadivo', label: 'Founder of an educational platform' },
-    { value: 'EIC 25', label: 'Recognition Award, 2025' },
-  ],
-
-  heroTech: ['C#', '.NET', 'ASP.NET MVC', 'SQL Server', 'JavaScript', 'TypeScript', 'Git'],
+  heroTech: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'Angular', 'JavaScript', 'Git'],
 
   about: {
-    image: images.workspace1,
-    // VERIFY: written from the CV, the old site and the brief. Check it reads as you.
+    image: images.galaPortrait,
     story: [
-      'I am from Khuiratta, a town in Kotli, Azad Kashmir. I studied science for my matric and then computer science at Allama Iqbal College Seri, before starting a BS in Computer Science at the University of Kotli in 2023.',
-      'Most of what I build is on the Microsoft stack: C#, ASP.NET MVC and SQL Server, with HTML, CSS and JavaScript on the front end. My focus is backend fundamentals and shipping projects that actually work, and I am now learning Angular and .NET Web API to build larger applications.',
-      'In 2025 I founded Acadivo, an educational platform where students and teachers share notes, slides, books and past papers. It is my main project and the one I am learning entrepreneurship through, one decision at a time.',
-      'Alongside code, I design. Since 2024 I have been a graphic designer for SOCTECH Society at the university, making posters, screen graphics and social visuals for events such as EIC 25 and E-Gala 2026. I also make technology content about programming, AI tools and what I am learning along the way.',
+      'I am a Computer Science student from Kotli, AJK, and I enjoy software development most when it turns an idea into something people can actually use.',
+      'Most of my work is built with .NET and web technologies: C#, ASP.NET MVC, ASP.NET Core Web API, Entity Framework Core and SQL Server on the back end, with HTML, CSS, JavaScript and Angular on the front end.',
+      'I like building products. Life OS, my planner for Windows and Android, is released on GitHub, AskPaperGen helps teachers format exam papers in the browser, and Monivo, a money manager for Android, is in development.',
+      'As an independent developer and founder, I started Acadivo in 2025: a platform for students and teachers to share study resources. I plan the product, design the interface and write the code. It is still an MVP in development.',
     ],
     facts: [
-      { label: 'Based in', value: 'Kotli, Azad Kashmir' },
-      { label: 'Studying', value: 'BS Computer Science, 2023 to 2027' },
+      { label: 'Based in', value: 'Kotli, AJK' },
       { label: 'Building', value: 'Acadivo' },
       { label: 'Main stack', value: 'C#, .NET, SQL Server' },
       { label: 'Languages', value: 'Urdu, English' },
     ],
-    milestones: [
-      { year: '2019', text: 'Matric in Science, Allama Iqbal College Seri' },
-      { year: '2021', text: 'Intermediate in Computer Science' },
-      { year: '2023', text: 'Started BSCS at the University of Kotli' },
-      { year: '2024', text: 'Joined SOCTECH Society as graphic designer' },
-      { year: '2025', text: 'Founded Acadivo. Recognised at EIC 25' },
-      { year: '2026', text: 'E-Gala 2026 and NaSCon 2026' },
-    ],
   },
+
+  education: [
+    { period: '2023–2027', title: 'BS Computer Science', organisation: 'University of Kotli, AJK' },
+    { period: '2021–2023', title: 'Intermediate in Computer Science', organisation: 'Allama Iqbal College Seri' },
+    { period: '2019–2021', title: 'Matric in Science', organisation: 'Allama Iqbal College Seri' },
+  ] satisfies EducationEntry[],
 } as const;

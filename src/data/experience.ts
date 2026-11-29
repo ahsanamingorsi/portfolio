@@ -1,56 +1,58 @@
-import type { TimelineEntry } from './types';
+import { images } from './images';
+import type { ExperienceEntry } from './types';
 
-export const experience: TimelineEntry[] = [
+/** Ongoing roles first, then events and projects from newest to oldest. */
+export const experience: ExperienceEntry[] = [
   {
-    kind: 'experience',
-    period: '2025 to present',
+    kind: 'Founder',
+    period: '2025 – present',
     title: 'Founder and Developer',
     organisation: 'Acadivo',
-    summary: 'Founded and built an educational platform for sharing academic materials.',
+    summary: 'Building an educational platform for sharing study resources.',
     points: [
       'Built the first version with ASP.NET MVC and C#.',
       'Implemented user profiles, file management and a points system.',
-      'Now developing the MVP on Angular, .NET Web API and SQL Server.',
+      'Now developing the MVP with Angular, ASP.NET Core Web API and SQL Server.',
     ],
   },
   {
-    kind: 'experience',
-    period: '2024 to present',
+    kind: 'Design',
+    period: '2024 – present',
     title: 'Graphic Designer',
     organisation: 'SOCTECH Society, University of Kotli',
+    summary: 'Posters, social media graphics and event visuals for university technology events such as EIC 25.',
+    points: ['Worked with event teams to create visual content.'],
+    image: images.eicGraphicsTeam,
+  },
+  {
+    kind: 'Design',
+    period: '2026',
+    title: 'Graphics and creative design',
+    organisation: 'Entrepreneurial Gala 2026',
+    summary: 'Contributed graphics and creative design work to the event.',
+  },
+  {
+    kind: 'Event',
+    period: '2026',
+    title: 'NaSCon 2026 hackathon',
+    organisation: 'NaSCon 2026',
+    summary: 'Took part in the hackathon, representing the University of Kotli.',
+  },
+  {
+    kind: 'Academic project',
+    period: '2026',
+    title: 'Mini Operating System Resource Monitor',
+    organisation: 'Academic project',
     summary:
-      'Designed posters, social media graphics and event visuals for university technology events such as EIC 25, working with the event teams.',
-  },
-  /*
-   * Creator experience (AI product video generation) is intentionally left out
-   * until the details are confirmed. Template:
-   * {
-   *   kind: 'experience', period: '', title: 'AI Product Video Creator',
-   *   organisation: '', summary: '',
-   * },
-   */
-];
-
-export const education: TimelineEntry[] = [
-  {
-    kind: 'education',
-    period: '2023 to 2027',
-    title: 'BS Computer Science',
-    organisation: 'University of Kotli, Azad Jammu and Kashmir',
-    summary: 'Focus on .NET development, software engineering, networking and information security.',
+      'A C# WinForms desktop simulator showing how an operating system manages CPU, memory and I/O resources and process states.',
+    link: { label: 'View code', url: 'https://github.com/ahsanamingorsi/MiniOSResourceMonitor' },
   },
   {
-    kind: 'education',
-    period: '2021 to 2023',
-    title: 'Intermediate in Computer Science',
-    organisation: 'Allama Iqbal College Seri',
-    summary: 'Fundamentals of programming, problem-solving and logical reasoning.',
-  },
-  {
-    kind: 'education',
-    period: '2019 to 2021',
-    title: 'Matric in Science',
-    organisation: 'Allama Iqbal College Seri',
-    summary: 'Science and mathematics.',
+    kind: 'Event',
+    period: '2024',
+    title: 'Media team member',
+    organisation: '2nd Startup and Entrepreneurship Conference (SEC 2024)',
+    summary: 'Part of the media team for the conference.',
+    image: images.secMediaTeam,
   },
 ];

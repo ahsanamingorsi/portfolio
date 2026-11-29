@@ -1,5 +1,6 @@
+import '@fontsource-variable/inter/wght.css';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import './styles/tokens.css';
 import './styles/base.css';
@@ -8,4 +9,9 @@ import './styles/hero.css';
 import './styles/sections.css';
 import './styles/overlays.css';
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+const root = document.getElementById('root')!;
+const app = <StrictMode><App /></StrictMode>;
+
+// Built pages arrive pre-rendered; the dev server and 404.html start empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

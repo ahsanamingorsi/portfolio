@@ -1,4 +1,4 @@
-import { statusMeta } from '../../data/projects';
+import { projectPath, statusMeta } from '../../data/projects';
 import type { Project } from '../../data/types';
 import { Link } from '../../lib/router';
 import { Icon } from '../ui/Icon';
@@ -13,39 +13,37 @@ export function StatusBadge({ project }: { project: Project }) {
 export function ProjectCard({ project, feature }: { project: Project; feature?: boolean }) {
   const cover = project.cover ?? project.screenshots[0];
   const visual = <ProjectVisual project={project} />;
+  const path = projectPath(project.slug);
   return (
     <article className={`pcard ${feature ? 'pcard--feature' : ''}`}>
-      <Link to={`/projects/${project.slug}`} className="pcard__media" tabIndex={-1} aria-hidden="true">
-        {cover ? <Img image={cover} alt="" sizes={feature ? '(max-width: 900px) 92vw, 620px' : '(max-width: 700px) 92vw, 560px'} fallback={visual} /> : visual}
+      <Link to={path} className="pcard__media" tabIndex={-1} aria-hidden="true">
+        {cover ? <Img image={cover} alt="" sizes={feature ? '(max-width: 860px) 92vw, 640px' : '(max-width: 700px) 92vw, 560px'} fallback={visual} /> : visual}
       </Link>
       <div className="pcard__body">
-        <p className="pcard__meta">
-          <span><b>{String(project.order).padStart(2, '0')}</b> {project.categories.join(', ')}</span>
+        <div className="pcard__head">
+          <h3 className="pcard__title"><Link to={path}>{project.title}</Link></h3>
           <StatusBadge project={project} />
-        </p>
-        <h3 className="pcard__title"><Link to={`/projects/${project.slug}`}>{project.title}</Link></h3>
+        </div>
         <p className="pcard__summary">{project.summary}</p>
-        {feature && (
-          <p className="pcard__problem"><strong>The problem</strong>{project.caseStudy.problem}</p>
-        )}
-        {project.stack.length > 0 && (
-          <ul className="tags" aria-label="Technology stack">
-            {project.stack.slice(0, feature ? 5 : 4).map((t) => <li key={t}>{t}</li>)}
-          </ul>
-        )}
+        <p className="pcard__problem"><strong>Problem solved</strong>{project.caseStudy.problem}</p>
+        <ul className="tags" aria-label="Technology stack">
+          {project.stack.map((t) => <li key={t}>{t}</li>)}
+        </ul>
         <div className="pcard__actions">
-          <Link to={`/projects/${project.slug}`} className="btn btn--small btn--primary" aria-label={`View details of ${project.title}`}>
-            View details <Icon name="arrowRight" size={14} />
+          <Link to={path} className="btn btn--small btn--primary" aria-label={`View details of ${project.title}`}>
+            Details <Icon name="arrowRight" size={14} />
           </Link>
           {project.liveUrl && (
-            <a className="btn btn--small" href={project.liveUrl} target="_blank" rel="noopener">
+            <a className="btn btn--small" href={project.liveUrl} target="_blank" rel="noopener" aria-label={`${project.liveLabel ?? 'Live demo'}: ${project.title}`}>
               {project.liveLabel ?? 'Live demo'} <Icon name="arrowUpRight" size={14} />
             </a>
           )}
-          {project.repoUrl && (
+          {project.repoUrl ? (
             <a className="btn btn--small" href={project.repoUrl} target="_blank" rel="noopener" aria-label={`${project.title} repository on GitHub`}>
-              <Icon name="github" size={14} /> Code
+              <Icon name="github" size={14} /> GitHub
             </a>
+          ) : (
+            <span className="pcard__norepo">No public repository</span>
           )}
         </div>
       </div>

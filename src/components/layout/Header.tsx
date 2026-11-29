@@ -4,6 +4,7 @@ import { personal } from '../../data/personal';
 import { socialLinks } from '../../data/social-links';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import type { ThemePref } from '../../hooks/useTheme';
+import { asset } from '../../lib/site';
 import { Link, useRouter } from '../../lib/router';
 import { Dialog } from '../ui/Dialog';
 import { Icon } from '../ui/Icon';
@@ -11,7 +12,7 @@ import { Logo } from '../ui/Logo';
 
 // Nested blocks are skipped so their parent stays highlighted.
 const sectionIds = sections.filter((s) => !('nested' in s)).map((s) => s.id);
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+const links = sections.filter((s) => s.nav);
 const themeIcon = { dark: 'moon', light: 'sun', auto: 'contrast' } as const;
 const nextThemeLabel = { dark: 'light', light: 'auto', auto: 'dark' } as const;
 
@@ -23,6 +24,7 @@ export function Header({ themePref, onCycleTheme, onOpenPalette }: Props) {
   const active = useActiveSection(sectionIds, onHome);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const cv = asset(personal.cvPath);
 
   useEffect(() => setMenuOpen(false), [key]);
   useEffect(() => {
@@ -33,6 +35,10 @@ export function Header({ themePref, onCycleTheme, onOpenPalette }: Props) {
   }, []);
 
   const themeLabel = `Theme: ${themePref} (switch to ${nextThemeLabel[themePref]})`;
+  const items = [
+    { to: '/', label: 'Home', current: onHome && !active },
+    ...links.map((s) => ({ to: `/#${s.id}`, label: s.label, current: active === s.id })),
+  ];
 
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
@@ -45,23 +51,24 @@ export function Header({ themePref, onCycleTheme, onOpenPalette }: Props) {
 
         <nav className="header__nav" aria-label="Main">
           <ul>
-            {sections.filter((s) => s.nav).map((s) => (
-              <li key={s.id}>
-                <Link to={`/#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>{s.label}</Link>
+            {items.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} aria-current={item.current ? 'true' : undefined}>{item.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
         <div className="header__tools">
-          <button className="palette-btn" onClick={onOpenPalette} aria-label="Search the site and run commands" aria-keyshortcuts="Control+K Meta+K">
-            <Icon name="search" size={16} />
-            <span className="palette-btn__text">Search</span>
-            <kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
+          <button className="icon-btn" onClick={onOpenPalette} aria-label="Search the site" title="Search (Ctrl K)" aria-keyshortcuts="Control+K Meta+K">
+            <Icon name="search" />
           </button>
           <button className="icon-btn" onClick={onCycleTheme} aria-label={themeLabel} title={themeLabel}>
             <Icon name={themeIcon[themePref]} />
           </button>
+          <a className="btn btn--primary header__cv" href={cv} target="_blank" rel="noopener">
+            Resume <span className="sr-only">(PDF, opens in a new tab)</span>
+          </a>
           <button className="icon-btn header__burger" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog">
             <Icon name="menu" />
           </button>
@@ -72,19 +79,22 @@ export function Header({ themePref, onCycleTheme, onOpenPalette }: Props) {
         <div className="menu__panel">
           <div className="menu__top">
             <Logo />
-            <button className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu"><Icon name="x" /></button>
+            <button className="icon-btn" onClick={() => setMenuOpen(false)} aria-label="Close menu" autoFocus><Icon name="x" /></button>
           </div>
-          <nav aria-label="All sections">
+          <nav aria-label="Mobile">
             <ul className="menu__list">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <Link to={`/#${s.id}`} onClick={() => setMenuOpen(false)} aria-current={active === s.id ? 'true' : undefined}>
-                    {s.label}<span aria-hidden="true">/{s.id}</span>
+              {items.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} onClick={() => setMenuOpen(false)} aria-current={item.current ? 'true' : undefined}>
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
+          <a className="btn btn--primary" href={cv} target="_blank" rel="noopener">
+            <Icon name="file" size={16} /> Resume (PDF)
+          </a>
           <ul className="social-row">
             {socialLinks.map((s) => (
               <li key={s.id}><a className="icon-btn" href={s.url} target="_blank" rel="noopener me" aria-label={s.label}><Icon name={s.icon} /></a></li>

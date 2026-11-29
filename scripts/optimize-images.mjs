@@ -3,7 +3,7 @@
 // Run: npm run images
 import sharp from 'sharp';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const SRC = 'public/source/images';
@@ -12,14 +12,18 @@ const OUT = 'public/images/optimized';
 /** [original filename, output slug, widths, optional crop {left, top, width, height}] */
 const jobs = [
   ['Profile img.png', 'profile', [480, 960]],
-  ['Hero img.jpg', 'workspace-1', [640, 1280]],
-  ['Hero img 2.jpg', 'workspace-2', [640, 1280]],
+  ['gala-2026-portrait.jpg', 'gala-2026-portrait', [640, 1068]],
   ['Award.jpeg', 'eic25-award', [640, 1280]],
   ['eic-award-stage.jpg', 'eic25-award-stage', [480]],
   ['E-Gala 2026.jpeg', 'egala-2026-stage', [640, 1280]],
   ['E-Gala 2026 {Apprication Certificate ).jpeg', 'egala-2026-certificate', [640, 1280]],
   ['EIC-25 Team Graphics.jpg', 'eic25-graphics-team', [640, 1024]],
   ['SEC MEDIA TEAM 2024.jpg', 'sec-2024-media-team', [640, 1040]],
+  ['projects/lifeos-dashboard.png', 'lifeos-dashboard', [640, 1280]],
+  ['projects/lifeos-dashboard-light.png', 'lifeos-dashboard-light', [640, 1280]],
+  ['projects/lifeos-new-task.png', 'lifeos-new-task', [640, 1280]],
+  ['projects/askpapergen-home.png', 'askpapergen-home', [640, 1024]],
+  ['projects/askpapergen-generator.png', 'askpapergen-generator', [640, 1024]],
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -39,63 +43,81 @@ const mark = JSON.parse(await readFile('src/data/logo-mark.json', 'utf8'));
 const placedMark = (x, y, width, fill) =>
   `<path transform="translate(${x} ${y}) scale(${width / mark.width})" d="${mark.path}" fill="${fill}"/>`;
 
-// Favicons and touch icons: white mark on an Electric Cobalt rounded square.
+// Favicons and touch icons: white mark on a brand-blue rounded square.
 const markSvg = `
   <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-    <rect width="512" height="512" rx="96" fill="#0142FD"/>
+    <rect width="512" height="512" rx="96" fill="#2563EB"/>
     ${placedMark(76, (512 - (360 * mark.height) / mark.width) / 2, 360, '#FFFFFF')}
   </svg>`;
 await mkdir('public/icons', { recursive: true });
 for (const size of [32, 180, 192, 512]) {
   await sharp(Buffer.from(markSvg)).resize(size, size).png().toFile(`public/icons/icon-${size}.png`);
 }
-console.log('icons written to public/icons');
+await writeFile('public/favicon.svg', markSvg.trim() + '\n');
+
+// favicon.ico: an ICO directory followed by PNG images.
+const sizes = [16, 32, 48];
+const pngs = await Promise.all(sizes.map((s) => sharp(Buffer.from(markSvg)).resize(s, s).png().toBuffer()));
+const header = Buffer.alloc(6 + 16 * sizes.length);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(sizes.length, 4);
+let offset = header.length;
+sizes.forEach((s, i) => {
+  const at = 6 + 16 * i;
+  header.writeUInt8(s, at);
+  header.writeUInt8(s, at + 1);
+  header.writeUInt16LE(1, at + 4);
+  header.writeUInt16LE(32, at + 6);
+  header.writeUInt32LE(pngs[i].length, at + 8);
+  header.writeUInt32LE(offset, at + 12);
+  offset += pngs[i].length;
+});
+await writeFile('public/favicon.ico', Buffer.concat([header, ...pngs]));
+console.log('icons and favicons written');
 
 // Open Graph card: brand background, the mark, name, headline and the portrait.
-// It needs Space Grotesk (OFL, not committed): download SpaceGrotesk[wght].ttf
-// from github.com/google/fonts and save it as the path below.
-const FONT = 'scripts/fonts/SpaceGrotesk.ttf';
+// It needs Inter (OFL, not committed): download Inter[opsz,wght].ttf from
+// github.com/google/fonts (ofl/inter) and save it as the path below.
+const FONT = 'scripts/fonts/Inter-variable.ttf';
 if (!existsSync(FONT)) {
-  console.warn(`${FONT} is missing: public/og-image.png was left unchanged`);
+  console.warn(`${FONT} is missing: public/og-image.jpg was left unchanged`);
   process.exit(0);
 }
-/** One line of Space Grotesk as a transparent PNG layer. */
+/** One line of Inter as a transparent PNG layer. */
 const line = async (text, left, top, size, weight, color) => ({
   input: await sharp({
     text: {
       text: `<span foreground="${color}">${text}</span>`,
-      font: `Space Grotesk ${weight} ${size}`, fontfile: FONT, rgba: true, dpi: 72,
+      font: `Inter ${weight} ${size}`, fontfile: FONT, rgba: true, dpi: 72,
     },
   }).png().toBuffer(),
   left, top,
 });
 const profile = await sharp(path.join(SRC, 'Profile img.png'))
-  .resize({ width: 520, height: 630, fit: 'cover', position: 'top' })
+  .resize({ width: 450, height: 630, fit: 'cover', position: 'top' })
   .png()
   .toBuffer();
-const profileB64 = profile.toString('base64');
 const ogSvg = `
   <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="630" fill="#101827"/>
+    <rect width="1200" height="630" fill="#0B1220"/>
     <defs>
       <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-        <path d="M48 0H0V48" fill="none" stroke="#F4F7FF" stroke-opacity="0.08"/>
+        <path d="M48 0H0V48" fill="none" stroke="#94A3B8" stroke-opacity="0.1"/>
       </pattern>
-      <clipPath id="clip"><rect x="680" y="0" width="520" height="630" rx="4"/></clipPath>
     </defs>
     <rect width="1200" height="630" fill="url(#grid)"/>
-    <image href="data:image/png;base64,${profileB64}" x="680" y="0" width="520" height="630" clip-path="url(#clip)"/>
-    <path d="M700,40 V10 H730 M700,590 V620 H730" stroke="#65C7FF" stroke-width="4" fill="none"/>
-    ${placedMark(64, 64, 160, '#0142FD')}
+    <image href="data:image/png;base64,${profile.toString('base64')}" x="750" y="0" width="450" height="630"/>
+    <rect x="744" y="0" width="6" height="630" fill="#2563EB"/>
+    ${placedMark(64, 56, 120, '#2563EB')}
   </svg>`;
 await sharp(Buffer.from(ogSvg))
   .composite([
-    await line('AHSAN AMIN', 64, 262, 76, 'Bold', '#F4F7FF'),
-    await line('GORSI', 64, 346, 76, 'Bold', '#F4F7FF'),
-    await line('Building Digital Products.', 64, 448, 32, 'Semi-Bold', '#65C7FF'),
-    await line('Engineering Ideas Into Reality.', 64, 492, 32, 'Semi-Bold', '#65C7FF'),
-    await line('Developer. Creator. Entrepreneur.', 64, 556, 22, 'Medium', '#8296B5'),
+    await line('Ahsan Amin Gorsi', 64, 210, 40, 'Bold', '#F9FAFB'),
+    await line('Building software', 64, 296, 66, 'Bold', '#F9FAFB'),
+    await line('that solves', 64, 372, 66, 'Bold', '#F9FAFB'),
+    await line('real problems.', 64, 448, 66, 'Bold', '#3B82F6'),
+    await line('Software Developer  |  Founder  |  BSCS Student', 64, 558, 24, 'Medium', '#94A3B8'),
   ])
-  .png()
-  .toFile('public/og-image.png');
-console.log('og-image.png regenerated');
+  .jpeg({ quality: 86, mozjpeg: true })
+  .toFile('public/og-image.jpg');
+console.log('og-image.jpg regenerated');

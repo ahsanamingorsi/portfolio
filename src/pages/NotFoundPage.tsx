@@ -1,5 +1,5 @@
 import { Icon } from '../components/ui/Icon';
-import { projects } from '../data/projects';
+import { projectPath, projects } from '../data/projects';
 import { Link, useRouter } from '../lib/router';
 import { useSeo } from '../lib/seo';
 
@@ -18,7 +18,7 @@ export default function NotFoundPage({ onOpenPalette }: { onOpenPalette: () => v
         </div>
         <p className="nf__hint">Or open a project:</p>
         <ul className="nf__list">
-          {projects.map((p) => <li key={p.slug}><Link to={`/projects/${p.slug}`}>{p.title}</Link></li>)}
+          {projects.map((p) => <li key={p.slug}><Link to={projectPath(p.slug)}>{p.title}</Link></li>)}
         </ul>
       </div>
     </section>

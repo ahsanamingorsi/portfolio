@@ -1,37 +1,34 @@
 import type { ImageAsset } from './types';
 
 /**
- * Every image the site uses. `original` paths are the exact relative paths
- * from the previous portfolio (public/source/images) and have not been renamed.
+ * Every image the site uses. `original` paths are relative to public/ and are
+ * never renamed, so old image links keep working.
+ * Derivatives are written by `npm run images`.
  */
 export const images = {
   profile: {
     original: 'source/images/Profile img.png', slug: 'profile', widths: [480, 960],
     width: 960, height: 960, alt: 'Portrait of Ahsan Amin Gorsi in a navy blazer',
   },
-  workspace1: {
-    original: 'source/images/Hero img.jpg', slug: 'workspace-1', widths: [640, 1280],
-    width: 1280, height: 1580, alt: 'Ahsan working at a laptop',
-  },
-  workspace2: {
-    original: 'source/images/Hero img 2.jpg', slug: 'workspace-2', widths: [640, 1280],
-    width: 1280, height: 1707, alt: 'Ahsan typing on a laptop at a wooden desk',
+  galaPortrait: {
+    original: 'source/images/gala-2026-portrait.jpg', slug: 'gala-2026-portrait', widths: [640, 1068],
+    width: 1068, height: 1600, alt: 'Ahsan Amin Gorsi in front of the Entrepreneurial Gala 2026 screen',
   },
   eicAward: {
     original: 'source/images/Award.jpeg', slug: 'eic25-award', widths: [640, 1280],
-    width: 1280, height: 1280, alt: 'Recognition award presented to Ahsan Amin Gorsi by the University of Kotli AJK',
+    width: 1280, height: 1280, alt: 'Award plaque presented to Ahsan Amin Gorsi by the University of Kotli AJK',
   },
   eicAwardStage: {
     original: 'source/images/eic-award-stage.jpg', slug: 'eic25-award-stage', widths: [480],
-    width: 480, height: 320, alt: 'Ahsan receiving the recognition award on stage at EIC 25',
+    width: 480, height: 320, alt: 'Ahsan receiving the award on stage at EIC 25',
   },
   egalaStage: {
     original: 'source/images/E-Gala 2026.jpeg', slug: 'egala-2026-stage', widths: [640, 1280],
-    width: 1280, height: 854, alt: 'Ahsan standing in front of the Acadivo screen graphic at E-Gala 2026',
+    width: 1280, height: 854, alt: 'Ahsan standing in front of the Acadivo screen graphic at the Entrepreneurial Gala 2026',
   },
   egalaCertificate: {
     original: 'source/images/E-Gala 2026 {Apprication Certificate ).jpeg', slug: 'egala-2026-certificate', widths: [640, 1280],
-    width: 1280, height: 854, alt: 'Ahsan receiving a certificate of appreciation at E-Gala 2026',
+    width: 1280, height: 854, alt: 'Ahsan receiving a certificate of appreciation at the Entrepreneurial Gala 2026',
   },
   eicGraphicsTeam: {
     original: 'source/images/EIC-25 Team Graphics.jpg', slug: 'eic25-graphics-team', widths: [640, 1024],
@@ -40,6 +37,26 @@ export const images = {
   secMediaTeam: {
     original: 'source/images/SEC MEDIA TEAM 2024.jpg', slug: 'sec-2024-media-team', widths: [640, 1040],
     width: 1040, height: 893, alt: 'Team Media poster for the 2nd Startup and Entrepreneurship Conference 2024',
+  },
+  lifeosDashboard: {
+    original: 'source/images/projects/lifeos-dashboard.png', slug: 'lifeos-dashboard', widths: [640, 1280],
+    width: 1280, height: 686, alt: 'Life OS dashboard in the dark theme',
+  },
+  lifeosDashboardLight: {
+    original: 'source/images/projects/lifeos-dashboard-light.png', slug: 'lifeos-dashboard-light', widths: [640, 1280],
+    width: 1280, height: 686, alt: 'Life OS dashboard in the light theme',
+  },
+  lifeosNewTask: {
+    original: 'source/images/projects/lifeos-new-task.png', slug: 'lifeos-new-task', widths: [640, 1280],
+    width: 1280, height: 686, alt: 'Life OS new task form',
+  },
+  askpapergenHome: {
+    original: 'source/images/projects/askpapergen-home.png', slug: 'askpapergen-home', widths: [640, 1024],
+    width: 1024, height: 900, alt: 'AskPaperGen home page with a sample exam paper',
+  },
+  askpapergenEditor: {
+    original: 'source/images/projects/askpapergen-generator.png', slug: 'askpapergen-generator', widths: [640, 1024],
+    width: 1024, height: 778, alt: 'AskPaperGen paper editor with a live page preview',
   },
   resumePreview: {
     original: 'images/optimized/resume-preview-1100.webp',

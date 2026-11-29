@@ -15,32 +15,33 @@ const readPref = (): ThemePref => {
   return 'auto';
 };
 
-const applied = (pref: ThemePref): Applied => (pref === 'auto' ? (systemPrefersLight() ? 'light' : 'dark') : pref);
+const apply = (pref: ThemePref) => {
+  const theme: Applied = pref === 'auto' ? (systemPrefersLight() ? 'light' : 'dark') : pref;
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B1220' : '#F8FAFC');
+};
 
 /**
- * Dark, light or auto (follows the OS). The choice is stored and the
- * resolved theme is applied before first paint by the inline script in
- * index.html, so there is no flash while this hook hydrates.
+ * Dark, light or auto (follows the OS). The resolved theme is applied before
+ * first paint by the inline script in index.html. The stored choice is read
+ * after mount so pre-rendered HTML and the first client render match.
  */
 export function useTheme() {
-  const [pref, setPref] = useState<ThemePref>(readPref);
-  const [theme, setTheme] = useState<Applied>(() => applied(readPref()));
+  const [pref, setPref] = useState<ThemePref | null>(null);
+
+  useEffect(() => setPref(readPref()), []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101827' : '#F4F7FF');
-  }, [theme]);
-
-  useEffect(() => {
+    if (!pref) return;
     try { localStorage.setItem(KEY, pref); } catch { /* private mode */ }
-    setTheme(applied(pref));
+    apply(pref);
     if (pref !== 'auto') return;
     const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const onChange = () => setTheme(applied('auto'));
+    const onChange = () => apply('auto');
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, [pref]);
 
-  const cycle = useCallback(() => setPref((p) => order[(order.indexOf(p) + 1) % order.length]), []);
-  return { theme, pref, cycle };
+  const cycle = useCallback(() => setPref((p) => order[(order.indexOf(p ?? 'auto') + 1) % order.length]), []);
+  return { pref: pref ?? 'auto', cycle };
 }

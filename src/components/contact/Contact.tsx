@@ -1,11 +1,21 @@
 import { useState } from 'react';
 import { personal } from '../../data/personal';
-import { socialLinks } from '../../data/social-links';
+import { socialLink } from '../../data/social-links';
+import type { IconName } from '../../data/types';
 import { copyText } from '../../lib/contact';
 import { Icon } from '../ui/Icon';
-import { Services } from '../services/Services';
 import { Section } from '../ui/Section';
 import { ContactForm } from './ContactForm';
+
+const host = new URL(personal.siteUrl).host;
+
+const routes: { icon: IconName; label: string; value: string; url: string }[] = [
+  ...(['linkedin', 'github', 'instagram', 'twitter', 'youtube', 'whatsapp'] as const).map((id) => {
+    const s = socialLink(id);
+    return { icon: s.icon, label: s.label, value: s.handle, url: s.url };
+  }),
+  { icon: 'globe', label: 'Website', value: host, url: `${personal.siteUrl}/` },
+];
 
 export function Contact() {
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -15,7 +25,7 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" title="Let’s build something" lead="A project, a collaboration, a video or an event. Write a message here, or use email or WhatsApp directly." tone="brand">
+    <Section id="contact" title="Get in touch" lead="For a project, a collaboration or a question. Use email, a message form or any of the profiles below." tone="brand">
       <div className="contact">
         <div className="contact__direct">
           <div className="contact__email">
@@ -27,28 +37,21 @@ export function Contact() {
           </div>
 
           <ul className="contact__routes">
-            <li>
-              <a href={personal.whatsappUrl} target="_blank" rel="noopener"><Icon name="whatsapp" /> <span><strong>WhatsApp</strong>{personal.phoneDisplay}</span></a>
-            </li>
-            <li>
-              <a href={personal.siteUrl + '/'}><Icon name="globe" /> <span><strong>Website</strong>ahsanamingorsi.com</span></a>
-            </li>
-            <li>
-              <span className="contact__static"><Icon name="mapPin" /> <span><strong>Location</strong>{personal.location}</span></span>
-            </li>
-          </ul>
-
-          <ul className="contact__social">
-            {socialLinks.filter((s) => ['github', 'linkedin', 'instagram'].includes(s.id)).map((s) => (
-              <li key={s.id}>
-                <a href={s.url} target="_blank" rel="noopener me"><Icon name={s.icon} size={16} /> {s.label}</a>
+            {routes.map((r) => (
+              <li key={r.label}>
+                <a
+                  href={r.url}
+                  {...(r.label === 'Website' ? {} : { target: '_blank', rel: 'noopener me' })}
+                >
+                  <Icon name={r.icon} /> <span><strong>{r.label}</strong>{r.value}</span>
+                </a>
               </li>
             ))}
           </ul>
+          <p className="contact__location"><Icon name="mapPin" size={16} /> {personal.location}</p>
         </div>
         <ContactForm />
       </div>
-      <Services />
     </Section>
   );
 }

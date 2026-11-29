@@ -4,7 +4,7 @@ import { ProjectVisual } from '../components/projects/ProjectVisual';
 import { Icon } from '../components/ui/Icon';
 import { Img } from '../components/ui/Img';
 import { Lightbox } from '../components/ui/Lightbox';
-import { projects } from '../data/projects';
+import { projectPath, projects } from '../data/projects';
 import type { Project } from '../data/types';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
@@ -13,10 +13,10 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   return <section className="cs__block"><h2>{title}</h2>{children}</section>;
 }
 
-/** Reusable case study template. Sections with no content are left out. */
+/** Reusable project page template. Sections with no content are left out. */
 export default function ProjectPage({ project }: { project: Project }) {
   const cs = project.caseStudy;
-  useSeo(`${project.title} | Ahsan Amin Gorsi`, project.summary, `/projects/${project.slug}`);
+  useSeo(`${project.title} | Ahsan Amin Gorsi`, project.summary, projectPath(project.slug));
 
   const shots = project.screenshots;
   const [open, setOpen] = useState<number | null>(null);
@@ -66,7 +66,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <Block title="The problem"><p>{cs.problem}</p></Block>
 
           {cs.features.length > 0 && (
-            <Block title={project.status === 'mvp' || project.status === 'concept' ? 'Features and vision' : 'Main features'}>
+            <Block title={project.status === 'mvp' ? 'Features and vision' : 'Main features'}>
               {project.status === 'mvp' && <p className="cs__caveat">This is the scope of the MVP. Not all of it is finished.</p>}
               <ul className="cs__list">{cs.features.map((f) => <li key={f}><Icon name="check" size={16} /> {f}</li>)}</ul>
             </Block>
@@ -85,7 +85,7 @@ export default function ProjectPage({ project }: { project: Project }) {
             </Block>
           )}
 
-          <Block title="Screenshots and photos">
+          <Block title="Screenshots">
             {shots.length ? (
               <ul className="cs__shots">
                 {shots.map((s, i) => (
@@ -112,8 +112,8 @@ export default function ProjectPage({ project }: { project: Project }) {
       </div>
 
       <nav className="wrap cs__pager" aria-label="More projects">
-        <Link to={`/projects/${prev.slug}`}><Icon name="chevronLeft" size={16} /><span><small>Previous</small>{prev.title}</span></Link>
-        <Link to={`/projects/${next.slug}`}><span><small>Next</small>{next.title}</span><Icon name="chevronRight" size={16} /></Link>
+        <Link to={projectPath(prev.slug)}><Icon name="chevronLeft" size={16} /><span><small>Previous</small>{prev.title}</span></Link>
+        <Link to={projectPath(next.slug)}><span><small>Next</small>{next.title}</span><Icon name="chevronRight" size={16} /></Link>
       </nav>
       <Lightbox items={items} index={open} onIndex={setOpen} />
     </article>

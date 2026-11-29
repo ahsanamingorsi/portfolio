@@ -1,15 +1,13 @@
 export type IconName =
-  | 'github' | 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'whatsapp' | 'mail' | 'globe'
-  | 'arrowRight' | 'arrowUpRight' | 'arrowUp' | 'arrowDown' | 'download' | 'search' | 'sun' | 'moon'
+  | 'github' | 'linkedin' | 'instagram' | 'youtube' | 'whatsapp' | 'mail' | 'globe' | 'twitter'
+  | 'arrowRight' | 'arrowUpRight' | 'arrowUp' | 'download' | 'search' | 'sun' | 'moon'
   | 'menu' | 'x' | 'copy' | 'check' | 'code' | 'server' | 'database' | 'layout' | 'palette'
-  | 'video' | 'rocket' | 'wrench' | 'flask' | 'file' | 'play' | 'award' | 'calendar' | 'mapPin'
-  | 'star' | 'chevronLeft' | 'chevronRight' | 'command' | 'users' | 'camera' | 'send' | 'alert'
-  | 'eye' | 'graduation' | 'briefcase' | 'home' | 'image' | 'contrast'
-  | 'twitter' | 'facebook' | 'threads';
+  | 'rocket' | 'wrench' | 'file' | 'award' | 'mapPin' | 'chevronLeft' | 'chevronRight'
+  | 'users' | 'camera' | 'send' | 'alert' | 'eye' | 'graduation' | 'briefcase' | 'home' | 'contrast';
 
-/** A responsive image. `original` is the untouched asset path from the previous site. */
+/** A responsive image. `original` is the untouched asset path under public/. */
 export interface ImageAsset {
-  /** Original file, path relative to the site root, exactly as on the old site. */
+  /** Original file, path relative to the site root. */
   original: string;
   /** Slug of the WebP derivatives in /images/optimized (written by scripts/optimize-images.mjs). */
   slug?: string;
@@ -21,18 +19,16 @@ export interface ImageAsset {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'twitter' | 'facebook' | 'threads' | 'whatsapp';
+  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'twitter' | 'whatsapp';
   label: string;
   handle: string;
   url: string;
   icon: IconName;
-  /** Platforms where content is published; shown in Creator Studio. */
-  creator?: boolean;
 }
 
-export type ProjectCategory = 'Web Development' | 'Backend' | 'Startups' | 'Personal Tools' | 'Experiments';
+export type ProjectCategory = 'Web' | 'Backend' | 'Desktop' | 'Mobile' | 'Startup' | 'Personal tools';
 
-export type ProjectStatus = 'mvp' | 'archived' | 'completed' | 'experiment' | 'concept';
+export type ProjectStatus = 'released' | 'live' | 'mvp' | 'development' | 'completed';
 
 export interface ArchitectureNode {
   label: string;
@@ -55,7 +51,7 @@ export interface Project {
   liveLabel?: string;
   repoUrl?: string;
   cover?: ImageAsset;
-  /** Shown in the case study gallery. Missing files fall back gracefully. */
+  /** Shown in the case study gallery. */
   screenshots: ImageAsset[];
   /** Order on the home page under the default sort. */
   order: number;
@@ -72,70 +68,48 @@ export interface Project {
   };
 }
 
-export type SkillCategory = 'Backend' | 'Frontend' | 'Database' | 'Architecture and Tools' | 'Creative';
-export type SkillLevel = 'using' | 'learning';
+export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Architecture and Tools';
 
-export interface Skill {
-  name: string;
-  /** One to three characters shown on the tile. */
-  symbol: string;
+export interface SkillGroup {
   category: SkillCategory;
-  level: SkillLevel;
-  note: string;
+  icon: IconName;
+  items: string[];
 }
 
-export interface TimelineEntry {
+export type ExperienceKind = 'Founder' | 'Design' | 'Event' | 'Academic project';
+
+export interface ExperienceEntry {
   period: string;
   title: string;
   organisation: string;
   summary: string;
   points?: string[];
-  kind: 'experience' | 'education';
+  kind: ExperienceKind;
+  link?: { label: string; url: string };
+  image?: ImageAsset;
 }
 
-export type AchievementKind = 'Award' | 'Certificate' | 'Event' | 'Hackathon';
+export interface EducationEntry {
+  period: string;
+  title: string;
+  organisation: string;
+  summary?: string;
+}
+
+export type AchievementKind = 'Award' | 'Certificate' | 'Course';
 
 export interface Achievement {
   id: string;
   title: string;
-  issuer: string;
-  year: string;
+  /** Leave undefined when the issuer is not verified. */
+  issuer?: string;
+  /** Leave undefined when the date is not verified. */
+  year?: string;
   kind: AchievementKind;
-  description: string;
-  image?: ImageAsset;
-  /** Listed under certifications and awards in the Resume section. */
-  resume?: boolean;
-}
-
-export type GalleryCategory = 'Portraits' | 'Events' | 'Awards and certificates' | 'Design work' | 'Workspace';
-
-export interface GalleryItem {
-  id: string;
-  image: ImageAsset;
-  caption: string;
-  category: GalleryCategory;
-}
-
-export type VideoPlatform = 'youtube' | 'instagram' | 'tiktok';
-
-export interface VideoItem {
-  id: string;
-  title: string;
-  platform: VideoPlatform;
-  /** Public URL of the video, reel or short. */
-  url: string;
-  /** YouTube video id; enables the in-page preview player. */
-  youtubeId?: string;
-  thumbnail?: ImageAsset;
-  category: string;
-}
-
-export interface CreativeWork {
-  id: string;
-  title: string;
-  context: string;
-  role: string;
-  image: ImageAsset;
+  description?: string;
+  /** Certificate or event photos. The first one is the card cover. */
+  images?: ImageAsset[];
+  verifyUrl?: string;
 }
 
 export type InquiryId = 'software' | 'collaboration' | 'content' | 'events';
@@ -143,12 +117,4 @@ export type InquiryId = 'software' | 'collaboration' | 'content' | 'events';
 export interface Inquiry {
   id: InquiryId;
   label: string;
-  description: string;
-}
-
-export interface Service {
-  title: string;
-  description: string;
-  icon: IconName;
-  inquiry: InquiryId;
 }

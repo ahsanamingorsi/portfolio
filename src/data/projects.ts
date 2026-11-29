@@ -2,26 +2,23 @@ import { images } from './images';
 import type { Project, ProjectCategory, ProjectStatus } from './types';
 
 export const projectCategories: ProjectCategory[] = [
-  'Web Development', 'Backend', 'Startups', 'Personal Tools', 'Experiments',
+  'Startup', 'Web', 'Backend', 'Desktop', 'Mobile', 'Personal tools',
 ];
 
-export const statusMeta: Record<ProjectStatus, { label: string; tone: 'active' | 'muted' | 'neutral'; rank: number }> = {
-  mvp: { label: 'MVP in development', tone: 'active', rank: 0 },
-  completed: { label: 'Completed', tone: 'neutral', rank: 1 },
-  experiment: { label: 'Experiment', tone: 'neutral', rank: 2 },
-  concept: { label: 'Concept', tone: 'neutral', rank: 3 },
-  archived: { label: 'Archived', tone: 'muted', rank: 4 },
+export const statusMeta: Record<ProjectStatus, { label: string; tone: 'active' | 'neutral'; rank: number }> = {
+  released: { label: 'Released', tone: 'active', rank: 0 },
+  live: { label: 'Active', tone: 'active', rank: 1 },
+  mvp: { label: 'MVP in development', tone: 'neutral', rank: 2 },
+  development: { label: 'In development', tone: 'neutral', rank: 3 },
+  completed: { label: 'Completed', tone: 'neutral', rank: 4 },
 };
 
 /*
- * VERIFY markers flag details taken from one source only, or drafted from
- * known facts. See docs/content-verification.md before publishing.
+ * Add a project by appending an object here. Its card, page, search entry and
+ * sitemap line are created automatically. Only publish what can be verified.
  *
- * Screenshots: the previous site referenced source/images/projects/*.png but
- * those files were not in the supplied archive. Each path is kept below as a
- * commented-out entry. To use one, add the file at that path under public/
- * and uncomment the line (set width and height to the real pixel size).
- * Projects without a screenshot show a generated cover that says so.
+ * `cover` and `screenshots` are optional: a project without them shows a plain
+ * placeholder that says no screenshot has been added.
  */
 export const projects: Project[] = [
   {
@@ -29,26 +26,22 @@ export const projects: Project[] = [
     order: 1,
     title: 'Acadivo',
     summary:
-      'My startup: an educational platform where students and teachers share and find academic materials.',
-    categories: ['Startups', 'Web Development', 'Backend'],
+      'A study resource-sharing platform that connects students and teachers through educational resources.',
+    categories: ['Startup', 'Web', 'Backend'],
     status: 'mvp',
     statusNote: 'The MVP is in development. It is not publicly launched yet.',
-    stack: ['Angular', '.NET Web API', 'SQL Server', 'C#', 'ASP.NET MVC (first build)'],
+    stack: ['Angular', 'ASP.NET Core Web API', 'SQL Server', 'C#', 'ASP.NET MVC (first build)'],
     year: 2025,
     cover: images.egalaStage,
-    screenshots: [
-      // { original: 'source/images/projects/acadivo.png', width: 1600, height: 1000, alt: 'Acadivo interface' },
-      images.egalaStage,
-      images.egalaCertificate,
-    ],
+    screenshots: [images.egalaStage],
     caseStudy: {
       overview: [
         'Acadivo is an educational resource-sharing platform. Students and teachers upload academic materials, and others can find, view and download them.',
-        'I founded it in 2025 and built the first version with ASP.NET MVC and C#. The current work is an MVP on a new architecture: an Angular client talking to a .NET Web API, with SQL Server for data.',
+        'I founded it in 2025 and built the first version with ASP.NET MVC and C#, with user profiles, file management and a points system. The current work is an MVP with an Angular client, an ASP.NET Core Web API and SQL Server.',
       ],
       problem:
-        'Academic materials such as notes, slides, books and past papers are hard to find in one place when a student needs them.',
-      audience: ['University and college students', 'Teachers who share course material'],
+        'Notes, slides, books and past papers are hard to find in one place when a student needs them.',
+      audience: ['Students', 'Teachers who share course material'],
       role: 'Founder and developer. I plan the product, design the interface and write the code.',
       features: [
         'Educational resources organised for browsing',
@@ -62,97 +55,8 @@ export const projects: Project[] = [
         caption: 'Planned architecture for the MVP',
         nodes: [
           { label: 'Angular client', detail: 'Browsing, upload and account screens' },
-          { label: '.NET Web API', detail: 'Accounts, resources and file handling' },
+          { label: 'ASP.NET Core Web API', detail: 'Accounts, resources and file handling' },
           { label: 'SQL Server', detail: 'Users, resources and metadata' },
-        ],
-      },
-      // VERIFY: drafted from the known architecture change; edit to match your experience.
-      challenges: [
-        'Moving from a server-rendered ASP.NET MVC build to a separate client and API means rethinking how every screen gets its data.',
-        'Handling uploaded files safely: storage, file types, and who is allowed to view or download what.',
-      ],
-      lessons: [],
-    },
-  },
-  {
-    slug: 'askpapergen',
-    order: 2,
-    title: 'AskPaperGen',
-    summary:
-      'An exam paper formatting tool for teachers: structured questions, Urdu RTL, live A4 preview and PDF export.',
-    categories: ['Web Development', 'Personal Tools'],
-    status: 'archived',
-    statusNote: 'Discontinued and archived. The last build is still online but no longer developed.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
-    liveUrl: 'https://ahsanamingorsi.github.io/AskPaperGen/',
-    liveLabel: 'Open archived build',
-    repoUrl: 'https://github.com/ahsanamingorsi/AskPaperGen',
-    screenshots: [
-      // { original: 'source/images/projects/askpapergen.png', width: 1600, height: 1000, alt: 'AskPaperGen interface' },
-    ],
-    caseStudy: {
-      overview: [
-        'AskPaperGen is a browser-based tool for creating and formatting examination papers. A teacher writes the questions, picks a template and header, checks the A4 preview and prints or saves a PDF.',
-        'The project is discontinued. I keep it here as a record of the work, and the last build remains online.',
-      ],
-      problem:
-        'Formatting an exam paper in a word processor is slow, especially with sections, marks, tables, images and Urdu text running right to left.',
-      audience: ['Teachers', 'Schools, colleges and academies'],
-      role: 'Sole developer and designer.',
-      features: [
-        'Structured papers with sections and marks',
-        'MCQs, short questions and long questions',
-        'Images and tables inside questions',
-        'Urdu right-to-left support',
-        'Live A4 preview',
-        'PDF export through the browser print dialog',
-      ],
-      architecture: {
-        caption: 'How a paper moves through the tool',
-        nodes: [
-          { label: 'Write', detail: 'Questions, sections and marks' },
-          { label: 'Format', detail: 'Template, header, Urdu RTL' },
-          { label: 'Preview', detail: 'Live A4 page' },
-          { label: 'Export', detail: 'Print or save as PDF' },
-        ],
-      },
-      // VERIFY: drafted from the tool's feature set; edit to match your experience.
-      challenges: [
-        'Keeping Urdu right-to-left text and English left-to-right text correct in the same paper.',
-        'Making the on-screen preview match the printed A4 page.',
-      ],
-      lessons: [],
-    },
-  },
-  {
-    slug: 'flixsan',
-    order: 3,
-    title: 'Flixsan',
-    summary: 'A movie information website that shows trending films using data from external APIs.',
-    categories: ['Web Development'],
-    status: 'completed',
-    statusNote: 'Finished as a learning project. Source code is public.',
-    // VERIFY: the public repository is an ASP.NET Core (.NET 8) project; confirm the stack list.
-    stack: ['HTML', 'CSS', 'JavaScript', 'External movie API', 'ASP.NET Core MVC'],
-    repoUrl: 'https://github.com/ahsanamingorsi/FlixSan',
-    screenshots: [
-      // { original: 'source/images/projects/flixsan.png', width: 1600, height: 1000, alt: 'Flixsan interface' },
-    ],
-    caseStudy: {
-      overview: [
-        'Flixsan is a movie information site. It loads trending movies dynamically from an external API and presents them in a browsable interface.',
-      ],
-      // VERIFY: my wording of the motivation.
-      problem:
-        'I wanted a project that depends on live data from a third-party API instead of content I typed in myself.',
-      audience: ['People browsing for something to watch'],
-      role: 'Sole developer.',
-      features: ['Trending movies loaded from an external API', 'Movie information pages', 'Responsive layout'],
-      architecture: {
-        caption: 'Data flow',
-        nodes: [
-          { label: 'Browser', detail: 'HTML, CSS and JavaScript' },
-          { label: 'Movie API', detail: 'External service with live data' },
         ],
       },
       challenges: [],
@@ -161,50 +65,169 @@ export const projects: Project[] = [
   },
   {
     slug: 'lifeos',
-    order: 4,
-    title: 'LifeOS',
-    summary: 'An experimental personal productivity system. A place to try ideas, not a finished product.',
-    categories: ['Experiments', 'Personal Tools'],
-    status: 'experiment',
-    statusNote: 'A personal software experiment. Not a commercial product.',
-    stack: [],
-    cover: { original: 'source/images/projects/lifeos.png', width: 1550, height: 830, alt: 'LifeOS Projects page' },
-    screenshots: [
-      { original: 'source/images/projects/lifeos.png', width: 1550, height: 830, alt: 'LifeOS Projects page' },
-    ],
+    order: 2,
+    title: 'Life OS',
+    summary:
+      'A personal productivity and life management app for tasks, projects, studies and goals, on Windows and Android.',
+    categories: ['Desktop', 'Mobile', 'Personal tools'],
+    status: 'released',
+    statusNote: 'Released on GitHub with a Windows installer and an Android APK. The installer is not signed, so Windows may show a warning.',
+    stack: ['C#', '.NET MAUI Blazor Hybrid', 'SQLite'],
+    year: 2026,
+    liveUrl: 'https://github.com/ahsanamingorsi/Life-OS/releases/latest',
+    liveLabel: 'Download',
+    repoUrl: 'https://github.com/ahsanamingorsi/Life-OS',
+    cover: images.lifeosDashboard,
+    screenshots: [images.lifeosDashboard, images.lifeosDashboardLight, images.lifeosNewTask],
     caseStudy: {
       overview: [
-        'LifeOS is an experimental personal productivity system: a personal software experiment in keeping work and study organised in one place.',
+        'Life OS is a personal planner that keeps tasks, projects, studies, skills, goals and daily prayers in one place, with dark and light themes.',
+        'The source code is public under the MIT license, and each version is published on GitHub Releases.',
       ],
-      // VERIFY: my wording.
-      problem: 'Tasks, notes and plans end up spread over several apps.',
-      audience: ['Myself, for now'],
-      role: 'Sole developer.',
-      features: [],
+      problem:
+        'Tasks, projects, studies and personal goals end up spread across separate apps.',
+      audience: ['Students and anyone planning their own work and study'],
+      role: 'Developer.',
+      features: [
+        'Dashboard that shows what to do next',
+        'One-time and repeated tasks with streaks',
+        'Goals linked to tasks, and a simple project board',
+        'Study subjects, study sessions and skills',
+        'Focus timer and stopwatch',
+        'Sync between phone and PC',
+        'Export and import of your data as a backup',
+      ],
+      architecture: {
+        caption: 'How the solution is organised',
+        nodes: [
+          { label: 'LifeOS.App', detail: '.NET MAUI Blazor Hybrid pages and layout' },
+          { label: 'LifeOS.Core', detail: 'Data models and shared logic' },
+          { label: 'SQLite', detail: 'Local database with migrations' },
+        ],
+      },
       challenges: [],
       lessons: [],
     },
   },
   {
     slug: 'monivo',
-    order: 5,
+    order: 3,
     title: 'Monivo',
-    summary: 'A concept for a personal money management application.',
-    categories: ['Experiments', 'Personal Tools'],
-    status: 'concept',
-    statusNote: 'Concept stage. Purpose and design direction only; no completed functionality yet.',
-    stack: [],
+    summary: 'A personal money management app for tracking income, expenses and financial activity on Android.',
+    categories: ['Mobile', 'Personal tools'],
+    status: 'development',
+    statusNote: 'In development. There is no public download or repository yet.',
+    stack: ['C#', '.NET MAUI', 'MVVM', 'SQLite'],
+    year: 2026,
     screenshots: [],
     caseStudy: {
       overview: [
-        'Monivo is a concept for a personal money management app: a simple way for one person to see where their money goes.',
-        'So far it is a purpose and a design direction. Nothing here should be read as finished functionality.',
+        'Monivo is an Android, offline-first personal money manager. The finance database stays in the app’s private storage on the device, with no account, cloud service or bank connection.',
       ],
-      // VERIFY: my wording.
-      problem: 'Keeping track of personal spending is easy to start and hard to keep up.',
+      problem:
+        'Keeping track of where money comes from and where it goes, without handing financial data to an online service.',
       audience: ['Individuals managing their own money'],
-      role: 'Concept and design.',
-      features: [],
+      role: 'Developer.',
+      features: [
+        'Income and expense entry with a built-in calculator',
+        'Accounts and transfers, including transfer fees',
+        'Daily, weekly and monthly budgets',
+        'Reports with category and spending-trend charts',
+        'Loans with partial repayments, and savings goals',
+        'Searchable transaction history',
+        'Reminders, and database backup and restore',
+      ],
+      architecture: {
+        caption: 'Layers, following Clean Architecture boundaries',
+        nodes: [
+          { label: '.NET MAUI app', detail: 'Android screens with MVVM' },
+          { label: 'Application and Domain', detail: 'Rules for money, budgets and loans' },
+          { label: 'SQLite', detail: 'Local, versioned database' },
+        ],
+      },
+      challenges: [],
+      lessons: [],
+    },
+  },
+  {
+    slug: 'askpapergen',
+    order: 4,
+    title: 'AskPaperGen',
+    summary:
+      'An exam paper formatting tool that helps teachers prepare structured question papers, with Urdu support and PDF export.',
+    categories: ['Web', 'Personal tools'],
+    status: 'live',
+    statusNote: 'Online and usable in the browser.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://ahsanamingorsi.github.io/AskPaperGen/',
+    liveLabel: 'Open app',
+    repoUrl: 'https://github.com/ahsanamingorsi/AskPaperGen',
+    cover: images.askpapergenHome,
+    screenshots: [images.askpapergenHome, images.askpapergenEditor],
+    caseStudy: {
+      overview: [
+        'AskPaperGen is a browser-based tool for creating and formatting examination papers. A teacher writes or scans the questions, picks a template and header, checks the A4 preview and prints or saves a PDF.',
+        'Papers, drafts and templates stay in the browser on the teacher’s own device.',
+      ],
+      problem:
+        'Formatting an exam paper in a word processor is slow, especially with sections, marks, tables, images and Urdu text running right to left.',
+      audience: ['Teachers', 'Schools, colleges and academies'],
+      role: 'Developer and designer.',
+      features: [
+        'MCQs, short questions and long questions with sections and marks',
+        'Exam paper templates and a template designer',
+        'Images and tables inside papers',
+        'Urdu right-to-left support',
+        'Live A4 preview and PDF export',
+        'Text scanner that reads questions from a photo',
+        'Works offline as an installable app',
+      ],
+      architecture: {
+        caption: 'How a paper moves through the tool',
+        nodes: [
+          { label: 'Write or scan', detail: 'Questions, sections and marks' },
+          { label: 'Format', detail: 'Template, header, Urdu RTL' },
+          { label: 'Preview', detail: 'Live A4 page' },
+          { label: 'Export', detail: 'Print or save as PDF' },
+        ],
+      },
+      challenges: [],
+      lessons: [],
+    },
+  },
+  {
+    slug: 'flixsan',
+    order: 5,
+    title: 'FlixSan',
+    summary: 'A movie catalogue web app with search, category filtering and an admin area for managing entries.',
+    categories: ['Web', 'Backend'],
+    status: 'completed',
+    statusNote: 'The source code is public.',
+    stack: ['ASP.NET Core MVC', 'C#', 'Entity Framework Core', 'SQL Server', 'Bootstrap'],
+    year: 2025,
+    repoUrl: 'https://github.com/ahsanamingorsi/FlixSan',
+    screenshots: [],
+    caseStudy: {
+      overview: [
+        'FlixSan is a movie catalogue built with ASP.NET Core MVC. Movie details are stored in SQL Server through Entity Framework Core and shown as cards with a rating and category.',
+      ],
+      problem: 'Browsing and maintaining a collection of movie details in one place.',
+      audience: ['People browsing movies', 'The person who maintains the catalogue'],
+      role: 'Developer.',
+      features: [
+        'Movie cards with description, rating and category',
+        'Search by movie name',
+        'Filter by category',
+        'Admin page to add, edit and delete movies',
+      ],
+      architecture: {
+        caption: 'Data flow',
+        nodes: [
+          { label: 'Razor views', detail: 'Browsing and admin pages' },
+          { label: 'MVC controller', detail: 'Search, filter and updates' },
+          { label: 'SQL Server', detail: 'Movie records through Entity Framework Core' },
+        ],
+      },
       challenges: [],
       lessons: [],
     },
@@ -212,3 +235,6 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+/** Route of a project page. The trailing slash matches how GitHub Pages serves it. */
+export const projectPath = (slug: string) => `/projects/${slug}/`;

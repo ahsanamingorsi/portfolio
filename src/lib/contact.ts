@@ -1,5 +1,5 @@
 import { personal } from '../data/personal';
-import { inquiries } from '../data/services';
+import { inquiries } from '../data/inquiries';
 import type { InquiryId } from '../data/types';
 
 export interface ContactMessage { name: string; email: string; inquiry: InquiryId; message: string }
@@ -25,16 +25,6 @@ export function validate(m: ContactMessage): Errors {
   if (m.message.trim().length < 10) e.message = 'Write a message of at least 10 characters.';
   return e;
 }
-
-/* ---- Inquiry preselection: Services buttons set the category on the contact form. ---- */
-type Listener = () => void;
-let current: InquiryId = 'software';
-const listeners = new Set<Listener>();
-export const inquiryStore = {
-  get: () => current,
-  set: (id: InquiryId) => { current = id; listeners.forEach((l) => l()); },
-  subscribe: (l: Listener) => { listeners.add(l); return () => { listeners.delete(l); }; },
-};
 
 export async function copyText(text: string): Promise<boolean> {
   try {

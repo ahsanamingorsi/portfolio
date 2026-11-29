@@ -1,7 +1,7 @@
-import { useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
-import { inquiries } from '../../data/services';
+import { useRef, useState, type FormEvent } from 'react';
+import { inquiries } from '../../data/inquiries';
 import type { InquiryId } from '../../data/types';
-import { copyText, inquiryStore, mailtoUrl, validate, whatsappUrl, type ContactMessage, type Errors } from '../../lib/contact';
+import { copyText, mailtoUrl, validate, whatsappUrl, type ContactMessage, type Errors } from '../../lib/contact';
 import { Icon } from '../ui/Icon';
 
 type Status = 'editing' | 'invalid' | 'handed-off';
@@ -12,7 +12,7 @@ type Status = 'editing' | 'invalid' | 'handed-off';
  * status text says exactly that. It never claims the message was delivered.
  */
 export function ContactForm() {
-  const inquiry = useSyncExternalStore(inquiryStore.subscribe, inquiryStore.get);
+  const [inquiry, setInquiry] = useState<InquiryId>('software');
   const [fields, setFields] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('editing');
@@ -60,7 +60,7 @@ export function ContactForm() {
 
       <div className="ffield">
         <label htmlFor="cf-inquiry">What is it about?</label>
-        <select id="cf-inquiry" name="inquiry" value={inquiry} onChange={(e) => inquiryStore.set(e.target.value as InquiryId)}>
+        <select id="cf-inquiry" name="inquiry" value={inquiry} onChange={(e) => setInquiry(e.target.value as InquiryId)}>
           {inquiries.map((i) => <option key={i.id} value={i.id}>{i.label}</option>)}
         </select>
       </div>

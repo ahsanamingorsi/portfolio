@@ -3,27 +3,36 @@ import { Img } from '../ui/Img';
 import { Section } from '../ui/Section';
 
 export function About() {
-  const { about } = personal;
+  const { about, education } = personal;
   return (
-    <Section id="about" title="Code, design and a startup in progress" tone="raised">
+    <Section id="about" title="Student, developer and founder" tone="raised">
       <div className="about">
         <div className="about__media">
-          <Img image={about.image} sizes="(max-width: 900px) 90vw, 380px" />
+          <Img image={about.image} sizes="(max-width: 860px) 90vw, 360px" />
+        </div>
+        <div className="about__body">
+          <div className="about__story">
+            {about.story.map((p) => <p key={p}>{p}</p>)}
+          </div>
           <dl className="facts">
             {about.facts.map((f) => (
               <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
             ))}
           </dl>
-        </div>
-        <div className="about__story">
-          {about.story.map((p, i) => <p key={i} className={i === 0 ? 'about__first' : undefined}>{p}</p>)}
+          <h3 className="subhead">Education</h3>
+          <ol className="education">
+            {education.map((e) => (
+              <li key={e.title}>
+                <p className="education__period">{e.period}</p>
+                <div>
+                  <h4>{e.title}</h4>
+                  <p>{e.organisation}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-      <ol className="milestones" aria-label="Personal timeline">
-        {about.milestones.map((m) => (
-          <li key={m.year}><time>{m.year}</time><span>{m.text}</span></li>
-        ))}
-      </ol>
     </Section>
   );
 }

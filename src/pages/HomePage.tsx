@@ -1,10 +1,9 @@
 import { About } from '../components/about/About';
 import { Achievements } from '../components/achievements/Achievements';
 import { Contact } from '../components/contact/Contact';
-import { CreatorStudio } from '../components/creator/CreatorStudio';
 import { Hero } from '../components/hero/Hero';
 import { ProjectsSection } from '../components/projects/ProjectsSection';
-import { SkillsExplorer } from '../components/skills/SkillsExplorer';
+import { Skills } from '../components/skills/Skills';
 import { ExperienceSection } from '../components/timeline/ExperienceSection';
 import { homeSeo } from '../data/seo';
 import { useSeo } from '../lib/seo';
@@ -15,11 +14,10 @@ export default function HomePage() {
     <>
       <Hero />
       <About />
-      <SkillsExplorer />
       <ProjectsSection />
+      <Skills />
       <ExperienceSection />
       <Achievements />
-      <CreatorStudio />
       <Contact />
     </>
   );

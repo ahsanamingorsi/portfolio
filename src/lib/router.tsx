@@ -16,15 +16,18 @@ interface RouterValue extends Location { navigate: (to: string) => void }
 
 const RouterContext = createContext<RouterValue | null>(null);
 
+/** '/projects/x/' and '/projects/x/index.html' both match as '/projects/x'. */
+const normalise = (path: string) => path.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1') || '/';
+
 const read = (key: number): Location => {
   let path = window.location.pathname;
   if (BASE && path.startsWith(BASE)) path = path.slice(BASE.length);
-  path = path.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1') || '/';
-  return { path, hash: window.location.hash.slice(1), key };
+  return { path: normalise(path), hash: window.location.hash.slice(1), key };
 };
 
-export function Router({ children }: { children: ReactNode }) {
-  const [loc, setLoc] = useState<Location>(() => read(0));
+export function Router({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
+  const [loc, setLoc] = useState<Location>(() =>
+    initialPath ? { path: normalise(initialPath), hash: '', key: 0 } : read(0));
 
   useEffect(() => {
     const onPop = () => setLoc((l) => read(l.key + 1));
@@ -92,7 +95,7 @@ export function matchPath(pattern: string, path: string): Record<string, string>
 
 interface LinkProps extends Omit<ComponentProps<'a'>, 'href'> { to: string }
 
-/** Internal link. `to` is root-relative, e.g. '/#about' or '/projects/acadivo'. */
+/** Internal link. `to` is root-relative, e.g. '/#about' or '/projects/acadivo/'. */
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {

@@ -1,50 +1,35 @@
 # Content verification
 
-What was checked, what conflicted, and what you should confirm before publishing. Every item below is one edit in `src/data/`.
+Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 
-## Conflicts between sources, and what the site uses
+## Evidence used
 
-| Topic | Old site | Other source | Site uses |
-| --- | --- | --- | --- |
-| LinkedIn URL | `/in/ahsanamingorsi` | Brief and CV: `/in/ahsan-amin-gorsi` | `/in/ahsanamingorsi` (owner confirmed @ahsanamingorsi everywhere, 29 November 2026; update the CV) |
-| Canonical / Open Graph URLs | `https://your-domain.com/` placeholder (live right now) | | `https://ahsanamingorsi.com/` |
-| AskPaperGen status | "Running" | Brief: discontinued / archived | Archived. The old build is still online, so the link reads "Open archived build" |
-| AskPaperGen stack | ASP.NET MVC, C#, SQL Server | Live build and repository are a browser-based HTML/JavaScript tool | HTML, CSS, JavaScript, Bootstrap |
-| Flixsan stack | HTML, CSS, JavaScript, API | Repository is an ASP.NET Core (.NET 8) project with Controllers, Models, Views and Migrations | Both listed. **Confirm.** |
-| Acadivo stack | ASP.NET MVC, C#, SQL Server | Brief: Angular + .NET Web API + SQL Server planned | Planned architecture, with "ASP.NET MVC (first build)" |
-| Acadivo status | "Testing" | Brief: MVP development | "MVP in development", not launched |
-| EIC 25 award wording | graphic design and media production | CV: management and content creation; brief: all three | Graphic design, management and content creation |
-
-## Please confirm (search the code for `VERIFY`)
-
-1. **Skills split** (`skills.ts`). Marked as *learning*: .NET Web API, Entity Framework Core, Angular, Clean Architecture, Motion Graphics. Everything else is *using*. The FlixSan repository has EF migrations, so EF Core may belong under *using*.
-2. **Case study text** (`projects.ts`). Overview, problem and challenge lines were written from the facts above, kept short on purpose. "Lessons learned" is empty for every project because there was nothing to base it on; the section appears as soon as you add lines. LifeOS and Monivo have one-line problem statements that are my wording, not yours.
-3. **About text** (`personal.ts`). Written from the CV, old site and brief. Check it reads as you.
-4. **NaSCon 2026** (`achievements.ts`). Only "took part, representing the University of Kotli". Add track, team, result and an image if you have them.
-5. **C# .NET MVC Web Development certification**. Issuer and year unknown; shown without them.
-6. **E-Gala 2026**. Issuing body and exact role wording.
-7. **Availability line** (`personal.ts`): "Open to internships and collaborations", taken from your GitHub profile.
-8. **Creator experience** (AI product video generation). Left out, as instructed, until you supply employer or brand and dates. A commented template is in `experience.ts`.
-9. **Videos** (`creator-work.ts`). The list is empty, so the Creator Studio shows your three channels and an honest empty state. Add real entries and the grid, platform filter and preview player switch on.
-10. **Services** (`services.ts`). Phrased as areas you can contribute to, with no client claims.
-
-## Links checked on 13 November 2026
-
-| Link | Result |
+| Item | Evidence |
 | --- | --- |
-| https://ahsanamingorsi.com/ | Loads (old site) |
-| https://github.com/ahsanamingorsi | Loads; 7 public repositories |
-| https://github.com/ahsanamingorsi/FlixSan | Loads |
-| https://ahsanamingorsi.github.io/AskPaperGen/ | Loads |
-| https://github.com/ahsanamingorsi/AskPaperGen | Listed on the profile; not opened separately |
-| LinkedIn, Instagram, TikTok, YouTube, WhatsApp | Not opened. URLs are exactly as in your brief. Click each once. |
+| Life OS: released, Windows and Android, .NET MAUI Blazor Hybrid, SQLite | Public repository and GitHub Releases; screenshots from its `docs/` folder |
+| FlixSan: database-backed MVC app with search, category filter, admin CRUD | Public repository source. No external movie API call was found, so that older claim was removed |
+| AskPaperGen: active, HTML, CSS, JavaScript | Live app and public repository; screenshots from the repository |
+| Monivo: in development, Android, .NET MAUI, SQLite, feature list | README of the local project. Not built or tested here. No public repository |
+| Gala certificate wording: "graphics and creative design" | Text visible on the certificate photo |
+| Gala issuer: Department of Business Administration | Event banner photo; confirmed by the owner's approval of the plan |
+| Angular, Web API, EF Core, Clean Architecture in skills | Public repositories `leadflow-crm`, `LibraryManagementSystem` |
+| Mini OS Resource Monitor as academic project | Public repository README |
+| EIC 25 award wording | CV |
 
-## What was and was not tested
+## Owner decisions (29 November 2026)
 
-Tested in a headless browser against a local server that mimics GitHub Pages: 55 checks covering status codes, refresh on project pages, the 404 page, navigation, filters, search, sort, the command palette, the image viewer, form validation, the mobile menu, broken images, and horizontal overflow at 360, 390, 768, 1024 and 1440px.
+- Instagram is `ahsan.amin.gorsi`; other handles are `ahsanamingorsi`.
+- No analytics tag.
+- `EduBridgePath` is not mentioned.
+- The two certificates without images are listed by title (and issuer for MCI Kotli) only.
+- Phone number is not printed on the site; WhatsApp is a link.
 
-Not tested, because the build machine had no network:
+## Still missing
 
-- `npm install` and the real `vite build`. The test bundle was made with esbuild from the same source.
-- `tsc` type checking. The build does not depend on it.
-- Lighthouse scores and the live GitHub Pages deployment.
+- Screenshots for Monivo and FlixSan; a product screenshot for Acadivo (an event photo is used).
+- Images, dates and verification links for the C# .NET MVC certificate (issuer too) and the MCI Kotli course.
+- The CV still says "Ahsan Amin", uses `linkedin.com/in/ahsan-amin-gorsi`, and describes the exam paper tool as ASP.NET MVC and FlixSan as using external APIs.
+
+## Naming note
+
+`acadivo.com` belongs to an unrelated company. The site does not link to it.

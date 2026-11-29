@@ -1,5 +1,7 @@
 # Extracted information
 
+> Historical notes from 13 November 2026. Several items are out of date; see `content-verification.md` for the current facts.
+
 Sources, in order of trust: (1) your brief, (2) the CV PDF in the archive, (3) your public GitHub profile and repositories, (4) the old site source and the live site at ahsanamingorsi.com (identical to each other). Inspected 13 November 2026.
 
 ## Identity and contact

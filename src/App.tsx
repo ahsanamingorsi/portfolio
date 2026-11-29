@@ -7,15 +7,11 @@ import { useHotkey } from './hooks/useHotkey';
 import { useTheme } from './hooks/useTheme';
 import { matchPath, Router, useRouter } from './lib/router';
 import HomePage from './pages/HomePage';
+import NotFoundPage from './pages/NotFoundPage';
+import ProjectPage from './pages/ProjectPage';
 
-// Split out of the first load: only fetched when needed.
-const ProjectPage = lazy(() => import('./pages/ProjectPage'));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+// Split out of the first load: only fetched when the search is opened.
 const CommandPalette = lazy(() => import('./components/navigation/CommandPalette'));
-
-function PageLoading() {
-  return <div className="page-loading" role="status"><span />Loading</div>;
-}
 
 function Shell() {
   const { path } = useRouter();
@@ -35,16 +31,14 @@ function Shell() {
 
   let page;
   if (path === '/') page = <HomePage />;
-  else if (project) page = <ProjectPage project={project} />;
+  else if (project) page = <ProjectPage key={project.slug} project={project} />;
   else page = <NotFoundPage onOpenPalette={openPalette} />;
 
   return (
     <>
       <ScrollChrome />
       <Header themePref={pref} onCycleTheme={cycle} onOpenPalette={openPalette} />
-      <main id="main" key={path} className="page" tabIndex={-1}>
-        <Suspense fallback={<PageLoading />}>{page}</Suspense>
-      </main>
+      <main id="main" key={path} className="page" tabIndex={-1}>{page}</main>
       <Footer />
       {paletteLoaded && (
         <Suspense fallback={null}>
@@ -55,6 +49,7 @@ function Shell() {
   );
 }
 
-export default function App() {
-  return <Router><Shell /></Router>;
+/** `initialPath` is only used when pages are pre-rendered at build time. */
+export default function App({ initialPath }: { initialPath?: string }) {
+  return <Router initialPath={initialPath}><Shell /></Router>;
 }

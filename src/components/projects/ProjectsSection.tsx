@@ -4,7 +4,6 @@ import type { Project, ProjectCategory } from '../../data/types';
 import { FilterChips } from '../ui/Chips';
 import { Icon } from '../ui/Icon';
 import { Section } from '../ui/Section';
-import { GitHubRepos } from './GitHubRepos';
 import { ProjectCard } from './ProjectCard';
 
 type Filter = 'All' | ProjectCategory;
@@ -15,11 +14,13 @@ export function ProjectsSection() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('featured');
 
+  // Categories with at least one project.
+  const used = useMemo(() => projectCategories.filter((c) => projects.some((p) => p.categories.includes(c))), []);
   const counts = useMemo(() => {
     const c: Partial<Record<Filter, number>> = { All: projects.length };
-    for (const cat of projectCategories) c[cat] = projects.filter((p) => p.categories.includes(cat)).length;
+    for (const cat of used) c[cat] = projects.filter((p) => p.categories.includes(cat)).length;
     return c;
-  }, []);
+  }, [used]);
 
   const visible = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -40,9 +41,9 @@ export function ProjectsSection() {
   const reset = () => { setFilter('All'); setQuery(''); setSort('featured'); };
 
   return (
-    <Section id="projects" title="Featured projects" lead="A startup in progress, tools I have shipped and ideas I am still testing. Each one says plainly what stage it is at." tone="raised">
+    <Section id="projects" title="Projects" lead="Products and tools I have built or am building. Each one shows the stage it is really at.">
       <div className="toolbar toolbar--projects">
-        <FilterChips label="Project category" options={['All', ...projectCategories] as const} value={filter} onChange={setFilter} counts={counts} />
+        <FilterChips label="Project category" options={['All', ...used]} value={filter} onChange={setFilter} counts={counts} />
         <div className="toolbar__right">
           <label className="field field--search">
             <span className="sr-only">Search projects</span>
@@ -72,8 +73,6 @@ export function ProjectsSection() {
           <button className="btn" onClick={reset}>Clear search and filters</button>
         </div>
       )}
-
-      <GitHubRepos />
     </Section>
   );
 }

@@ -1,88 +1,77 @@
-# AAG portfolio
+# Ahsan Amin Gorsi: portfolio
 
-Personal site of Ahsan Amin Gorsi. Developer. Creator. Entrepreneur.
+Personal website at https://ahsanamingorsi.com/
 
-React 19, TypeScript and Vite. No runtime dependencies beyond React: routing, icons, motion and styling are small local modules, which keeps the JavaScript near 75 KB gzipped.
+React 19, TypeScript and Vite. The only runtime dependencies are React and the self-hosted Inter font. Routing, icons and styling are small local modules. Pages are pre-rendered to HTML at build time.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # vite build + scripts/postbuild.mts -> dist/
+npm run build      # browser build, server build, then pre-render -> dist/
 npm run preview    # serve dist/ locally
-npm run typecheck  # optional: tsc --noEmit
-npm run images     # regenerate WebP derivatives and icons after adding images
+npm run typecheck
+npm run images     # regenerate WebP derivatives, icons, favicons and the share image
 ```
-
-Commit the `package-lock.json` that the first `npm install` creates. The workflow then uses `npm ci`.
 
 ## Edit content
 
-All content lives in `src/data/`. Components never hold copy.
+All content lives in `src/data/`.
 
 | File | Controls |
 | --- | --- |
-| `personal.ts` | Name, intro, availability indicator, about text, facts, milestones |
-| `projects.ts` | Project cards and case study pages (one object per project) |
-| `skills.ts` | Skills, categories, using / learning |
-| `experience.ts` | Experience and education timelines |
-| `achievements.ts` | Awards and certificates (`resume: true` lists one in the Resume section) |
-| `creator-work.ts` | Content categories, videos, design work |
-| `gallery.ts`, `services.ts`, `social-links.ts`, `navigation.ts`, `images.ts`, `seo.ts` | As named |
+| `personal.ts` | Name, role, headline, intro, availability, about text, education |
+| `projects.ts` | Project cards and project pages (one object per project) |
+| `skills.ts` | Skill groups |
+| `experience.ts` | Experience timeline |
+| `achievements.ts` | Awards, certificates and courses |
+| `social-links.ts` | Profile links (also update the JSON-LD in `index.html` and `public/llms.txt`) |
+| `images.ts`, `navigation.ts`, `inquiries.ts`, `seo.ts` | As named |
 
-Availability: `personal.availability` (`show`, `open`, `label`).
+**Add a project:** append an object to `projects`. Its card, page, search entry, static HTML and sitemap line are created automatically.
 
-Add a project: append an object to `projects`. Its page, sitemap entry, command palette entry and static HTML file are created at build time.
+**Add a screenshot or certificate image:** put the file in `public/source/images/`, add a line to `scripts/optimize-images.mjs` and to `src/data/images.ts`, run `npm run images`, then reference it from `projects.ts` (`cover`, `screenshots`) or `achievements.ts` (`images`).
 
-Add an image: put the file in `public/source/images/`, add a line to `scripts/optimize-images.mjs` and to `src/data/images.ts`, run `npm run images`.
+**New CV:** replace `public/source/Resume/Ahsan Amin - Resume.pdf` (same file name), then replace `public/images/optimized/resume-preview-1100.webp` with an image of the first page, 1100px wide.
 
-New CV: replace `public/source/Resume/Ahsan Amin - Resume.pdf` (same file name), then replace `public/images/optimized/resume-preview-1100.webp` with an image of the first page, 1100px wide.
+**Share image:** `npm run images` rebuilds `public/og-image.jpg` only if `scripts/fonts/Inter-variable.ttf` exists (not committed; `Inter[opsz,wght].ttf` from github.com/google/fonts, folder `ofl/inter`).
 
 ## Structure
 
 ```
 src/
-  components/   layout, navigation, hero, about, skills, projects, timeline,
-                achievements, creator, gallery, services, resume, contact, ui
-  pages/        HomePage, ProjectPage (case study template), NotFoundPage
+  components/   layout, navigation, hero, about, projects, skills, timeline,
+                resume, achievements, contact, ui
+  pages/        HomePage, ProjectPage, NotFoundPage
   data/         typed content
-  hooks/        useTheme, useInView, useActiveSection, useHotkey
-  lib/          router, seo, contact (mailto, validation), github, site (asset URLs)
+  hooks/        useTheme, useActiveSection, useHotkey
+  lib/          router, seo, contact (mailto, validation), site (asset URLs)
   styles/       tokens, base, layout, hero, sections, overlays
-public/         CNAME, robots.txt, og-image.png, icons/, images/optimized/,
-                source/ (original assets at their old paths)
-scripts/        optimize-images.mjs, postbuild.mts, og-image.html
-docs/           extracted-information.md, asset-inventory.md, content-verification.md
+  main.tsx      browser entry
+  entry-server.tsx  used only to pre-render pages
+scripts/        optimize-images.mjs, postbuild.mts
+public/         CNAME, robots.txt, llms.txt, icons, images
+docs/           content verification and asset notes
 ```
 
-## Deploy to GitHub Pages
+## Deploy
 
-The custom domain is kept by `public/CNAME` (contains `ahsanamingorsi.com`). The build fails if that file is missing or changed. DNS is not touched.
+GitHub Pages, through `.github/workflows/deploy.yml`, on every push to `main`. The custom domain comes from `public/CNAME`; the build fails if that file is missing or changed.
 
-1. Replace the contents of your current portfolio repository with this project (keep the `.git` folder) and push to `main`.
-2. Repository **Settings > Pages > Build and deployment > Source**: choose **GitHub Actions**. Your old site was most likely served straight from a branch; this is the one setting that has to change.
-3. Still on that page, check that **Custom domain** shows `ahsanamingorsi.com` and **Enforce HTTPS** is ticked.
-4. The **Deploy to GitHub Pages** workflow runs on every push to `main`.
+Project pages are served at `/projects/<slug>/`. Unknown paths get `404.html`.
 
-If your default branch is not `main`, change it in `.github/workflows/deploy.yml`.
+### After a deploy, check
 
-### Routing on GitHub Pages
-
-URLs are real paths (`/projects/acadivo`). After the Vite build, `scripts/postbuild.mts` writes an HTML file for each project route with its own title, description and canonical URL, so a refresh or shared link returns HTTP 200. Unknown paths get `404.html`, which loads the app and shows the custom not-found page. The same script writes `sitemap.xml`.
-
-### After the first deploy, check
-
-- https://ahsanamingorsi.com/projects/acadivo loads directly and after a refresh
-- https://ahsanamingorsi.com/anything-else shows the custom 404
-- https://ahsanamingorsi.com/source/images/Award.jpeg still loads (old asset URLs preserved)
-- Download CV, WhatsApp and each social link
-- The link preview, by pasting the URL into WhatsApp or LinkedIn's Post Inspector
+- A project page loads directly and after a refresh
+- An unknown address shows the custom 404 page
+- Resume, WhatsApp and each profile link
+- The link preview (LinkedIn Post Inspector, or paste the address into WhatsApp)
 - Lighthouse in Chrome DevTools, mobile preset
 
 ## Contact form
 
-The site is static, so the form does not send anything itself. It validates, then opens the visitor's email app with the message filled in, and says so. To switch to a form service later (Formspree, Web3Forms), replace the `window.location.href = mailtoUrl(...)` line in `src/components/contact/ContactForm.tsx` with a `fetch` to the service and show success only when the response is OK.
+The site is static, so the form does not send anything itself. It validates, then opens the visitor's email app with the message filled in, and says so. To use a form service later, replace the `window.location.href = mailtoUrl(...)` line in `src/components/contact/ContactForm.tsx` with a `fetch` to the service and show success only when the response is OK.
 
 ## Keyboard
 
