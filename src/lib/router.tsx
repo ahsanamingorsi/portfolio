@@ -47,13 +47,15 @@ export function Router({ children }: { children: ReactNode }) {
     const id = requestAnimationFrame(() => {
       const el = loc.hash ? document.getElementById(loc.hash) : null;
       if (el) {
-        el.scrollIntoView();
+        // On first load a long smooth scroll can be cancelled part way, so jump.
+        const how: ScrollIntoViewOptions = { behavior: loc.key === 0 ? 'instant' : 'auto' };
+        el.scrollIntoView(how);
         if (el.tabIndex < 0) el.tabIndex = -1;
         el.focus({ preventScroll: true });
         // Content above the target can still change height (lazy data). Re-align once,
         // unless the visitor has started scrolling on their own.
         events.forEach((e) => window.addEventListener(e, onTouch, { passive: true, once: true }));
-        settle = window.setTimeout(() => { if (!touched) el.scrollIntoView(); }, 900);
+        settle = window.setTimeout(() => { if (!touched) el.scrollIntoView(how); }, 900);
       } else if (!loc.hash) {
         window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       }

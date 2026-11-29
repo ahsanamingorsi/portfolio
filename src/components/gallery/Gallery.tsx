@@ -4,7 +4,7 @@ import type { GalleryCategory } from '../../data/types';
 import { FilterChips } from '../ui/Chips';
 import { Img } from '../ui/Img';
 import { Lightbox } from '../ui/Lightbox';
-import { Section } from '../ui/Section';
+import { SubSection } from '../ui/SubSection';
 
 type Filter = 'All' | GalleryCategory;
 
@@ -19,22 +19,22 @@ export function Gallery() {
   );
 
   return (
-    <Section id="gallery" title="Gallery" lead="Events, awards, design work and the desk it all happens at. Use the arrow keys inside the viewer." tone="raised">
+    <SubSection id="gallery" title="Gallery" lead="Events, awards, design work and the desk it all happens at. Use the arrow keys inside the viewer.">
       <div className="toolbar">
         <FilterChips label="Gallery category" options={options} value={filter} onChange={(f) => { setFilter(f); setOpen(null); }} />
       </div>
       <p className="sr-only" role="status">{visible.length} images shown</p>
-      <ul className="masonry">
+      <ul className="ggrid">
         {visible.map((g, i) => (
           <li key={g.id}>
             <button className="tile" onClick={() => setOpen(i)} aria-label={`View image: ${g.caption}`}>
-              <Img image={g.image} alt="" sizes="(max-width: 600px) 92vw, (max-width: 1000px) 46vw, 370px" />
+              <Img image={g.image} alt="" sizes="(max-width: 600px) 46vw, (max-width: 1000px) 31vw, 230px" />
               <span className="tile__caption">{g.caption}</span>
             </button>
           </li>
         ))}
       </ul>
       <Lightbox items={items} index={open} onIndex={setOpen} />
-    </Section>
+    </SubSection>
   );
 }

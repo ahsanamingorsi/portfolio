@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { achievements } from '../../data/achievements';
 import type { IconName, AchievementKind } from '../../data/types';
+import { Gallery } from '../gallery/Gallery';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 import { Lightbox } from '../ui/Lightbox';
@@ -36,6 +37,7 @@ export function Achievements() {
         })}
       </ul>
       <Lightbox items={items} index={open} onIndex={setOpen} />
+      <Gallery />
     </Section>
   );
 }

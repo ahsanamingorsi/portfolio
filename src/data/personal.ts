@@ -29,6 +29,13 @@ export const personal = {
   intro:
     'Software developer, technology enthusiast, and aspiring entrepreneur focused on building useful digital products and solving real problems through technology.',
 
+  /** Verified highlights shown under the hero. */
+  highlights: [
+    { value: '2023 to 2027', label: 'BS Computer Science, University of Kotli' },
+    { value: 'Acadivo', label: 'Founder of an educational platform' },
+    { value: 'EIC 25', label: 'Recognition Award, 2025' },
+  ],
+
   heroTech: ['C#', '.NET', 'ASP.NET MVC', 'SQL Server', 'JavaScript', 'TypeScript', 'Git'],
 
   about: {

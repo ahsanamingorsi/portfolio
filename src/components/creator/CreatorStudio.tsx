@@ -18,14 +18,6 @@ function VideoGrid() {
   const [playing, setPlaying] = useState<VideoItem | null>(null);
   const visible = videos.filter((v) => !platformOf[filter] || v.platform === platformOf[filter]);
 
-  if (videos.length === 0) {
-    return (
-      <div className="empty empty--left">
-        <p><strong>No videos are listed here yet.</strong> New uploads appear on the channels above first.</p>
-      </div>
-    );
-  }
-
   return (
     <>
       <FilterChips label="Platform" options={['All', 'YouTube', 'Instagram', 'TikTok'] as const} value={filter} onChange={setFilter} />
@@ -110,10 +102,14 @@ export function CreatorStudio() {
           </ul>
         </div>
         <div>
-          <h3 className="subhead">Videos</h3>
-          <VideoGrid />
+          {videos.length > 0 && (
+            <div className="creator__videos">
+              <h3 className="subhead">Videos</h3>
+              <VideoGrid />
+            </div>
+          )}
 
-          <h3 className="subhead subhead--spaced">Design and media work</h3>
+          <h3 className="subhead">Design and media work</h3>
           <ul className="works">
             {creativeWork.map((w, i) => (
               <li key={w.id}>

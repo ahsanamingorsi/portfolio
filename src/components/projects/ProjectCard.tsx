@@ -20,11 +20,14 @@ export function ProjectCard({ project, feature }: { project: Project; feature?: 
       </Link>
       <div className="pcard__body">
         <p className="pcard__meta">
-          <span>{project.categories.join(', ')}</span>
+          <span><b>{String(project.order).padStart(2, '0')}</b> {project.categories.join(', ')}</span>
           <StatusBadge project={project} />
         </p>
         <h3 className="pcard__title"><Link to={`/projects/${project.slug}`}>{project.title}</Link></h3>
         <p className="pcard__summary">{project.summary}</p>
+        {feature && (
+          <p className="pcard__problem"><strong>The problem</strong>{project.caseStudy.problem}</p>
+        )}
         {project.stack.length > 0 && (
           <ul className="tags" aria-label="Technology stack">
             {project.stack.slice(0, feature ? 5 : 4).map((t) => <li key={t}>{t}</li>)}

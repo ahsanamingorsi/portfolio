@@ -42,7 +42,7 @@ export function Hero() {
           <h1 className="hero__name">
             <span>Ahsan Amin</span> <span>Gorsi</span>
           </h1>
-          <p className="hero__headline">Building Digital Products.<br />Engineering Ideas Into Reality.</p>
+          <p className="hero__headline"><span>Building Digital Products.</span> <span>Engineering Ideas Into Reality.</span></p>
 
           <p className="hero__intro">{personal.intro}</p>
 
@@ -59,12 +59,16 @@ export function Hero() {
         <div className="hero__visual">
           <div className="hero__frame">
             <Img image={images.profile} sizes="(max-width: 900px) 70vw, 420px" eager />
-            <span className="hero__tick hero__tick--tl" aria-hidden="true" />
-            <span className="hero__tick hero__tick--br" aria-hidden="true" />
           </div>
           <div className="hero__plate"><Logo height={28} /><span>{personal.tagline}</span></div>
         </div>
       </div>
+
+      <dl className="wrap hero__facts">
+        {personal.highlights.map((h) => (
+          <div key={h.value}><dt>{h.value}</dt><dd>{h.label}</dd></div>
+        ))}
+      </dl>
 
       <div className="wrap hero__foot">
         <ul className="hero__tech" aria-label="Technologies I work with">

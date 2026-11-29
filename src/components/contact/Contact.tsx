@@ -3,6 +3,7 @@ import { personal } from '../../data/personal';
 import { socialLinks } from '../../data/social-links';
 import { copyText } from '../../lib/contact';
 import { Icon } from '../ui/Icon';
+import { Services } from '../services/Services';
 import { Section } from '../ui/Section';
 import { ContactForm } from './ContactForm';
 
@@ -14,7 +15,7 @@ export function Contact() {
   };
 
   return (
-    <Section id="contact" title="Let’s build something" lead="A project, a collaboration, a video or an event. Write a message here, or use email or WhatsApp directly." tone="raised">
+    <Section id="contact" title="Let’s build something" lead="A project, a collaboration, a video or an event. Write a message here, or use email or WhatsApp directly." tone="brand">
       <div className="contact">
         <div className="contact__direct">
           <div className="contact__email">
@@ -47,6 +48,7 @@ export function Contact() {
         </div>
         <ContactForm />
       </div>
+      <Services />
     </Section>
   );
 }

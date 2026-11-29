@@ -42,7 +42,7 @@ const placedMark = (x, y, width, fill) =>
 // Favicons and touch icons: white mark on an Electric Cobalt rounded square.
 const markSvg = `
   <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-    <rect width="512" height="512" rx="96" fill="#315EFB"/>
+    <rect width="512" height="512" rx="96" fill="#0142FD"/>
     ${placedMark(76, (512 - (360 * mark.height) / mark.width) / 2, 360, '#FFFFFF')}
   </svg>`;
 await mkdir('public/icons', { recursive: true });
@@ -86,7 +86,7 @@ const ogSvg = `
     <rect width="1200" height="630" fill="url(#grid)"/>
     <image href="data:image/png;base64,${profileB64}" x="680" y="0" width="520" height="630" clip-path="url(#clip)"/>
     <path d="M700,40 V10 H730 M700,590 V620 H730" stroke="#65C7FF" stroke-width="4" fill="none"/>
-    ${placedMark(64, 64, 160, '#315EFB')}
+    ${placedMark(64, 64, 160, '#0142FD')}
   </svg>`;
 await sharp(Buffer.from(ogSvg))
   .composite([

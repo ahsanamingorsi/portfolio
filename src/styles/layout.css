@@ -57,6 +57,20 @@
 .section__lead { color: var(--muted); max-width: 60ch; margin-top: 0.9rem; font-size: 1.04rem; }
 .section__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
+/* Contact: a solid band of the logo blue, the same in both themes. */
+.section--brand {
+  --bg: rgba(8, 16, 56, 0.22); --card: rgba(255, 255, 255, 0.07); --border: rgba(255, 255, 255, 0.3);
+  --text: #FFFFFF; --muted: #E4EBFF; --accent: #FFFFFF; --accent-text: #FFFFFF;
+  --primary: #FFFFFF; --primary-hover: #E4EBFF; --on-primary: #0134CC;
+  background: #0142FD; color: var(--text);
+}
+.section--brand option { background: #FFFFFF; color: #101827; }
+
+.subsection { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid var(--border); }
+.subsection__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.subsection__title { font-size: clamp(1.35rem, 2.4vw, 1.75rem); }
+.subsection__lead { color: var(--muted); max-width: 60ch; margin-top: 0.4rem; font-size: 0.95rem; }
+
 /* Quiet reveal: sections rise and fade in once. */
 .section > .wrap { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
 .section.is-in > .wrap { opacity: 1; transform: none; }
@@ -73,8 +87,6 @@
 .pgrid > :nth-child(5), .agrid > :nth-child(5), .skillgroup ul > :nth-child(5) { transition-delay: 0.2s; }
 .pgrid > :nth-child(n+6), .agrid > :nth-child(n+6), .skillgroup ul > :nth-child(n+6) { transition-delay: 0.25s; }
 
-.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
-@media (max-width: 820px) { .twocol { grid-template-columns: 1fr; } }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--border); padding-top: 3rem; color: var(--muted); font-size: 0.9rem; }

@@ -56,9 +56,9 @@ export function SkillsExplorer() {
                       <strong>{s.name}</strong>
                       <span>{s.note}</span>
                     </span>
-                    <span className={`badge ${s.level === 'learning' ? 'badge--outline' : 'badge--neutral'}`}>
-                      {s.level === 'learning' ? 'Learning' : 'Using'}
-                    </span>
+                    {s.level === 'learning'
+                      ? <span className="badge badge--outline">Learning</span>
+                      : <span className="sr-only">Using</span>}
                   </li>
                 ))}
               </ul>

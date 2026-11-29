@@ -1,6 +1,6 @@
 /*
  * AAG "ELECTRIC COBALT" design tokens. Dark is the default theme; light
- * re-maps the same roles. `--primary` (Electric Cobalt) is the identity colour
+ * re-maps the same roles. `--primary` (the logo blue) is the identity colour
  * for fills; `--accent` is for highlights and `--accent-text` for small text.
  * Cobalt text on Midnight Navy and Sky text on Ice White both fail contrast,
  * so keep text on `--accent-text`.
@@ -13,8 +13,8 @@
   --border: #2A3A57;
   --text: #F4F7FF;                    /* Ice White */
   --muted: #8296B5;                   /* Steel Blue */
-  --primary: #315EFB;                 /* Electric Cobalt */
-  --primary-hover: #1937A8;           /* Deep Royal */
+  --primary: #0142FD;                 /* the logo blue */
+  --primary-hover: #0134CC;           /* Cobalt, darker */
   --accent: #65C7FF;                  /* Sky Accent */
 
   /* Derived roles */
@@ -35,7 +35,7 @@
   --wrap: 1180px;
   --gutter: clamp(1.1rem, 4vw, 2rem);
   --header-h: 64px;
-  --section-y: clamp(4rem, 9vw, 7.5rem);
+  --section-y: clamp(3.25rem, 6vw, 5rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: dark;
@@ -48,7 +48,7 @@
   --border: #D3DCEF;
   --text: #101827;
   --muted: #526583;                   /* Steel Blue darkened for text contrast */
-  --accent: #315EFB;
+  --accent: #0142FD;
   --accent-text: #1937A8;
   --overlay: rgba(16, 24, 39, 0.72);
   --shadow: 0 20px 44px -28px rgba(16, 24, 39, 0.35);

@@ -9,7 +9,8 @@ import { Dialog } from '../ui/Dialog';
 import { Icon } from '../ui/Icon';
 import { Logo } from '../ui/Logo';
 
-const sectionIds = sections.map((s) => s.id);
+// Nested blocks are skipped so their parent stays highlighted.
+const sectionIds = sections.filter((s) => !('nested' in s)).map((s) => s.id);
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 const themeIcon = { dark: 'moon', light: 'sun', auto: 'contrast' } as const;
 const nextThemeLabel = { dark: 'light', light: 'auto', auto: 'dark' } as const;
