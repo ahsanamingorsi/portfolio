@@ -6,7 +6,7 @@ What was checked, what conflicted, and what you should confirm before publishing
 
 | Topic | Old site | Other source | Site uses |
 | --- | --- | --- | --- |
-| LinkedIn URL | `/in/ahsanamingorsi` | Brief and CV: `/in/ahsan-amin-gorsi` | Brief and CV |
+| LinkedIn URL | `/in/ahsanamingorsi` | Brief and CV: `/in/ahsan-amin-gorsi` | `/in/ahsanamingorsi` (owner confirmed @ahsanamingorsi everywhere, 29 November 2026; update the CV) |
 | Canonical / Open Graph URLs | `https://your-domain.com/` placeholder (live right now) | | `https://ahsanamingorsi.com/` |
 | AskPaperGen status | "Running" | Brief: discontinued / archived | Archived. The old build is still online, so the link reads "Open archived build" |
 | AskPaperGen stack | ASP.NET MVC, C#, SQL Server | Live build and repository are a browser-based HTML/JavaScript tool | HTML, CSS, JavaScript, Bootstrap |

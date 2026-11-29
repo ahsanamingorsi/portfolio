@@ -84,5 +84,6 @@
 .footer__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1rem 1.5rem; }
 .footer__links a { display: inline-block; padding: 0.3rem 0; }
 .footer__links a:hover, .footer__base a:hover { color: var(--text); }
+.footer__grid .social-row { max-width: 16rem; }
 .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; margin-top: 2.5rem; padding-block: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; }
 @media (max-width: 820px) { .footer__grid { grid-template-columns: 1fr; } .footer { padding-bottom: 3.5rem; } }

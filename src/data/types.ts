@@ -4,7 +4,8 @@ export type IconName =
   | 'menu' | 'x' | 'copy' | 'check' | 'code' | 'server' | 'database' | 'layout' | 'palette'
   | 'video' | 'rocket' | 'wrench' | 'flask' | 'file' | 'play' | 'award' | 'calendar' | 'mapPin'
   | 'star' | 'chevronLeft' | 'chevronRight' | 'command' | 'users' | 'camera' | 'send' | 'alert'
-  | 'eye' | 'graduation' | 'briefcase' | 'home' | 'image' | 'contrast';
+  | 'eye' | 'graduation' | 'briefcase' | 'home' | 'image' | 'contrast'
+  | 'twitter' | 'facebook' | 'threads';
 
 /** A responsive image. `original` is the untouched asset path from the previous site. */
 export interface ImageAsset {
@@ -20,7 +21,7 @@ export interface ImageAsset {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'whatsapp';
+  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'twitter' | 'facebook' | 'threads' | 'whatsapp';
   label: string;
   handle: string;
   url: string;

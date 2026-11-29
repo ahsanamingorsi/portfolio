@@ -1,0 +1,42 @@
+# Ahsan Amin Gorsi
+
+> Ahsan Amin Gorsi is a .NET C# web developer and BSCS student from Kotli, Azad Kashmir, Pakistan. He builds web applications with ASP.NET MVC, C# and SQL Server, and is the founder of Acadivo, an educational platform for sharing academic materials. He is open to internships and collaborations.
+
+## Quick facts
+- Name: Ahsan Amin Gorsi (also written Ahsan Amin)
+- Role: .NET C# Web Developer, Founder of Acadivo
+- Education: BSCS (2023–2027), University of Kotli, Azad Jammu & Kashmir
+- Location: Khuiratta, Kotli, Azad Kashmir, Pakistan
+- Core stack: C#, ASP.NET MVC, SQL Server, HTML, CSS, JavaScript, TypeScript, Bootstrap, Git
+- Award: Recognition Award, Entrepreneurship Innovation Conference 2025 (EIC 25), University of Kotli
+- Availability: open to internships and collaborations
+- Contact: ahsanamingorsi@gmail.com, WhatsApp +92 349 5473628
+
+## Projects
+- Acadivo (MVP in development, not publicly launched): educational platform where students and teachers share and find academic materials (Angular, .NET Web API, SQL Server, C#; first build in ASP.NET MVC). https://ahsanamingorsi.com/projects/acadivo
+- AskPaperGen (archived): exam paper formatting tool with Urdu RTL, live A4 preview and PDF export (HTML, CSS, JavaScript, Bootstrap). https://ahsanamingorsi.github.io/AskPaperGen/
+- Flixsan (completed): movie information site showing trending movies from external APIs (HTML, CSS, JavaScript, ASP.NET Core MVC). https://github.com/ahsanamingorsi/FlixSan
+- LifeOS (experiment): personal productivity system. https://ahsanamingorsi.com/projects/lifeos
+- Monivo (concept): personal money management application. https://ahsanamingorsi.com/projects/monivo
+
+## Experience
+- Founder and Developer, Acadivo (2025–present)
+- Graphic Designer, SOCTECH Society, University of Kotli (2024–present)
+
+## Services
+- Web development, backend development, API development, UI/UX and graphic design, technical collaboration, technology content, product video production
+
+## Pages
+- [Portfolio home](https://ahsanamingorsi.com/): about, skills, projects, journey, achievements, creator studio, gallery, services, resume and contact
+- [Resume (PDF)](https://ahsanamingorsi.com/source/Resume/Ahsan%20Amin%20-%20Resume.pdf)
+
+## Profiles
+- GitHub: https://github.com/ahsanamingorsi
+- LinkedIn: https://www.linkedin.com/in/ahsanamingorsi/
+- YouTube: https://www.youtube.com/@ahsanamingorsi
+- Instagram: https://www.instagram.com/ahsanamingorsi/
+- TikTok: https://www.tiktok.com/@ahsanamingorsi
+- X: https://x.com/ahsanamingorsi
+- Facebook: https://www.facebook.com/ahsanamingorsi
+- Threads: https://www.threads.com/@ahsanamingorsi
+- Handle on all platforms: @ahsanamingorsi
