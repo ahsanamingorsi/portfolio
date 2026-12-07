@@ -3,11 +3,12 @@ import type { EducationEntry } from './types';
 
 export const personal = {
   name: 'Ahsan Amin Gorsi',
-  /** Professional label used in the hero and footer. */
+  /** Professional label used in the footer. */
   role: 'Software Developer | Founder | BSCS Student',
-  headline: 'Building software that solves real problems.',
+  /** Hero headline, one entry per line. The last line is coloured. */
+  headline: ['I turn ideas into', 'working software.'],
   intro:
-    'I’m a Computer Science student, software developer and founder of Acadivo. I enjoy turning ideas into useful digital products and building applications using modern web technologies.',
+    'I’m a Computer Science student from Kotli, AJK. I build web, desktop and mobile apps with .NET, and I’m creating Acadivo.',
   siteUrl: 'https://ahsanamingorsi.com',
   email: 'ahsanamingorsi@gmail.com',
   whatsappUrl: 'https://wa.me/923495473628',
@@ -23,6 +24,16 @@ export const personal = {
     show: true,
     open: true,
     label: 'Open to internships and collaborations',
+  },
+
+  /** The three parts of the logo in the hero. */
+  identity: {
+    hint: 'Tap a part of the logo to see who I am.',
+    roles: [
+      { id: 'dev', label: 'Developer', text: 'C#, ASP.NET Core, SQL Server and Angular. I built Life OS and AskPaperGen.' },
+      { id: 'founder', label: 'Founder', text: 'I started Acadivo in 2025, a platform for students and teachers to share study resources. The MVP is in development.' },
+      { id: 'student', label: 'Student', text: 'BS Computer Science at the University of Kotli, AJK, 2023–2027.' },
+    ],
   },
 
   heroTech: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'Angular', 'JavaScript', 'Git'],

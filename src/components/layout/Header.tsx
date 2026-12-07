@@ -66,7 +66,7 @@ export function Header({ themePref, onCycleTheme, onOpenPalette }: Props) {
           <button className="icon-btn" onClick={onCycleTheme} aria-label={themeLabel} title={themeLabel}>
             <Icon name={themeIcon[themePref]} />
           </button>
-          <a className="btn btn--primary header__cv" href={cv} target="_blank" rel="noopener">
+          <a className="slant slant--solid slant--small header__cv" href={cv} target="_blank" rel="noopener">
             Resume <span className="sr-only">(PDF, opens in a new tab)</span>
           </a>
           <button className="icon-btn header__burger" onClick={() => setMenuOpen(true)} aria-label="Open menu" aria-haspopup="dialog">

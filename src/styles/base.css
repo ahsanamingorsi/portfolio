@@ -54,6 +54,34 @@ main:focus, section:focus { outline: none; }
 }
 .icon-btn:hover { border-color: var(--accent); color: var(--accent-text); }
 
+/* Slanted button: only the shape is skewed, never the words. */
+.slant {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 52px; margin-inline: 14px; padding: 0 1.25rem;
+  font-weight: 600; font-size: 0.94rem; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.slant::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--slant));
+  border: 1.5px solid var(--border-strong); border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  transition: border-color 160ms ease;
+}
+.slant--solid { color: var(--on-primary); }
+.slant--solid::before {
+  border-color: var(--primary);
+  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%) 150% 0 / 300% 100% no-repeat var(--primary);
+  transition: background-position 600ms var(--ease-out), border-color 160ms ease;
+}
+.slant--small { min-height: 40px; margin-inline: 10px 12px; padding: 0 0.75rem; font-size: 0.88rem; }
+.slant svg { transition: transform 200ms var(--ease-out); }
+.slant:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .slant:hover::before { border-color: var(--accent); }
+  .slant--solid:hover::before { background-position: -50% 0; }
+  .slant:hover svg { transform: translateX(4px); }
+}
+
 .text-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; color: var(--accent-text); font-weight: 600; font-size: 0.92rem; }
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 

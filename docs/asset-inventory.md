@@ -4,7 +4,7 @@ Originals are kept under `public/source/` at stable paths. The site shows WebP d
 
 | Original | Shows | Used in |
 | --- | --- | --- |
-| `source/images/Profile img.png` | Studio portrait | Hero, share image |
+| `source/images/profile-2026.webp` | Portrait on a blue background | Hero, share image |
 | `source/images/gala-2026-portrait.jpg` | Portrait at the Entrepreneurial Gala 2026 | About |
 | `source/images/Award.jpeg` | EIC 25 award plaque | Achievements |
 | `source/images/eic-award-stage.jpg` | Receiving the award | Achievements viewer |
@@ -16,6 +16,6 @@ Originals are kept under `public/source/` at stable paths. The site shows WebP d
 | `source/images/projects/askpapergen-*.png` | AskPaperGen screens | AskPaperGen |
 | `source/Resume/Ahsan Amin - Resume.pdf` | CV | Resume button, Resume block |
 
-Kept only so that old links keep working, and not shown on the site: `source/images/Hero img.jpg`, `Hero img 2.jpg`, `AAG Logo.png`, `projects/lifeos.png`, and the matching `workspace-*` and `aag-logo-*` derivatives.
+Kept only so that old links keep working, and not shown on the site: `source/images/Profile img.png` (previous portrait), `Hero img.jpg`, `Hero img 2.jpg`, `AAG Logo.png`, `projects/lifeos.png`, and the matching `workspace-*` and `aag-logo-*` derivatives.
 
 The AAG mark is stored in `src/data/logo-mark.json`. Favicons, icons and `og-image.jpg` are generated from it.

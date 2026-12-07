@@ -20,6 +20,7 @@
 
   --accent-text: #3B82F6;
   --cyan-text: #06B6D4;
+  --headline-accent: #60A5FA;
   --on-primary: #FFFFFF;
   --overlay: rgba(5, 9, 17, 0.84);
   --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
@@ -35,9 +36,11 @@
   --radius-sm: 7px;
   --wrap: 1160px;
   --gutter: clamp(1.1rem, 4vw, 2rem);
-  --header-h: 68px;
+  --header-h: 76px;
   --section-y: clamp(3.5rem, 7vw, 6rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --slant: -33.4deg;                  /* the angle of the logo's long edge */
 
   color-scheme: dark;
 }
@@ -53,6 +56,7 @@
   --accent: #2563EB;
   --accent-text: #1D4ED8;
   --cyan-text: #0E7490;
+  --headline-accent: #2563EB;
   --overlay: rgba(11, 18, 32, 0.72);
   --shadow: 0 24px 48px -30px rgba(15, 23, 42, 0.32);
   --grid-line: rgba(15, 23, 42, 0.06);

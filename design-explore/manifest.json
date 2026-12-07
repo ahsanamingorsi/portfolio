@@ -1,0 +1,54 @@
+{
+  "lang": "en",
+  "nativeViewport": "1440x900",
+  "candidates": [
+    {
+      "source": "a-work-first.html",
+      "name": "A. Work First",
+      "concept": "Kaam pehle: pehli screen par hi asli projects.",
+      "typography": "Inter 750 headline, chota intro",
+      "palette": [
+        "#0B1220",
+        "#2563EB",
+        "#F9FAFB"
+      ],
+      "traits": [
+        "Dark",
+        "2 asli screenshots",
+        "Choti photo"
+      ]
+    },
+    {
+      "source": "b-editorial.html",
+      "name": "B. Editorial",
+      "concept": "Magazine jaisa: bari headline aur saare projects ki list.",
+      "typography": "Inter 800, 108px headline",
+      "palette": [
+        "#F8FAFC",
+        "#0B1220",
+        "#1D4ED8"
+      ],
+      "traits": [
+        "Light",
+        "Paanchon projects nazar aate hain",
+        "Bari typography"
+      ]
+    },
+    {
+      "source": "c-blueprint.html",
+      "name": "C. Blueprint",
+      "concept": "Engineer ki drawing: Life OS labels ke saath samjhaya hua.",
+      "typography": "Inter + monospace labels",
+      "palette": [
+        "#1D4ED8",
+        "#FFFFFF",
+        "#DBEAFE"
+      ],
+      "traits": [
+        "Cobalt blue",
+        "Annotated screenshot",
+        "Title block"
+      ]
+    }
+  ]
+}

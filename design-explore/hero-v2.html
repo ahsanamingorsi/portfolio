@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero preview: new style</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070B14;--text:#F4F7FB;--muted:#9AA8BF;--blue:#2563EB;--blue-text:#60A5FA;--line:#1D2940;--out:cubic-bezier(.23,1,.32,1);--gutter:clamp(18px,5.5vw,80px)}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.screen{min-height:100vh;display:flex;flex-direction:column}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 var(--gutter);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brandmark{fill:var(--blue)}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid #33415C;background:var(--bg);color:inherit;font:600 16px 'Inter',sans-serif;white-space:nowrap;cursor:pointer;transition:transform 160ms var(--out),background-color 160ms ease,border-color 160ms ease}
+.btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--blue-text)}.btn.p:hover{background:#1D4ED8}}
+main{position:relative;isolation:isolate;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:40px var(--gutter) 48px;overflow:clip}
+.stars{position:absolute;inset:0;z-index:-2}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#BFD4FF}
+.floor{position:absolute;left:-25%;right:-25%;bottom:0;height:46%;z-index:-1;perspective:420px;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
+.floor::before{content:'';position:absolute;inset:0;transform-origin:bottom;transform:rotateX(62deg);height:200%;top:-100%;background:linear-gradient(rgba(59,130,246,.38) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(59,130,246,.38) 1px,transparent 1px) 50% 0/72px 100%}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:24px;background:var(--bg)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#06B6D4;flex:none}
+h1{font-size:clamp(54px,8.2vw,124px);font-weight:800;letter-spacing:-.055em;line-height:.92}
+h1 span{display:block;white-space:nowrap}
+h1 .line{color:transparent;-webkit-text-stroke:2px var(--text);padding-bottom:.08em}
+.role{margin-top:22px;font-size:clamp(19px,2vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--blue-text)}
+.headline{margin-top:16px;font-weight:600}
+.intro{color:var(--muted);max-width:52ch;margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.links{display:flex;gap:24px;margin-top:22px;font-size:15px;font-weight:600;color:var(--muted)}
+.art{position:relative;justify-self:center;width:min(100%,560px);aspect-ratio:1}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.globe{fill:none;stroke:#2563EB;stroke-width:1;opacity:.28;animation:spin 90s linear infinite;transform-origin:center}
+.ring{fill:none;stroke-width:5;stroke-linecap:round}
+.ring.a{stroke:#E6EEFF}.ring.b{stroke:#3B82F6}
+.float{animation:float 7s ease-in-out infinite}
+.float.late{animation-delay:-3.5s}
+.art .logo{inset:22%;width:56%;height:56%;filter:drop-shadow(0 24px 40px rgba(2,6,23,.75))}
+.big{fill:var(--blue);animation:big 600ms var(--out) both}
+.small{fill:var(--blue);animation:small 550ms var(--out) 150ms both}
+@keyframes big{from{opacity:0;transform:translate(-70px,70px)}}
+@keyframes small{from{opacity:0;transform:translate(110px,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise 450ms var(--out) both;animation-delay:var(--d,0ms)}
+.strip{position:relative;overflow:hidden;border-block:1px solid var(--line);background:#0B1220}
+.track{display:flex;width:max-content;animation:slide 45s linear infinite}
+.track ul{display:flex;list-style:none}
+.track li{display:flex;align-items:center;gap:32px;padding:18px 0 18px 32px;font-weight:600;font-size:17px;white-space:nowrap}
+.track li::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (hover:hover){.strip:hover .track{animation-play-state:paused}}
+.motion{position:absolute;right:var(--gutter);top:14px;z-index:4}
+body.paused *{animation-play-state:paused!important}
+@media (max-width:860px){
+ nav,.brand span{display:none}
+ main{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding-top:12px}
+ .art{order:-1;width:min(100%,290px)}
+ h1{font-size:clamp(46px,16vw,96px)}
+ h1 .line{-webkit-text-stroke-width:1.5px}
+ .floor{height:24%}
+}
+@media (max-width:480px){.cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.motion{display:none}}
+</style></head><body>
+<div class="screen">
+<header><div class="brand"><svg class="brandmark" height="30" viewBox="0 0 514 457" aria-hidden="true"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4ZM469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg><span>Ahsan Amin Gorsi</span></div><nav><span>About</span><span>Projects</span><span>Skills</span><span>Experience</span><span>Contact</span></nav><button class="btn p sm">Resume</button></header>
+<main>
+<div class="stars" aria-hidden="true"><i style="left:33.1%;top:16.4%;opacity:0.61"></i><i style="left:9.0%;top:50.7%;opacity:0.45"></i><i style="left:7.6%;top:48.2%;opacity:0.27"></i><i style="left:43.6%;top:9.2%;opacity:0.30"></i><i style="left:42.8%;top:76.6%;opacity:0.32"></i><i style="left:23.4%;top:58.8%;opacity:0.77"></i><i style="left:57.4%;top:38.3%;opacity:0.79"></i><i style="left:6.5%;top:79.4%;opacity:0.41"></i><i style="left:15.8%;top:13.5%;opacity:0.42"></i><i style="left:80.3%;top:19.1%;opacity:0.57"></i><i style="left:63.3%;top:36.1%;opacity:0.55"></i><i style="left:8.0%;top:8.3%;opacity:0.36"></i><i style="left:67.3%;top:41.1%;opacity:0.42"></i><i style="left:58.2%;top:43.3%;opacity:0.41"></i><i style="left:78.3%;top:65.2%;opacity:0.38"></i><i style="left:57.1%;top:49.7%;opacity:0.73"></i><i style="left:72.0%;top:28.6%;opacity:0.79"></i><i style="left:13.3%;top:40.2%;opacity:0.67"></i><i style="left:16.6%;top:46.5%;opacity:0.27"></i><i style="left:66.1%;top:71.0%;opacity:0.57"></i><i style="left:86.0%;top:30.9%;opacity:0.63"></i><i style="left:59.1%;top:54.6%;opacity:0.50"></i><i style="left:82.6%;top:87.1%;opacity:0.51"></i><i style="left:65.8%;top:8.4%;opacity:0.64"></i><i style="left:64.1%;top:91.4%;opacity:0.70"></i><i style="left:29.3%;top:37.3%;opacity:0.62"></i><i style="left:4.2%;top:44.1%;opacity:0.34"></i><i style="left:13.2%;top:8.2%;opacity:0.67"></i><i style="left:14.4%;top:25.0%;opacity:0.47"></i><i style="left:85.7%;top:10.2%;opacity:0.50"></i><i style="left:54.7%;top:81.6%;opacity:0.70"></i><i style="left:84.9%;top:27.8%;opacity:0.48"></i><i style="left:36.4%;top:81.7%;opacity:0.78"></i><i style="left:16.5%;top:18.7%;opacity:0.38"></i><i style="left:24.4%;top:46.2%;opacity:0.57"></i><i style="left:27.2%;top:3.4%;opacity:0.48"></i><i style="left:37.4%;top:53.4%;opacity:0.77"></i><i style="left:68.3%;top:48.9%;opacity:0.59"></i><i style="left:66.9%;top:7.8%;opacity:0.74"></i><i style="left:76.9%;top:80.8%;opacity:0.69"></i><i style="left:39.7%;top:38.5%;opacity:0.31"></i><i style="left:62.9%;top:8.5%;opacity:0.29"></i><i style="left:22.0%;top:17.4%;opacity:0.44"></i><i style="left:7.0%;top:3.0%;opacity:0.33"></i><i style="left:11.7%;top:35.4%;opacity:0.26"></i><i style="left:85.9%;top:57.7%;opacity:0.33"></i></div>
+<div class="floor" aria-hidden="true"></div>
+<button class="btn sm motion" aria-pressed="false" onclick="const p=document.body.classList.toggle('paused');this.setAttribute('aria-pressed',p);this.textContent=p?'Play motion':'Pause motion'">Pause motion</button>
+<section>
+<p class="avail rise" style="--d:350ms"><i></i>Open to internships and collaborations</p>
+<h1 class="rise" style="--d:400ms"><span>Ahsan Amin</span> <span class="line">Gorsi</span></h1>
+<p class="role rise" style="--d:500ms">Software Developer | Founder | BSCS Student</p>
+<div class="rise" style="--d:580ms"><p class="headline">Building software that solves real problems.</p>
+<p class="intro">I’m a Computer Science student, software developer and founder of Acadivo. I enjoy turning ideas into useful digital products and building applications using modern web technologies.</p></div>
+<div class="rise" style="--d:660ms"><div class="cta"><button class="btn p">View My Projects →</button><button class="btn">Get In Touch</button></div>
+<div class="links"><span>GitHub</span><span>LinkedIn</span></div></div>
+</section>
+<div class="art">
+<svg viewBox="-280 -280 560 560" aria-hidden="true"><path class="globe" d="M-14.6 134.3L-142.6 60.9M-23.6 -8.2L104.4 -74.1M-104.4 74.1L-88.8 181.6M-14.6 134.3L0.0 225.4M-128.9 -69.4L-142.6 60.9M-119.0 208.4L-207.1 106.7M192.5 -111.7L192.5 27.6M0.0 -225.4L14.6 -134.3M-113.6 173.0L-207.1 106.7M-23.6 -147.5L-128.9 -69.4M216.1 35.8L128.9 69.4M-238.7 8.5L-192.5 -27.6M-119.0 208.4L-113.6 173.0M-104.4 74.1L-192.5 -27.6M207.1 118.8L192.5 27.6M-14.6 134.3L88.8 55.5M104.4 -74.1L88.8 55.5M-142.6 60.9L-113.6 173.0M113.6 -173.0L14.6 -134.3M-113.6 -210.6L-142.6 -164.6M-142.6 -164.6L-128.9 -69.4M207.1 -106.7L113.6 -173.0M-88.8 -55.5L14.6 -134.3M0.0 -225.4L-14.6 -230.5M216.1 35.8L207.1 -106.7M-23.6 -8.2L-128.9 -69.4M-113.6 -210.6L0.0 -225.4M23.6 147.5L142.6 164.6M23.6 8.2L23.6 147.5M104.4 -74.1L192.5 27.6M-216.1 -35.8L-207.1 -118.8M192.5 27.6L238.7 -8.5M216.1 35.8L142.6 164.6M88.8 -181.6L119.0 -208.4M-23.6 -147.5L-23.6 -8.2M192.5 -111.7L238.7 -8.5M113.6 210.6L0.0 225.4M23.6 8.2L142.6 -60.9M-216.1 -35.8L-142.6 60.9M-192.5 111.7L-192.5 -27.6M-104.4 74.1L-192.5 111.7M-192.5 111.7L-207.1 106.7M119.0 156.4L88.8 55.5M23.6 147.5L-88.8 181.6M-113.6 173.0L0.0 225.4M216.1 35.8L142.6 -60.9M119.0 156.4L192.5 27.6M-192.5 111.7L-238.7 8.5M142.6 164.6L207.1 118.8M-104.4 74.1L23.6 147.5M-192.5 111.7L-119.0 208.4M-14.6 134.3L-113.6 173.0M0.0 -225.4L119.0 -208.4M-238.7 8.5L-207.1 106.7M88.8 -181.6L192.5 -111.7M-142.6 -164.6L-216.1 -35.8M-216.1 -35.8L-128.9 -69.4M-23.6 -8.2L88.8 55.5M119.0 156.4L207.1 118.8M-238.7 8.5L-207.1 -118.8M216.1 35.8L238.7 -8.5M-119.0 -156.4L-88.8 -55.5M-104.4 74.1L23.6 8.2M142.6 -60.9L128.9 69.4M-23.6 -147.5L-14.6 -230.5M216.1 35.8L207.1 118.8M-88.8 -55.5L-192.5 -27.6M23.6 8.2L14.6 -134.3M14.6 230.5L142.6 164.6M113.6 210.6L207.1 118.8M-23.6 -8.2L-142.6 60.9M207.1 -106.7L142.6 -60.9M88.8 -181.6L-23.6 -147.5M128.9 69.4L142.6 164.6M-119.0 208.4L-88.8 181.6M-14.6 -230.5L119.0 -208.4M-119.0 -156.4L-192.5 -27.6M-88.8 181.6L14.6 230.5M14.6 230.5L113.6 210.6M207.1 118.8L238.7 -8.5M-142.6 -164.6L-14.6 -230.5M192.5 27.6L88.8 55.5M-216.1 -35.8L-207.1 106.7M-119.0 208.4L14.6 230.5M-192.5 111.7L-88.8 181.6M88.8 -181.6L104.4 -74.1M-142.6 60.9L-207.1 106.7M-119.0 -156.4L14.6 -134.3M0.0 -225.4L113.6 -173.0M113.6 210.6L142.6 164.6M-142.6 -164.6L-23.6 -147.5M14.6 230.5L0.0 225.4M113.6 -173.0L119.0 -208.4M88.8 -181.6L-14.6 -230.5M0.0 -225.4L-119.0 -156.4M-104.4 74.1L-88.8 -55.5M-207.1 -118.8L-192.5 -27.6M207.1 -106.7L192.5 -111.7M-207.1 -118.8L-119.0 -156.4M119.0 156.4L113.6 210.6M-14.6 134.3L-23.6 -8.2M-113.6 -210.6L-119.0 -156.4M14.6 230.5L23.6 147.5M23.6 147.5L128.9 69.4M-23.6 -147.5L104.4 -74.1M119.0 156.4L0.0 225.4M192.5 -111.7L119.0 -208.4M-14.6 134.3L119.0 156.4M23.6 8.2L-88.8 -55.5M-119.0 208.4L0.0 225.4M207.1 -106.7L119.0 -208.4M207.1 -106.7L238.7 -8.5M104.4 -74.1L192.5 -111.7M23.6 8.2L128.9 69.4M-238.7 8.5L-216.1 -35.8M142.6 -60.9L113.6 -173.0M142.6 -60.9L14.6 -134.3M-142.6 -164.6L-207.1 -118.8M-113.6 -210.6L-207.1 -118.8M-113.6 -210.6L-14.6 -230.5"/>
+<g class="float"><g transform="rotate(-12)"><path class="ring b" d="M-262 20A262 74 0 0 1 262 20"/></g></g>
+<g class="float late"><g transform="rotate(9)"><path class="ring a" d="M-236 40A236 62 0 0 1 236 40"/></g></g></svg>
+<svg class="logo" viewBox="0 0 514 457" role="img" aria-label="Ahsan Amin Gorsi logo"><path class="big" d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4Z"/><path class="small" d="M469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg>
+<svg viewBox="-280 -280 560 560" aria-hidden="true">
+<g class="float"><g transform="rotate(-12)"><path class="ring b" d="M262 20A262 74 0 0 1 -262 20"/></g></g>
+<g class="float late"><g transform="rotate(9)"><path class="ring a" d="M236 40A236 62 0 0 1 -236 40"/></g></g></svg>
+</div>
+</main>
+<div class="strip" aria-label="Technologies I work with"><div class="track"><ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li></ul><div aria-hidden="true"><ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li></ul></div></div></div>
+</div>
+
+</body></html>

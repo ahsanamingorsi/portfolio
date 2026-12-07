@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero preview: logo window</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--out:cubic-bezier(.23,1,.32,1);--gutter:clamp(18px,5.5vw,80px)}
+body{background:#0B1220;color:#F9FAFB;font:400 16px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brandmark{fill:#2563EB}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500;color:#94A3B8}
+.btn,.pick{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;border:1px solid #5C6C88;background:none;color:inherit;font:600 15px 'Inter',sans-serif;white-space:nowrap;cursor:pointer;transition:transform 160ms var(--out),background-color 160ms ease,border-color 160ms ease}
+.btn.p{background:#2563EB;border-color:#2563EB;color:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.pick{min-height:44px;padding:0 18px;font-size:14px;border-color:#223049;color:#94A3B8}
+.pick[aria-pressed=true]{background:#2563EB;border-color:#2563EB;color:#fff}
+.btn:active,.pick:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.pick:hover{border-color:#3B82F6}.btn.p:hover{background:#1D4ED8}}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:32px var(--gutter)}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;border:1px solid #223049;border-radius:999px;font-size:13px;font-weight:500;color:#94A3B8;margin-bottom:26px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#06B6D4;flex:none}
+.name{font-size:22px;font-weight:700;line-height:1.35}
+.role{font:500 13px/1.7 ui-monospace,Consolas,monospace;color:#06B6D4}
+h1{font-size:clamp(38px,4.8vw,68px);font-weight:750;letter-spacing:-.04em;line-height:1.04;max-width:13ch;margin-top:22px;text-wrap:balance}
+.intro{color:#94A3B8;max-width:52ch;margin-top:22px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.links{display:flex;gap:24px;margin-top:20px;font-size:15px;font-weight:600;color:#94A3B8}
+.window{justify-self:center;width:100%;max-width:640px;display:grid;justify-items:center;gap:18px}
+.mark{width:100%;max-height:58vh;height:auto;overflow:visible;aspect-ratio:514/457}
+.edge{fill:none;stroke:#2563EB;stroke-width:5;stroke-linejoin:round}
+.shot{opacity:0;transform:scale(1.06);transform-origin:center;transition:opacity 450ms ease,transform 700ms var(--out)}
+.shot.on{opacity:1;transform:none}
+.big{animation:big 600ms var(--out) both}
+.small{animation:small 550ms var(--out) 150ms both}
+@keyframes big{from{opacity:0;transform:translate(-70px,70px)}}
+@keyframes small{from{opacity:0;transform:translate(110px,0)}}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pause{width:44px;padding:0}
+.info{display:grid;text-align:center;font-size:14px;color:#94A3B8;min-height:46px}
+.about{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 250ms}
+.about.on{opacity:1;visibility:visible}
+.about b{color:#60A5FA;margin-right:6px}
+footer{margin:0 var(--gutter);padding:20px 0;border-top:1px solid #223049}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;font:500 13px ui-monospace,Consolas,monospace;color:#94A3B8}
+@media (max-width:860px){
+ nav,.brand span{display:none}
+ main{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:8px 40px;align-content:start}
+ .window{order:-1;gap:14px}
+ .mark{width:min(100%,320px)}
+}
+@media (max-width:480px){.cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pause{display:none}}
+</style></head><body>
+<header><div class="brand"><svg class="brandmark" height="30" viewBox="0 0 514 457" aria-hidden="true"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4ZM469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg><span>Ahsan Amin Gorsi</span></div><nav><span>About</span><span>Projects</span><span>Skills</span><span>Experience</span><span>Contact</span></nav><button class="btn p sm">Resume</button></header>
+<main>
+<section>
+<p class="avail"><i></i>Open to internships and collaborations</p>
+<p class="name">Ahsan Amin Gorsi</p>
+<p class="role">Software Developer | Founder | BSCS Student</p>
+<h1>Building software that solves real problems.</h1>
+<p class="intro">I’m a Computer Science student, software developer and founder of Acadivo. I enjoy turning ideas into useful digital products and building applications using modern web technologies.</p>
+<div class="cta"><button class="btn p">View My Projects</button><button class="btn">Get In Touch</button></div>
+<div class="links"><span>GitHub</span><span>LinkedIn</span></div>
+</section>
+<div class="window" id="win">
+<svg class="mark" viewBox="0 0 514 457" role="img" aria-label="Logo showing screenshots of my projects">
+<defs><clipPath id="c-big"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4Z"/></clipPath><clipPath id="c-small"><path d="M469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></clipPath></defs>
+<g class="big"><g clip-path="url(#c-big)"><rect width="514" height="457" fill="#E8EFFC"/><image class="shot on" data-p="0" href="../public/images/optimized/lifeos-dashboard-light-1280.webp" x="-264" y="0" width="853" height="457" preserveAspectRatio="xMidYMid slice"/><image class="shot" data-p="1" href="../public/images/optimized/askpapergen-home-1024.webp" x="0" y="0" width="520" height="457" preserveAspectRatio="xMidYMid slice"/></g><path class="edge" d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4Z"/></g><g class="small"><g clip-path="url(#c-small)"><rect width="514" height="457" fill="#E8EFFC"/><image class="shot on" data-p="0" href="../public/images/optimized/lifeos-dashboard-light-1280.webp" x="-264" y="0" width="853" height="457" preserveAspectRatio="xMidYMid slice"/><image class="shot" data-p="1" href="../public/images/optimized/askpapergen-home-1024.webp" x="0" y="0" width="520" height="457" preserveAspectRatio="xMidYMid slice"/></g><path class="edge" d="M469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></g>
+</svg>
+<div class="picks"><button class="pick" data-p="0" aria-pressed="true">Life OS</button><button class="pick" data-p="1" aria-pressed="false">AskPaperGen</button><button class="pick pause" aria-label="Pause slideshow" aria-pressed="false">❚❚</button></div>
+<div class="info" aria-live="off"><p class="about on" data-p="0"><b>Released</b> Planner for tasks, studies and goals on Windows and Android.</p><p class="about" data-p="1"><b>Active</b> Exam paper formatting with Urdu support and PDF export.</p></div>
+</div>
+</main>
+<footer><ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li></ul></footer>
+<script>
+const all = s => [...document.querySelectorAll(s)], win = document.getElementById('win'), pause = document.querySelector('.pause');
+let now = 0, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(k) {
+  now = k;
+  all('.shot,.about').forEach(e => e.classList.toggle('on', +e.dataset.p === k));
+  all('.pick[data-p]').forEach(e => e.setAttribute('aria-pressed', +e.dataset.p === k));
+}
+function stop(v) { stopped = v; pause.textContent = v ? '▶' : '❚❚'; pause.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); }
+all('.pick[data-p]').forEach(b => b.onclick = () => { stop(true); show(+b.dataset.p); });
+pause.onclick = () => stop(!stopped);
+setInterval(() => { if (!stopped && !document.hidden && !win.matches(':hover')) show((now + 1) % 2); }, 4500);
+</script>
+</body></html>

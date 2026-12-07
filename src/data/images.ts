@@ -7,7 +7,7 @@ import type { ImageAsset } from './types';
  */
 export const images = {
   profile: {
-    original: 'source/images/Profile img.png', slug: 'profile', widths: [480, 960],
+    original: 'source/images/profile-2026.webp', slug: 'profile', widths: [480, 960],
     width: 960, height: 960, alt: 'Portrait of Ahsan Amin Gorsi in a navy blazer',
   },
   galaPortrait: {

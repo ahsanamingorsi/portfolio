@@ -1,60 +1,65 @@
-import { images } from '../../data/images';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { personal } from '../../data/personal';
 import { socialLink } from '../../data/social-links';
 import { Link } from '../../lib/router';
 import { Icon } from '../ui/Icon';
-import { Img } from '../ui/Img';
+import { IdentityLogo } from './IdentityLogo';
+
+// The entrance plays once per visit, not each time the visitor comes back to the home page.
+let introPlayed = false;
+
+const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties;
 
 export function Hero() {
   const profiles = [socialLink('github'), socialLink('linkedin')];
-  const { availability } = personal;
+  const { availability, headline } = personal;
+  const [intro] = useState(() => !introPlayed);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => { introPlayed = true; }, []);
 
   return (
-    <section className="hero" id="top" aria-label="Introduction">
-      <div className="hero__bg" aria-hidden="true" />
+    <section className={`hero ${intro ? 'is-intro' : ''} ${paused ? 'is-paused' : ''}`} id="top" aria-label="Introduction">
+      <div className="hero__stage">
+        <div className="hero__bands" aria-hidden="true"><div /></div>
 
-      <div className="wrap hero__layout">
-        <div className="hero__copy">
-          {availability.show && (
-            <p className={`availability ${availability.open ? 'is-open' : ''}`}>
-              <span className="availability__dot" aria-hidden="true" />{availability.label}
-            </p>
-          )}
-          <p className="hero__name">{personal.name}</p>
-          <p className="hero__role">{personal.role}</p>
-          <h1 className="hero__headline">{personal.headline}</h1>
-          <p className="hero__intro">{personal.intro}</p>
+        <div className="wrap hero__layout">
+          <button type="button" className="hero__motion" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+            {paused ? 'Play motion' : 'Pause motion'}
+          </button>
 
-          <div className="hero__cta">
-            <Link to="/#projects" className="btn btn--primary">View My Projects <Icon name="arrowRight" size={16} /></Link>
-            <Link to="/#contact" className="btn">Get In Touch</Link>
+          <div className="hero__copy">
+            {availability.show && (
+              <p className={`availability hero__rise ${availability.open ? 'is-open' : ''}`} style={delay(0)}>
+                <span className="availability__dot" aria-hidden="true" />{availability.label}
+              </p>
+            )}
+            <p className="hero__name hero__rise" style={delay(80)}>{personal.name}</p>
+            <h1 className="hero__headline">
+              {headline.map((line, i) => (
+                <span key={line} className="hero__line">
+                  <span style={delay(150 + i * 110)}>{line}</span>{' '}
+                </span>
+              ))}
+            </h1>
+            <p className="hero__intro hero__rise" style={delay(520)}>{personal.intro}</p>
+
+            <div className="hero__cta hero__rise" style={delay(620)}>
+              <Link to="/#projects" className="slant slant--solid">See my work <Icon name="arrowRight" size={16} /></Link>
+              <Link to="/#contact" className="slant">Let’s talk</Link>
+              <ul className="hero__profiles">
+                {profiles.map((s) => (
+                  <li key={s.id}>
+                    <a className="icon-btn" href={s.url} target="_blank" rel="noopener me" aria-label={s.label} title={s.label}>
+                      <Icon name={s.icon} size={20} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <ul className="hero__profiles">
-            {profiles.map((s) => (
-              <li key={s.id}>
-                <a className="text-link" href={s.url} target="_blank" rel="noopener me">
-                  <Icon name={s.icon} size={18} /> {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="hero__visual">
-          <div className="hero__frame">
-            <Img image={images.profile} sizes="(max-width: 739px) 80vw, 400px" eager />
-          </div>
-          {/* A static snippet: decoration only, nothing here pretends to run. */}
-          <pre className="hero__code" aria-hidden="true">
-            <code>
-              <span className="tok-k">class</span> <span className="tok-t">Developer</span>{'\n'}
-              {'{\n'}
-              {'    '}<span className="tok-k">string</span> Stack    = <span className="tok-s">"C# / .NET"</span>;{'\n'}
-              {'    '}<span className="tok-k">string</span> Building = <span className="tok-s">"Acadivo"</span>;{'\n'}
-              {'}'}
-            </code>
-          </pre>
+          <IdentityLogo paused={paused} />
         </div>
       </div>
 

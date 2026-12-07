@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hero preview: identity logo</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--out:cubic-bezier(.23,1,.32,1);--gutter:clamp(18px,5.5vw,80px)}
+body{background:#0B1220;color:#F9FAFB;font:400 16px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px;padding:0 var(--gutter)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brandmark{fill:#2563EB}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500;color:#94A3B8}
+.btn,.pick{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;border:1px solid #5C6C88;background:none;color:inherit;font:600 15px 'Inter',sans-serif;white-space:nowrap;cursor:pointer;transition:transform 160ms var(--out),background-color 160ms ease,border-color 160ms ease}
+.btn.p,.pick[aria-pressed=true]{background:#2563EB;border-color:#2563EB;color:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.pick{min-height:44px;padding:0 18px;font-size:14px;border-color:#2A3752}
+.btn:active,.pick:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover,.pick:hover{border-color:#3B82F6}.btn.p:hover{background:#1D4ED8}}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:32px var(--gutter)}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:5px 14px;border:1px solid #223049;border-radius:999px;font-size:13px;font-weight:500;color:#94A3B8;margin-bottom:26px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#06B6D4;flex:none}
+.name{font-size:22px;font-weight:700;line-height:1.35}
+.role{font:500 13px/1.7 ui-monospace,Consolas,monospace;color:#06B6D4}
+h1{font-size:clamp(38px,4.8vw,68px);font-weight:750;letter-spacing:-.04em;line-height:1.04;max-width:13ch;margin-top:22px;text-wrap:balance}
+.intro{color:#94A3B8;max-width:52ch;margin-top:22px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.links{display:flex;gap:24px;margin-top:20px;font-size:15px;font-weight:600;color:#94A3B8}
+.identity{justify-self:center;width:100%;max-width:660px;display:grid;justify-items:center;gap:20px}
+.logo{width:100%;height:auto;max-height:60vh;overflow:visible}
+.part{cursor:pointer;fill:#2563EB;stroke:#2563EB;stroke-width:2.5;stroke-linejoin:round;transition:transform 400ms var(--out),opacity 250ms ease,fill 250ms ease}
+.label{cursor:pointer;transition:opacity 250ms ease;animation:fade 300ms ease 750ms both}
+.label polyline{fill:none;stroke:#5C6C88;stroke-width:1.5}
+.label circle{fill:#F9FAFB}
+.label text{fill:#F9FAFB;font:600 24px 'Inter',sans-serif}
+.identity[data-on] .part{opacity:.28}
+.identity[data-on] .label{opacity:.35}
+.identity[data-on=dev] .part[data-p=dev]{transform:translate(-22px,-26px)}
+.identity[data-on=founder] .part[data-p=founder]{transform:translate(-4px,30px)}
+.identity[data-on=student] .part[data-p=student]{transform:translate(34px,0)}
+.identity[data-on=dev] [data-p=dev],.identity[data-on=founder] [data-p=founder],.identity[data-on=student] [data-p=student]{opacity:1}
+.identity[data-on] .part[data-p]{fill:#2563EB;stroke:#2563EB}
+.identity[data-on=dev] .part[data-p=dev],.identity[data-on=founder] .part[data-p=founder],.identity[data-on=student] .part[data-p=student]{fill:#3B82F6;stroke:#3B82F6}
+.enter{animation:600ms var(--out) both}
+.enter.dev{animation-name:from-top}
+.enter.founder{animation-name:from-bottom;animation-delay:100ms}
+.enter.student{animation-name:from-right;animation-delay:200ms}
+@keyframes from-top{from{opacity:0;transform:translate(-60px,-60px)}}
+@keyframes from-bottom{from{opacity:0;transform:translate(-30px,70px)}}
+@keyframes from-right{from{opacity:0;transform:translate(100px,0)}}
+@keyframes fade{from{opacity:0}}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.info{display:grid;justify-items:center;text-align:center;color:#C3CDDD;font-size:15px;max-width:46ch;min-height:76px}
+.about{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 220ms ease,transform 220ms var(--out),visibility 220ms}
+.about.on{opacity:1;visibility:visible;transform:none}
+footer{margin:0 var(--gutter);padding:20px 0;border-top:1px solid #223049}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;font:500 13px ui-monospace,Consolas,monospace;color:#94A3B8}
+@media (max-width:860px){
+ nav,.brand span{display:none}
+ main{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:20px 40px;align-content:start}
+ .identity{order:-1;gap:16px}
+ .logo{width:min(78%,260px)}
+ .label{display:none}
+}
+@media (max-width:480px){.cta .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="brand"><svg class="brandmark" height="30" viewBox="0 0 514 457" aria-hidden="true"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4ZM469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg><span>Ahsan Amin Gorsi</span></div><nav><span>About</span><span>Projects</span><span>Skills</span><span>Experience</span><span>Contact</span></nav><button class="btn p sm">Resume</button></header>
+<main>
+<section>
+<p class="avail"><i></i>Open to internships and collaborations</p>
+<p class="name">Ahsan Amin Gorsi</p>
+<p class="role">Software Developer | Founder | BSCS Student</p>
+<h1>Building software that solves real problems.</h1>
+<p class="intro">I’m a Computer Science student, software developer and founder of Acadivo. I enjoy turning ideas into useful digital products and building applications using modern web technologies.</p>
+<div class="cta"><button class="btn p">View My Projects</button><button class="btn">Get In Touch</button></div>
+<div class="links"><span>GitHub</span><span>LinkedIn</span></div>
+</section>
+<div class="identity" id="identity">
+<svg class="logo" viewBox="-150 -40 830 580" aria-hidden="true"><g class="enter dev"><g class="part" data-p="dev"><path d="M292 0L0 442.4L165 388.7L154 344.6L293 147L322 183.5L422.7 183.4Z"/></g></g><g class="label" data-p="dev"><polyline points="-22,100 226,100"/><circle cx="226" cy="100" r="6"/><text x="-140" y="106">Developer</text></g><g class="enter founder"><g class="part" data-p="founder"><path d="M154 344.6L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1Z"/></g></g><g class="label" data-p="founder"><polyline points="-40,510 190,510 232,446"/><circle cx="232" cy="446" r="6"/><text x="-140" y="516">Founder</text></g><g class="enter student"><g class="part" data-p="student"><path d="M469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></g></g><g class="label" data-p="student"><polyline points="600,214 480,350"/><circle cx="480" cy="350" r="6"/><text x="560" y="196">Student</text></g></svg>
+<div class="picks" role="group" aria-label="Who I am"><button class="pick" data-p="dev" aria-pressed="false">Developer</button><button class="pick" data-p="founder" aria-pressed="false">Founder</button><button class="pick" data-p="student" aria-pressed="false">Student</button></div>
+<div class="info" aria-live="polite"><p class="about on" data-p="">Tap a part of the logo to see who I am.</p><p class="about" data-p="dev">C#, ASP.NET Core, SQL Server and Angular. I built Life OS and AskPaperGen.</p><p class="about" data-p="founder">I started Acadivo in 2025, a platform for students and teachers to share study resources. The MVP is in development.</p><p class="about" data-p="student">BS Computer Science at the University of Kotli, AJK, 2023–2027.</p></div>
+</div>
+</main>
+<footer><ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li></ul></footer>
+<script>
+const box = document.getElementById('identity');
+let on = '';
+function choose(p) {
+  on = on === p ? '' : p;
+  if (on) box.dataset.on = on; else delete box.dataset.on;
+  box.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === on));
+  box.querySelectorAll('.about').forEach(a => a.classList.toggle('on', a.dataset.p === on));
+}
+box.querySelectorAll('.pick,.part,.label').forEach(e => e.addEventListener('click', () => choose(e.dataset.p)));
+</script>
+</body></html>
