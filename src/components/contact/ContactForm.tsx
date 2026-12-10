@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from '
 import { images } from '../../data/images';
 import { inquiries } from '../../data/inquiries';
 import type { IconName, InquiryId } from '../../data/types';
-import { copyText, mailtoUrl, validate, whatsappUrl, type ContactMessage, type Errors } from '../../lib/contact';
+import { copyText, INQUIRY_EVENT, mailtoUrl, validate, whatsappUrl, type ContactMessage, type Errors } from '../../lib/contact';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 
@@ -30,6 +30,15 @@ export function ContactForm() {
   const sent = status === 'handed-off';
 
   useEffect(() => { if (sent) done.current?.focus({ preventScroll: true }); }, [sent]);
+
+  useEffect(() => {
+    const choose = (e: Event) => {
+      setInquiry((e as CustomEvent<InquiryId>).detail);
+      setStatus('editing');
+    };
+    window.addEventListener(INQUIRY_EVENT, choose);
+    return () => window.removeEventListener(INQUIRY_EVENT, choose);
+  }, []);
 
   const message: ContactMessage = { ...fields, inquiry };
   const update = (key: keyof typeof empty, value: string) => {

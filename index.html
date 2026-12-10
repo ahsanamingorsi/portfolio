@@ -40,6 +40,9 @@
   <!-- Apply the saved theme (or system preference, for "auto") before first paint. -->
   <script>try{var t=localStorage.getItem('aag:theme')||'auto';var d=t==='auto'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=d}catch(e){}</script>
 
+  <!-- Welcome screen: once per visit, on the home page, and not with reduced motion. -->
+  <script>try{if(location.pathname==='/'&&!location.hash&&!sessionStorage.getItem('aag:welcome')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.welcome='show';sessionStorage.setItem('aag:welcome','1')}}catch(e){}</script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,7 +82,7 @@
         "sameAs": [
           "https://github.com/ahsanamingorsi",
           "https://www.linkedin.com/in/ahsanamingorsi/",
-          "https://www.instagram.com/ahsan.amin.gorsi/",
+          "https://www.instagram.com/ahsanamingorsi/",
           "https://www.youtube.com/@ahsanamingorsi",
           "https://x.com/ahsanamingorsi"
         ]

@@ -15,7 +15,7 @@ interface Command { id: string; group: string; label: string; hint?: string; ico
 interface Props { open: boolean; onClose: () => void; onToggleTheme: () => void }
 
 const sectionIcons: Record<string, IconName> = {
-  about: 'users', skills: 'code', projects: 'layout', experience: 'briefcase', gallery: 'camera', achievements: 'award',
+  about: 'users', skills: 'code', projects: 'layout', experience: 'briefcase', gallery: 'camera', creator: 'youtube', achievements: 'award',
   resume: 'file', contact: 'mail',
 };
 

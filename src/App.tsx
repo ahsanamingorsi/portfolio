@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { ScrollChrome } from './components/layout/ScrollChrome';
+import { Welcome } from './components/welcome/Welcome';
 import { getProject } from './data/projects';
 import { useHotkey } from './hooks/useHotkey';
 import { useTheme } from './hooks/useTheme';
@@ -36,6 +37,7 @@ function Shell() {
 
   return (
     <>
+      <Welcome />
       <ScrollChrome />
       <Header themePref={pref} onCycleTheme={cycle} onOpenPalette={openPalette} />
       <main id="main" key={path} className="page" tabIndex={-1}>{page}</main>

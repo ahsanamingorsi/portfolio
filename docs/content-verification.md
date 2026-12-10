@@ -18,7 +18,7 @@ Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 
 ## Owner decisions (29 November 2026)
 
-- Instagram is `ahsan.amin.gorsi`; other handles are `ahsanamingorsi`.
+- All handles are `ahsanamingorsi`, including the main Instagram. A second Instagram, `ahsan.amin.gorsi`, is counted in the follower total only.
 - No analytics tag.
 - `EduBridgePath` is not mentioned.
 - The two certificates without images are listed by title (and issuer for MCI Kotli) only.

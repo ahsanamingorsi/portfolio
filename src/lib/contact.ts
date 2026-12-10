@@ -2,6 +2,9 @@ import { personal } from '../data/personal';
 import { inquiries } from '../data/inquiries';
 import type { InquiryId } from '../data/types';
 
+/** Lets other sections choose the topic of the contact form. */
+export const INQUIRY_EVENT = 'aag:inquiry';
+
 export interface ContactMessage { name: string; email: string; inquiry: InquiryId; message: string }
 
 const subjectFor = (m: ContactMessage) =>

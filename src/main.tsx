@@ -13,6 +13,8 @@ import './styles/about.css';
 import './styles/experience.css';
 import './styles/gallery.css';
 import './styles/contact.css';
+import './styles/creator.css';
+import './styles/welcome.css';
 import './styles/overlays.css';
 
 const root = document.getElementById('root')!;
