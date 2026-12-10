@@ -1,0 +1,105 @@
+/* ---------- Experience: a timeline with big years ---------- */
+#experience .journey { margin-top: 2.25rem; }
+
+.xp { position: relative; padding-left: 148px; }
+.xp::before, .xp__fill { content: ''; position: absolute; left: 118px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--border); }
+.xp__fill { background: linear-gradient(var(--primary), var(--cyan)); transform-origin: top; scale: 1 0; }
+.xp__list { display: grid; gap: 1.1rem; }
+
+.job {
+  position: relative; padding: 1.4rem 1.5rem; border: 1px solid var(--border); border-radius: 16px; background: var(--card);
+  transition: border-color 200ms ease, transform 300ms var(--ease-out), opacity 600ms var(--ease-out), translate 600ms var(--ease-out);
+}
+.job[data-reveal='wait'] { opacity: 0; translate: 0 28px; }
+.job::before { content: ''; position: absolute; z-index: 1; left: -37px; top: 26px; width: 14px; height: 20px; border: 3px solid var(--primary); border-radius: 2px; background: var(--bg); transform: skewX(var(--slant)); }
+.job__year { position: absolute; right: calc(100% + 48px); top: 1.35rem; font: 700 1.35rem var(--font-mono); letter-spacing: -0.04em; white-space: nowrap; }
+.job__year small { display: block; text-align: right; font-size: 0.7rem; font-weight: 600; letter-spacing: 0; color: var(--accent-text); }
+.job__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; }
+.job__kind { position: relative; isolation: isolate; margin-left: 6px; padding: 0.1rem 0.75rem; font-size: 0.72rem; font-weight: 700; }
+.job__kind::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid var(--border-strong); border-radius: 2px; transform: skewX(var(--slant)); }
+.job h3 { margin-top: 0.65rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+.job__org { font-weight: 600; font-size: 0.95rem; color: var(--accent-text); }
+.job__summary { margin-top: 0.4rem; max-width: 70ch; font-size: 0.95rem; color: var(--muted); }
+.job__points { display: grid; gap: 0.35rem; margin-top: 0.75rem; font-size: 0.92rem; }
+.job__points li { display: flex; align-items: baseline; gap: 0.75rem; }
+.job__points li::before { content: ''; flex: none; width: 6px; height: 11px; background: currentColor; opacity: 0.6; transform: skewX(var(--slant)); }
+.job__link { margin-top: 0.4rem; min-height: 40px; }
+
+/* The company being built now gets the loud card. */
+.job--main { border-color: transparent; color: #fff; background: linear-gradient(135deg, #0C1440, #1B2C80 55%, #2B47BF); box-shadow: 0 30px 60px -34px rgba(37, 70, 200, 0.8); }
+.job--main::before { background: var(--primary); box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent); }
+.job--main h3 { font-size: 1.55rem; }
+.job--main .job__org { color: #5EEAD4; }
+.job--main .job__summary { color: #DCE4FF; }
+.job--main .job__kind { color: #0C1440; }
+.job--main .job__kind::before { border-color: #5EEAD4; background: #5EEAD4; }
+.job__live { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 600; color: #C7D3FF; }
+.job__live i { width: 8px; height: 8px; border-radius: 50%; background: #34D399; animation: job-ping 2s ease-out infinite; }
+@keyframes job-ping {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .job:hover { border-color: var(--accent); transform: translateX(6px); }
+}
+@media (max-width: 760px) {
+  .xp { padding-left: 30px; }
+  .xp::before, .xp__fill { left: 6px; }
+  .job { padding: 1.1rem; }
+  .job::before { left: -29px; top: 20px; width: 10px; height: 16px; }
+  .job__year { position: static; margin-bottom: 0.4rem; font-size: 1rem; }
+  .job__year small { display: inline; margin-left: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .job { transition: none; }
+  .job:hover { transform: none; }
+  .job__live i { animation: none; }
+}
+
+/* ---------- Achievements ---------- */
+.awards { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1rem; }
+.award {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;
+  padding: 1.75rem; border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+  transition: border-color 200ms ease, transform 300ms var(--ease-out), opacity 600ms var(--ease-out), translate 600ms var(--ease-out);
+}
+.award[data-reveal='wait'] { opacity: 0; translate: 0 28px; }
+.award::after { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: -50px; width: 180px; background: rgba(96, 165, 250, 0.13); transform: skewX(var(--slant)); transition: translate 500ms var(--ease-out); }
+.award__medal { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 0.5rem; border-radius: 14px; color: #fff; background: linear-gradient(140deg, #2563EB, #14307A); }
+.award__meta { font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-text); }
+.award h3 { font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.3; letter-spacing: -0.02em; }
+.award__issuer { font-size: 0.92rem; font-weight: 600; }
+.award__desc { font-size: 0.92rem; color: var(--muted); }
+.award__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: auto; padding-top: 0.75rem; }
+.award__see { position: relative; isolation: isolate; min-height: 44px; margin-left: 8px; padding: 0 1.1rem; font-size: 0.88rem; font-weight: 700; color: var(--on-primary); transition: transform 160ms var(--ease-out); }
+.award__see::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: var(--primary); transform: skewX(var(--slant)); }
+.award__see:active { transform: scale(0.97); }
+
+/* A prize, not just a certificate: solid blue with a gold medal. */
+.award--prize { border-color: transparent; color: #fff; background: linear-gradient(135deg, #1D4ED8, #14307A); }
+.award--prize .award__medal { color: #3B2600; background: #FBBF24; }
+.award--prize .award__meta { color: #BFDBFE; }
+.award--prize .award__desc { color: #DBEAFE; }
+.award--prize .award__see { color: #0C1440; }
+.award--prize .award__see::before { background: #fff; }
+.award--prize .text-link { color: #fff; }
+
+.courses { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+.courses li { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.courses li::before { content: ''; flex: none; width: 10px; height: 26px; background: var(--primary); transform: skewX(var(--slant)); }
+.courses h3 { font-size: 1rem; }
+.courses p { font-size: 0.82rem; color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .award:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .award:hover::after { translate: -40px 0; }
+}
+@media (max-width: 760px) {
+  .awards, .courses { grid-template-columns: minmax(0, 1fr); }
+  .award { padding: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .award, .award::after { transition: none; }
+  .award:hover { transform: none; }
+}

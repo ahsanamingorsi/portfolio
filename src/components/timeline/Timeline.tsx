@@ -1,46 +1,62 @@
-import { useMemo, useState } from 'react';
-import type { ExperienceEntry, ExperienceKind, IconName } from '../../data/types';
+import { useEffect, useRef } from 'react';
+import type { ExperienceEntry } from '../../data/types';
+import { useReveal } from '../../lib/useReveal';
 import { Icon } from '../ui/Icon';
-import { Img } from '../ui/Img';
-import { Lightbox } from '../ui/Lightbox';
 
-const kindIcon: Record<ExperienceKind, IconName> = {
-  Founder: 'rocket', Design: 'palette', Event: 'camera', 'Academic project': 'graduation',
-};
-
-/** Vertical timeline. Entries keep the order of the data file. */
+/** Vertical timeline whose line fills as you scroll. Entries keep the order of the data file. */
 export function Timeline({ entries, label }: { entries: ExperienceEntry[]; label: string }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const withImage = useMemo(() => entries.filter((e) => e.image), [entries]);
-  const items = useMemo(() => withImage.map((e) => ({ image: e.image!, caption: `${e.title}. ${e.organisation}` })), [withImage]);
+  const box = useReveal<HTMLDivElement>();
+  const fill = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const update = () => {
+      const el = box.current;
+      if (!el || !fill.current) return;
+      const r = el.getBoundingClientRect();
+      const done = reduce ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
+      fill.current.style.scale = `1 ${done}`;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [box, entries]);
 
   return (
-    <>
-      <ol className="timeline" aria-label={label}>
-        {entries.map((e) => (
-          <li key={e.period + e.title} className="timeline__item">
-            <p className="timeline__period">
-              {e.period}
-              <span className="badge badge--neutral"><Icon name={kindIcon[e.kind]} size={12} />{e.kind}</span>
-            </p>
-            <h3>{e.title}</h3>
-            <p className="timeline__org">{e.organisation}</p>
-            <p>{e.summary}</p>
-            {e.points && <ul>{e.points.map((p) => <li key={p}>{p}</li>)}</ul>}
-            {e.link && (
-              <a className="text-link timeline__link" href={e.link.url} target="_blank" rel="noopener">
-                <Icon name="github" size={15} /> {e.link.label}
-              </a>
-            )}
-            {e.image && (
-              <button className="timeline__photo" onClick={() => setOpen(withImage.indexOf(e))} aria-label={`View image: ${e.image.alt}`}>
-                <Img image={e.image} alt="" sizes="200px" />
-              </button>
-            )}
-          </li>
-        ))}
+    <div className="xp" ref={box}>
+      <span className="xp__fill" ref={fill} aria-hidden="true" />
+      <ol className="xp__list" aria-label={label}>
+        {entries.map((e) => {
+          const [from, to] = e.period.split(' – ');
+          const current = to === 'present';
+          const main = current && e.kind === 'Founder';
+          return (
+            <li key={e.period + e.title} className={`job ${main ? 'job--main' : ''}`} data-rise="">
+              <p className="job__year">
+                {from}
+                {current && <small><span className="sr-only"> </span>to now</small>}
+              </p>
+              <div className="job__top">
+                <span className="job__kind">{e.kind}</span>
+                {main && <span className="job__live"><i aria-hidden="true" />Current</span>}
+              </div>
+              <h3>{e.title}</h3>
+              {e.organisation !== e.kind && <p className="job__org">{e.organisation}</p>}
+              <p className="job__summary">{e.summary}</p>
+              {e.points && <ul className="job__points">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+              {e.link && (
+                <a className="text-link job__link" href={e.link.url} target="_blank" rel="noopener">
+                  <Icon name="github" size={15} /> {e.link.label}
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ol>
-      <Lightbox items={items} index={open} onIndex={setOpen} />
-    </>
+    </div>
   );
 }

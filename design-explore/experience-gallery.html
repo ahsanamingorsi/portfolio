@@ -1,0 +1,310 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experience, Gallery and Achievements preview</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B1220;--bg2:#111827;--card:#131C2E;--border:#223049;--strong:#5C6C88;--text:#F9FAFB;--muted:#94A3B8;--primary:#2563EB;--accent:#3B82F6;--link:#60A5FA;--out:cubic-bezier(.23,1,.32,1);--slant:-33.4deg;--mono:ui-monospace,'Cascadia Code',Consolas,monospace}
+:root[data-theme=light]{--bg:#F8FAFC;--bg2:#F1F5F9;--card:#FFFFFF;--border:#DEE5EF;--strong:#64748B;--text:#0B1220;--muted:#475569;--accent:#2563EB;--link:#1D4ED8}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+ul,ol{list-style:none}img{display:block;width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2*clamp(1.1rem,4vw,2rem));margin-inline:auto}
+section{padding-block:clamp(64px,9vw,112px)}
+#gallery{background:var(--bg2)}
+.theme{position:fixed;right:12px;top:12px;z-index:9;min-height:44px;padding:0 16px;border:1px solid var(--strong);border-radius:8px;background:var(--bg);font-size:13px;font-weight:600}
+.strokes{width:52px;height:26px;margin:0 0 18px 8px;transform:skewX(var(--slant));background:linear-gradient(90deg,var(--primary) 0 12px,transparent 12px 20px,color-mix(in srgb,var(--primary) 60%,transparent) 20px 32px,transparent 32px 40px,color-mix(in srgb,var(--primary) 30%,transparent) 40px 52px)}
+h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:750;letter-spacing:-.04em;line-height:1.05}
+.lead{margin-top:14px;color:var(--muted);max-width:54ch}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px 2px;margin-top:30px;padding-left:6px}
+.filter{position:relative;isolation:isolate;min-height:44px;padding:0 17px;color:var(--muted);font-size:14px;font-weight:600;transition:color 160ms ease,transform 160ms var(--out)}
+.filter::before{content:'';position:absolute;inset:4px 2px;z-index:-1;transform:skewX(var(--slant));border:1.5px solid var(--border);border-radius:3px;transition:background-color 200ms ease,border-color 200ms ease}
+.filter[aria-pressed=true]{color:#fff}.filter[aria-pressed=true]::before{background:var(--primary);border-color:var(--primary)}
+.filter:active{transform:scale(.97)}
+
+/* ---------- Experience: no photos ---------- */
+.time{position:relative;display:grid;gap:18px;margin-top:36px;padding-left:148px}
+.time::before,.fill{content:'';position:absolute;left:118px;top:8px;bottom:8px;width:4px;border-radius:2px;background:var(--border)}
+.fill{background:linear-gradient(var(--primary),#22D3EE);transform-origin:top;scale:1 var(--p,0)}
+.job{position:relative;padding:22px 24px;border:1px solid var(--border);border-radius:16px;background:var(--card);transition:border-color 200ms ease,transform 300ms var(--out),opacity 600ms var(--out),translate 600ms var(--out)}
+.job::before{content:'';position:absolute;left:-37px;top:26px;width:14px;height:20px;transform:skewX(var(--slant));border:3px solid var(--primary);border-radius:2px;background:var(--bg);z-index:1}
+.year{position:absolute;right:calc(100% + 48px);top:22px;font:700 1.35rem var(--mono);letter-spacing:-.04em;color:var(--text);white-space:nowrap}
+.year small{display:block;text-align:right;font-size:11px;font-weight:600;color:var(--link);letter-spacing:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.kind{position:relative;isolation:isolate;margin-left:6px;padding:2px 12px;font-size:11.5px;font-weight:700}
+.kind::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border:1px solid var(--strong);border-radius:2px}
+.job h3{margin-top:10px;font-size:1.25rem;letter-spacing:-.02em;line-height:1.35}
+.org{font-weight:600;color:var(--link);font-size:.95rem}
+.job>p.what{margin-top:6px;color:var(--muted);font-size:.95rem;max-width:70ch}
+.points{display:grid;gap:6px;margin-top:12px;font-size:.92rem}
+.points li{display:flex;gap:12px;align-items:baseline}
+.points li::before{content:'';flex:none;width:6px;height:11px;background:currentColor;opacity:.6;transform:skewX(var(--slant))}
+.code{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;font-weight:600;font-size:.9rem;color:var(--link)}
+.job.main{border-color:transparent;color:#fff;background:linear-gradient(135deg,#0C1440,#1B2C80 55%,#2B47BF);box-shadow:0 30px 60px -34px rgba(37,70,200,.8)}
+.job.main .org{color:#5EEAD4}.job.main>p.what{color:#DCE4FF}.job.main h3{font-size:1.55rem}
+.job.main .kind{color:#0C1440}.job.main .kind::before{background:#5EEAD4;border-color:#5EEAD4}
+.job.main::before{background:var(--primary);box-shadow:0 0 0 6px color-mix(in srgb,var(--primary) 25%,transparent)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#C7D3FF}
+.live i{width:8px;height:8px;border-radius:50%;background:#34D399;animation:ping 2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%,100%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+
+/* ---------- Gallery: prints on a table you can throw around ---------- */
+#gallery{overflow:hidden}
+.table{position:relative;height:670px;margin-top:30px;border:1px solid var(--border);border-radius:26px;overflow:hidden;isolation:isolate;background:radial-gradient(60% 70% at 50% 45%,rgba(37,99,235,.28),transparent 70%),radial-gradient(color-mix(in srgb,var(--muted) 38%,transparent) 1.2px,transparent 1.6px) 0 0/24px 24px,var(--bg)}
+.table::before{content:'MOMENTS';position:absolute;inset:0;z-index:-1;display:grid;place-items:center;font-size:clamp(3.5rem,15vw,12rem);font-weight:850;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--muted) 28%,transparent);pointer-events:none}
+.print{position:absolute;left:50%;top:50%;padding:9px 9px 0;border-radius:6px;background:#fff;color:#0B1220;text-align:left;cursor:grab;user-select:none;touch-action:none;transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,0px))) rotate(var(--r,0deg)) scale(var(--s,1));box-shadow:0 18px 34px -14px rgba(0,0,0,.65);transition:transform 750ms cubic-bezier(.22,1.18,.36,1),box-shadow 250ms ease,opacity 300ms ease;will-change:transform}
+.print::before{content:'';position:absolute;z-index:1;left:50%;top:-11px;width:74px;height:22px;margin-left:-37px;transform:skewX(var(--slant));background:rgba(59,130,246,.72)}
+.print img{width:var(--w);height:calc(var(--w) / var(--ar));object-fit:cover;border-radius:3px;pointer-events:none}
+.print span{display:block;width:var(--w);height:54px;padding-top:7px;overflow:hidden;font-size:12px;font-weight:700;line-height:1.3}
+.print small{display:block;font:700 9.5px var(--mono);color:#1D4ED8;text-transform:uppercase;letter-spacing:.07em}
+.print.held{--s:1.08;cursor:grabbing;box-shadow:0 44px 60px -20px rgba(0,0,0,.7);transition:box-shadow 250ms ease}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;margin-top:18px}
+.hint{margin-right:auto;color:var(--muted);font-size:14px}
+.tool{position:relative;isolation:isolate;min-height:46px;margin-left:8px;padding:0 24px;font-size:14px;font-weight:700;transition:transform 160ms var(--out)}
+.tool::before{content:'';position:absolute;inset:1px 0;z-index:-1;transform:skewX(var(--slant));border:1.5px solid var(--strong);border-radius:3px;transition:background-color 160ms ease,border-color 160ms ease}
+.tool.go{color:#fff}.tool.go::before{background:var(--primary);border-color:var(--primary)}
+.tool:active{transform:scale(.95)}
+.tool[hidden]{display:none}
+
+dialog{width:min(920px,calc(100% - 24px));max-width:none;margin:auto;padding:0;border:0;border-radius:16px;background:#070B16;color:#fff;overflow:hidden}
+dialog::backdrop{background:rgba(3,7,18,.86);backdrop-filter:blur(6px)}
+dialog img{max-height:72vh;object-fit:contain}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.bar p{flex:1;font-size:13.5px;font-weight:600;line-height:1.35}
+.bar button{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.12);font-size:18px}
+
+/* ---------- Achievements ---------- */
+.awards{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:34px}
+.award,.cert{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:28px;border-radius:18px;transition:transform 300ms var(--out),border-color 200ms ease}
+.award{color:#fff;background:linear-gradient(135deg,#1D4ED8,#14307A)}
+.cert{border:1px solid var(--border);background:var(--card)}
+.award::after,.cert::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;right:-50px;width:180px;transform:skewX(var(--slant));background:rgba(96,165,250,.13);transition:translate 500ms var(--out)}
+.medal{display:grid;place-items:center;width:56px;height:56px;margin-bottom:8px;border-radius:14px;background:#FBBF24}
+.cert .medal{background:linear-gradient(140deg,#2563EB,#14307A)}
+.medal svg{width:28px;height:28px;fill:none;stroke:#3B2600;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert .medal svg{stroke:#fff}
+.meta{font:600 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#BFDBFE}
+.cert .meta{color:var(--link)}
+.award h3,.cert h3{font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.3;letter-spacing:-.02em}
+.by{font-size:.92rem;font-weight:600}
+.desc{font-size:.92rem;color:#DBEAFE}.cert .desc{color:var(--muted)}
+.see{position:relative;isolation:isolate;min-height:44px;margin:auto 8px 0;padding:0 18px;font-size:14px;font-weight:700;color:#0C1440}
+.see::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:3px;background:#fff}
+.cert .see{color:#fff}.cert .see::before{background:var(--primary)}
+.see:active{transform:scale(.97)}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.courses li{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+.courses li::before{content:'';flex:none;width:10px;height:26px;background:var(--primary);transform:skewX(var(--slant))}
+.courses b{display:block;line-height:1.35}.courses small{color:var(--muted);font-size:13px}
+
+.rise.wait{opacity:0;translate:0 28px}
+@media (hover:hover) and (pointer:fine){
+ .print:hover:not(.held){--s:1.04;box-shadow:0 28px 44px -16px rgba(37,99,235,.75)}
+ .tool:not(.go):hover::before{border-color:var(--accent);background:color-mix(in srgb,var(--primary) 20%,transparent)}
+ .job:hover{border-color:var(--accent);transform:translateX(6px)}
+ .award:hover,.cert:hover{transform:translateY(-4px)}.cert:hover{border-color:var(--accent)}
+ .award:hover::after,.cert:hover::after{translate:-40px 0}
+}
+@media (max-width:760px){
+ .time{padding-left:30px;gap:14px}
+ .time::before,.fill{left:6px}
+ .job{padding:18px}
+ .job::before{left:-29px;top:20px;width:10px;height:16px}
+ .year{position:static;display:block;margin-bottom:6px;font-size:1rem}
+ .year small{display:inline;margin-left:8px}
+ .table{height:500px;margin-top:24px}
+ .print{touch-action:pan-y}
+ .hint{width:100%;margin-bottom:6px}
+ .tool:not([hidden]){flex:1}
+ .awards,.courses{grid-template-columns:minmax(0,1fr)}
+ .award,.cert{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<button class="theme" id="theme">Light theme</button>
+
+<section id="experience"><div class="wrap">
+ <div class="strokes" aria-hidden="true"></div>
+ <h2>Experience</h2>
+ <p class="lead">What I am building now, and the teams and events I have worked with.</p>
+ <div class="filters" role="group" aria-label="Experience type" data-for="job"><button class="filter" aria-pressed="true" data-f="all">All</button><button class="filter" aria-pressed="false" data-f="founder">Founder</button><button class="filter" aria-pressed="false" data-f="design">Design</button><button class="filter" aria-pressed="false" data-f="event">Events</button><button class="filter" aria-pressed="false" data-f="project">Projects</button></div>
+ <ol class="time" id="time">
+  <span class="fill" id="fill" aria-hidden="true"></span>
+  <li class="job main rise" data-k="founder"><span class="year">2025<small>to now</small></span><div class="top"><span class="kind">Founder</span><span class="live"><i></i>Current</span></div><h3>Founder and Developer</h3><p class="org">Resomity</p><p class="what">Building an educational platform for sharing study resources.</p><ul class="points"><li>Built the first version with ASP.NET MVC and C#.</li><li>Implemented user profiles, file management and a points system.</li><li>Now developing the MVP with Angular, ASP.NET Core Web API and SQL Server.</li></ul></li>
+  <li class="job rise" data-k="design"><span class="year">2024<small>to now</small></span><div class="top"><span class="kind">Design</span></div><h3>Graphic Designer</h3><p class="org">SOCTECH Society, University of Kotli</p><p class="what">Posters, social media graphics and event visuals for university technology events such as EIC 25.</p></li>
+  <li class="job rise" data-k="design"><span class="year">2026</span><div class="top"><span class="kind">Design</span></div><h3>Graphics and creative design</h3><p class="org">Entrepreneurial Gala 2026</p><p class="what">Contributed graphics and creative design work to the event.</p></li>
+  <li class="job rise" data-k="event"><span class="year">2026</span><div class="top"><span class="kind">Event</span></div><h3>NaSCon 2026 hackathon</h3><p class="org">NaSCon 2026</p><p class="what">Took part in the hackathon, representing the University of Kotli.</p></li>
+  <li class="job rise" data-k="project"><span class="year">2026</span><div class="top"><span class="kind">Academic project</span></div><h3>Mini Operating System Resource Monitor</h3><p class="what">A C# WinForms desktop simulator showing how an operating system manages CPU, memory and I/O resources and process states.</p><a class="code" href="#">View code ↗</a></li>
+  <li class="job rise" data-k="event"><span class="year">2024</span><div class="top"><span class="kind">Event</span></div><h3>Media team member</h3><p class="org">2nd Startup and Entrepreneurship Conference (SEC 2024)</p><p class="what">Part of the media team for the conference.</p></li>
+ </ol>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+ <div class="strokes" aria-hidden="true"></div>
+ <h2>Gallery</h2>
+ <p class="lead">Moments from awards, events and the teams I worked with.</p>
+ <div class="table" id="table" role="group" aria-label="Photos"></div>
+ <div class="tools">
+  <p class="hint" id="hint" aria-live="polite"></p>
+  <button class="tool" id="line">Line them up</button>
+  <button class="tool go" id="mix">Shuffle</button>
+  <button class="tool" id="full" hidden>View full</button>
+  <button class="tool go" id="next-card" hidden>Next photo</button>
+ </div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+ <div class="strokes" aria-hidden="true"></div>
+ <h2>Achievements</h2>
+ <p class="lead">An award, certificates and courses.</p>
+ <div class="awards">
+  <article class="award rise"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6"/></svg></span><p class="meta">Award · 2025</p><h3>Best Management and Content Creation, EIC 25</h3><p class="by">University of Kotli AJK</p><p class="desc">Award from the Entrepreneurship Innovation Conference 2025.</p><button class="see" data-open="3">View photo</button></article>
+  <article class="cert rise"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><p class="meta">Certificate · 2026</p><h3>Certificate of Appreciation, Entrepreneurial Gala 2026</h3><p class="by">Department of Business Administration</p><p class="desc">For outstanding work on graphics and creative design.</p><button class="see" data-open="1">View photo</button></article>
+ </div>
+ <ul class="courses">
+  <li><span><b>C# .NET MVC Web Development</b><small>Certificate</small></span></li>
+  <li><span><b>Web Development Course</b><small>Course · MCI Kotli</small></span></li>
+ </ul>
+</div></section>
+
+<dialog id="box" aria-label="Photo"><img id="big" alt=""><div class="bar"><p id="cap"></p><button id="prev" aria-label="Previous photo">‹</button><button id="next" aria-label="Next photo">›</button><button id="close" aria-label="Close">✕</button></div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const src = n => '../public/images/optimized/' + n + '.webp';
+// [file, large file, kind, label, caption, shape]
+const photos = [
+ ['gala-2026-portrait-640','gala-2026-portrait-1068','event','Event · 2026','At the Entrepreneurial Gala','tall'],
+ ['egala-2026-certificate-640','egala-2026-certificate-1280','award','Award · 2026','Certificate of appreciation at the Entrepreneurial Gala','big'],
+ ['eic25-graphics-team-640','eic25-graphics-team-1024','team','Team · 2025','EIC 25 graphics team','tall'],
+ ['eic25-award-640','eic25-award-1280','award','Award · 2025','EIC 25 award plaque',''],
+ ['eic25-award-stage-480','eic25-award-stage-480','award','Award · 2025','Receiving the award on stage',''],
+ ['sec-2024-media-team-640','sec-2024-media-team-1040','team','Team · 2024','SEC 2024 media team',''],
+ ['egala-2026-stage-640','egala-2026-stage-1280','event','Event · 2026','On stage at the Entrepreneurial Gala','']
+];
+// width / height of each photo file, so every print fits its photo exactly
+const ratio = [1068/1600, 1280/854, 1024/1148, 1, 480/320, 1040/893, 1280/854];
+const narrow = matchMedia('(max-width: 760px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const table = $('table');
+table.innerHTML = photos.map((p,i) => `<button class="print" style="--ar:${ratio[i]}" aria-label="${p[4]}"><img src="${src(p[1])}" alt="" draggable="false"><span><small>${p[3]}</small>${p[4]}</span></button>`).join('');
+const prints = [...table.children];
+const openBox = i => { show(i); $('box').showModal(); };
+// resting places on a wide screen: x and y as part of the table, then tilt
+const slots = [[-.37,-.19,-8],[-.125,-.22,4],[.13,-.18,-4],[.37,-.22,7],[-.27,.23,6],[.01,.22,-6],[.28,.23,3]];
+const tidy = [[-.375,-.22],[-.125,-.22],[.125,-.22],[.375,-.22],[-.27,.25],[0,.25],[.27,.25]];
+const pos = prints.map(() => ({x:0,y:0,r:0}));
+let order = prints.map((_,i) => i), front = 10, dealt = false;
+function put(i){ const el = prints[i], q = pos[i]; el.style.setProperty('--x', q.x + 'px'); el.style.setProperty('--y', q.y + 'px'); el.style.setProperty('--r', q.r + 'deg'); }
+function sizes(){
+  const W = table.clientWidth;
+  prints.forEach((el,i) => {
+    const w = narrow.matches ? Math.min(W - 70, 350 * ratio[i]) : Math.sqrt(46000 * ratio[i]) * Math.min(1, W / 1160);
+    el.style.setProperty('--w', w + 'px');
+  });
+}
+function spread(list, tilt){
+  const W = table.clientWidth, H = table.clientHeight;
+  list.forEach((slot,i) => {
+    // never let a print hang over the edge of the table
+    const mx = Math.max(0, W / 2 - prints[i].offsetWidth / 2 - 24), my = Math.max(0, H / 2 - prints[i].offsetHeight / 2 - 20);
+    pos[i] = {x:Math.max(-mx, Math.min(mx, slot[0] * W)), y:Math.max(-my, Math.min(my, slot[1] * H)), r:tilt ? slot[2] : 0};
+    prints[i].style.transitionDelay = calm ? '' : i * 60 + 'ms'; put(i);
+  });
+  setTimeout(() => prints.forEach(el => el.style.transitionDelay = ''), 1200);
+}
+// phone: a deck, the first in the order is on top
+function deck(){
+  order.forEach((i,d) => {
+    pos[i] = {x:0, y:Math.min(d,3) * 13 - 12, r:d ? (d % 2 ? 5 : -5) * Math.min(d,2) * .8 : 0};
+    prints[i].style.zIndex = 20 - d;
+    prints[i].tabIndex = d ? -1 : 0;
+    put(i);
+  });
+  $('hint').textContent = `Swipe the photo \u00b7 ${order[0] + 1} of ${photos.length}`;
+}
+function layout(){
+  const phone = narrow.matches;
+  ['line','mix'].forEach(id => $(id).hidden = phone);
+  ['full','next-card'].forEach(id => $(id).hidden = !phone);
+  sizes();
+  if (phone) { deck(); return; }
+  prints.forEach((el,i) => { el.style.zIndex = i + 1; el.tabIndex = 0; });
+  $('hint').textContent = 'Drag the photos around. Click one to see it full size.';
+  if (dealt || calm) spread(slots, true);
+  else prints.forEach((_,i) => { pos[i] = {x:0, y:0, r:(i - 3) * 5}; put(i); });
+}
+function throwTop(dir){
+  const i = order[0];
+  pos[i] = {x:dir * table.clientWidth, y:pos[i].y, r:dir * 18}; put(i);
+  setTimeout(() => { order.push(order.shift()); deck(); }, calm ? 0 : 260);
+}
+layout();
+// deal the prints out the first time the table is on screen
+new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { dealt = true; io.disconnect(); if (!narrow.matches) spread(slots, true); } }, {threshold:.45}).observe(table);
+narrow.addEventListener('change', layout);
+addEventListener('resize', () => { sizes(); if (!narrow.matches && dealt) spread(slots, true); });
+prints.forEach((el,i) => {
+  let g = null;
+  el.addEventListener('pointerdown', e => {
+    g = {x:e.clientX, y:e.clientY, ox:pos[i].x, oy:pos[i].y, last:e.clientX, vx:0, vy:0, ly:e.clientY, far:0};
+    el.setPointerCapture(e.pointerId); el.style.transitionDelay = '';
+    el.classList.add('held'); if (!narrow.matches) el.style.zIndex = ++front;
+  });
+  el.addEventListener('pointermove', e => {
+    if (!g) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    g.far = Math.max(g.far, Math.hypot(dx, dy));
+    g.vx = e.clientX - g.last; g.vy = e.clientY - g.ly; g.last = e.clientX; g.ly = e.clientY;
+    if (narrow.matches) pos[i] = {x:dx, y:g.oy, r:dx * .06};
+    else pos[i] = {x:g.ox + dx, y:g.oy + dy, r:Math.max(-14, Math.min(14, g.vx * .9))};
+    put(i);
+  });
+  const drop = e => {
+    if (!g) return;
+    const d = g, dx = pos[i].x - d.ox; g = null; el.classList.remove('held');
+    if (e.type === 'pointerup' && d.far < 6) { openBox(i); return; }
+    if (narrow.matches) { if (Math.abs(dx) > 70 || Math.abs(d.vx) > 8) throwTop(Math.sign(dx) || 1); else deck(); return; }
+    // let it slide on a little, but keep it on the table
+    const mx = table.clientWidth / 2 - el.offsetWidth * .35, my = table.clientHeight / 2 - el.offsetHeight * .35;
+    pos[i] = {x:Math.max(-mx, Math.min(mx, pos[i].x + d.vx * 7)), y:Math.max(-my, Math.min(my, pos[i].y + d.vy * 7)), r:slots[i][2]};
+    put(i);
+  };
+  el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+  el.addEventListener('click', e => { if (e.detail === 0) openBox(i); });
+});
+$('mix').onclick = () => {
+  const places = [...slots].sort(() => Math.random() - .5);
+  spread(places.map(q => [q[0] + (Math.random() - .5) * .05, q[1] + (Math.random() - .5) * .05, (Math.random() - .5) * 26]), true);
+};
+$('line').onclick = () => spread(tidy, false);
+$('next-card').onclick = () => throwTop(-1);
+$('full').onclick = () => openBox(order[0]);
+let at = 0;
+const show = i => { at = (i + photos.length) % photos.length; $('big').src = src(photos[at][1]); $('big').alt = photos[at][4]; $('cap').textContent = photos[at][4]; };
+$('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('close').onclick = () => $('box').close();
+$('box').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+$('box').addEventListener('click', e => { if (e.target === $('box')) $('box').close(); });
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { show(+o.dataset.open); $('box').showModal(); }
+  const f = e.target.closest('.filter');
+  if (f) {
+    const row = f.parentElement;
+    row.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', x === f));
+    document.querySelectorAll('.' + row.dataset.for).forEach(el => { el.hidden = f.dataset.f !== 'all' && el.dataset.k !== f.dataset.f; el.classList.remove('wait'); });
+    if (row.dataset.for === 'shot') $('grid').classList.toggle('few', f.dataset.f !== 'all');
+    fill();
+  }
+  if (e.target.closest('a[href="#"]')) e.preventDefault();
+});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fill(){ const r = $('time').getBoundingClientRect(); $('fill').style.setProperty('--p', reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height))); }
+addEventListener('scroll', fill, {passive:true}); fill();
+if (!reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.rise').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); } });
+}
+$('theme').addEventListener('click', () => { const light = document.documentElement.dataset.theme !== 'light'; document.documentElement.dataset.theme = light ? 'light' : 'dark'; $('theme').textContent = light ? 'Dark theme' : 'Light theme'; });
+</script>
+<style>.job[hidden]{display:none}</style>
+</body></html>

@@ -1,4 +1,3 @@
-import { images } from './images';
 import type { ExperienceEntry } from './types';
 
 /** Ongoing roles first, then events and projects from newest to oldest. */
@@ -22,7 +21,6 @@ export const experience: ExperienceEntry[] = [
     organisation: 'SOCTECH Society, University of Kotli',
     summary: 'Posters, social media graphics and event visuals for university technology events such as EIC 25.',
     points: ['Worked with event teams to create visual content.'],
-    image: images.eicGraphicsTeam,
   },
   {
     kind: 'Design',
@@ -53,6 +51,5 @@ export const experience: ExperienceEntry[] = [
     title: 'Media team member',
     organisation: '2nd Startup and Entrepreneurship Conference (SEC 2024)',
     summary: 'Part of the media team for the conference.',
-    image: images.secMediaTeam,
   },
 ];

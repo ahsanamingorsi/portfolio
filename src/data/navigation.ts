@@ -8,6 +8,7 @@ export const sections = [
   { id: 'skills', label: 'Skills', nav: true },
   { id: 'experience', label: 'Experience', nav: true },
   { id: 'resume', label: 'Resume', nav: false, nested: true },
+  { id: 'gallery', label: 'Gallery', nav: true },
   { id: 'achievements', label: 'Achievements', nav: true },
   { id: 'contact', label: 'Contact', nav: true },
 ] as const;

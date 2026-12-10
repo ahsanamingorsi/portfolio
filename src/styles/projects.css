@@ -1,13 +1,13 @@
 /* ---------- Projects ---------- */
 
 /* Heading: three slanted strokes, the rhythm of the logo, in place of the path label. */
-#projects .section__path { width: 52px; height: 26px; margin: 0 0 1.1rem 8px; overflow: hidden; font-size: 0; transform: skewX(var(--slant));
+:is(#projects, #about, #skills, #experience, #gallery, #achievements) .section__path { width: 52px; height: 26px; margin: 0 0 1.1rem 8px; overflow: hidden; font-size: 0; transform: skewX(var(--slant));
   background: linear-gradient(90deg,
     var(--primary) 0 12px, transparent 12px 20px,
     color-mix(in srgb, var(--primary) 60%, transparent) 20px 32px, transparent 32px 40px,
     color-mix(in srgb, var(--primary) 30%, transparent) 40px 52px);
 }
-#projects .section__title { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.05; }
+:is(#projects, #about, #skills, #experience, #gallery, #achievements) .section__title { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1.05; }
 
 /* ---------- Filters ---------- */
 .pfilters { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 0.4rem 0.15rem; padding-left: 6px; }

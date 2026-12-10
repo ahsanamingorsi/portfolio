@@ -89,10 +89,16 @@ export interface Project {
 
 export type SkillCategory = 'Frontend' | 'Backend' | 'Database' | 'Architecture and Tools';
 
+export interface Skill {
+  name: string;
+  /** Slugs of the projects that use it. */
+  projects: string[];
+}
+
 export interface SkillGroup {
   category: SkillCategory;
   icon: IconName;
-  items: string[];
+  items: Skill[];
 }
 
 export type ExperienceKind = 'Founder' | 'Design' | 'Event' | 'Academic project';
@@ -105,7 +111,6 @@ export interface ExperienceEntry {
   points?: string[];
   kind: ExperienceKind;
   link?: { label: string; url: string };
-  image?: ImageAsset;
 }
 
 export interface EducationEntry {
@@ -113,6 +118,13 @@ export interface EducationEntry {
   title: string;
   organisation: string;
   summary?: string;
+}
+
+export interface GalleryPhoto {
+  image: ImageAsset;
+  /** Short kind and year, e.g. "Team · 2025". */
+  tag: string;
+  caption: string;
 }
 
 export type AchievementKind = 'Award' | 'Certificate' | 'Course';

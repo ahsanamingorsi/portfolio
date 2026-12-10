@@ -4,11 +4,12 @@ interface Props<T extends string> {
   options: readonly T[];
   value: T;
   onChange: (v: T) => void;
-  counts: Partial<Record<T, number>>;
+  counts?: Partial<Record<T, number>>;
+  label?: string;
 }
 
 /** Slanted category buttons with one blue slab that slides to the chosen one. */
-export function ProjectFilters<T extends string>({ options, value, onChange, counts }: Props<T>) {
+export function ProjectFilters<T extends string>({ options, value, onChange, counts, label = 'Project category' }: Props<T>) {
   const box = useRef<HTMLDivElement>(null);
   const [slab, setSlab] = useState<CSSProperties>();
 
@@ -28,11 +29,11 @@ export function ProjectFilters<T extends string>({ options, value, onChange, cou
   }, [value]);
 
   return (
-    <div className={`pfilters ${slab ? 'has-slab' : ''}`} ref={box} role="group" aria-label="Project category">
+    <div className={`pfilters ${slab ? 'has-slab' : ''}`} ref={box} role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o} type="button" className="pfilter" aria-pressed={value === o} onClick={() => onChange(o)}>
           {o}
-          <span className="pfilter__count">{counts[o]}</span>
+          {counts && <span className="pfilter__count">{counts[o]}</span>}
         </button>
       ))}
       {slab && <span className="pfilters__slab" style={slab} aria-hidden="true" />}

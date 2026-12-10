@@ -1,61 +1,71 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { achievements } from '../../data/achievements';
-import type { AchievementKind, IconName } from '../../data/types';
+import { useReveal } from '../../lib/useReveal';
 import { Icon } from '../ui/Icon';
-import { Img } from '../ui/Img';
 import { Lightbox } from '../ui/Lightbox';
 import { Section } from '../ui/Section';
 
-const kindIcon: Record<AchievementKind, IconName> = { Award: 'award', Certificate: 'file', Course: 'graduation' };
+const pictured = achievements.filter((a) => a.images?.length);
+const listed = achievements.filter((a) => !a.images?.length);
+
+// One viewer for every photo, in card order.
+const photos = pictured.flatMap((a) =>
+  a.images!.map((image) => ({ id: a.id, image, caption: [a.title, a.issuer, a.year].filter(Boolean).join(', ') })),
+);
 
 export function Achievements() {
   const [open, setOpen] = useState<number | null>(null);
-  // One viewer for every photo, in card order.
-  const items = useMemo(() => achievements.flatMap((a) =>
-    (a.images ?? []).map((image) => ({ image, caption: [a.title, a.issuer, a.year].filter(Boolean).join(', ') })),
-  ), []);
-  const firstIndex = (id: string) => {
-    let n = 0;
-    for (const a of achievements) { if (a.id === id) return n; n += a.images?.length ?? 0; }
-    return 0;
-  };
-
-  const pictured = achievements.filter((a) => a.images?.length);
-  const listed = achievements.filter((a) => !a.images?.length);
-
-  const meta = (a: (typeof achievements)[number]) => (
-    <>
-      <p className="acard__kind"><Icon name={kindIcon[a.kind]} size={14} /> {a.kind}{a.year && <span>{a.year}</span>}</p>
-      <h3>{a.title}</h3>
-      {a.issuer && <p className="acard__issuer">{a.issuer}</p>}
-      {a.description && <p>{a.description}</p>}
-      {a.verifyUrl && (
-        <a className="text-link" href={a.verifyUrl} target="_blank" rel="noopener">Verify <Icon name="arrowUpRight" size={14} /></a>
-      )}
-    </>
-  );
+  const box = useReveal<HTMLDivElement>();
 
   return (
-    <Section id="achievements" title="Achievements and certifications" lead="An award, certificates and courses. Select a photo to see it full size." tone="raised">
-      <ul className="agrid">
-        {pictured.map((a) => (
-          <li key={a.id} className="acard">
-            <button className="acard__media" onClick={() => setOpen(firstIndex(a.id))} aria-label={`View photos: ${a.title}`}>
-              <Img image={a.images![0]} alt="" sizes="(max-width: 700px) 92vw, 540px" />
-              <span className="acard__zoom" aria-hidden="true">
-                <Icon name="eye" size={16} />{a.images!.length > 1 && ` ${a.images!.length}`}
+    <Section id="achievements" title="Achievements" lead="An award, certificates and courses.">
+      <div ref={box}>
+        <ul className="awards">
+          {pictured.map((a) => (
+            <li key={a.id} className={`award ${a.kind === 'Award' ? 'award--prize' : ''}`} data-rise="">
+              <span className="award__medal" aria-hidden="true">
+                {a.kind === 'Award' ? <Trophy /> : <Icon name="award" size={28} />}
               </span>
-            </button>
-            <div className="acard__body">{meta(a)}</div>
-          </li>
-        ))}
-      </ul>
-      {listed.length > 0 && (
-        <ul className="alist">
-          {listed.map((a) => <li key={a.id}>{meta(a)}</li>)}
+              <p className="award__meta">{[a.kind, a.year].filter(Boolean).join(' · ')}</p>
+              <h3>{a.title}</h3>
+              {a.issuer && <p className="award__issuer">{a.issuer}</p>}
+              {a.description && <p className="award__desc">{a.description}</p>}
+              <div className="award__actions">
+                <button type="button" className="award__see" onClick={() => setOpen(photos.findIndex((p) => p.id === a.id))}>
+                  {a.images!.length > 1 ? 'View photos' : 'View photo'}<span className="sr-only">: {a.title}</span>
+                </button>
+                {a.verifyUrl && (
+                  <a className="text-link" href={a.verifyUrl} target="_blank" rel="noopener">Verify <Icon name="arrowUpRight" size={14} /></a>
+                )}
+              </div>
+            </li>
+          ))}
         </ul>
-      )}
-      <Lightbox items={items} index={open} onIndex={setOpen} />
+        {listed.length > 0 && (
+          <ul className="courses">
+            {listed.map((a) => (
+              <li key={a.id}>
+                <div>
+                  <h3>{a.title}</h3>
+                  <p>{[a.kind, a.issuer, a.year].filter(Boolean).join(' · ')}</p>
+                  {a.verifyUrl && (
+                    <a className="text-link" href={a.verifyUrl} target="_blank" rel="noopener">Verify <Icon name="arrowUpRight" size={14} /></a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <Lightbox items={photos} index={open} onIndex={setOpen} />
     </Section>
+  );
+}
+
+function Trophy() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 18h6" />
+    </svg>
   );
 }

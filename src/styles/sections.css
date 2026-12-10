@@ -1,51 +1,7 @@
-/* ---------- About ---------- */
-.about { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.about__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius); border: 1px solid var(--border); }
-.about__story { display: grid; gap: 1.1rem; max-width: 62ch; color: var(--muted); font-size: 1.04rem; }
-.about__story p:first-child { color: var(--text); font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 500; line-height: 1.55; letter-spacing: -0.01em; }
-.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; margin-top: 2rem; max-width: 62ch; }
-.facts div { padding: 0.75rem 0; border-top: 1px solid var(--border); }
-.facts dt { color: var(--muted); font-size: 0.8rem; }
-.facts dd { font-weight: 600; font-size: 0.97rem; }
-.education { max-width: 62ch; }
-.education li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--border); }
-.education__period { font: 500 0.8rem/1.9 var(--font-mono); color: var(--accent-text); }
-.education h4 { font-size: 1.02rem; }
-.education li div p { color: var(--muted); font-size: 0.9rem; }
-@media (max-width: 860px) {
-  .about { grid-template-columns: 1fr; }
-  .about__media { max-width: 380px; }
-}
-@media (max-width: 480px) {
-  .education li { grid-template-columns: 1fr; gap: 0.1rem; }
-}
-
-/* ---------- Skills ---------- */
-.skills { border-bottom: 1px solid var(--border); }
-.skills__row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; padding: 1.35rem 0; border-top: 1px solid var(--border); }
-.skills__row h3 { display: flex; align-items: center; gap: 0.65rem; font-size: 1.05rem; }
-.skills__row h3 svg { color: var(--accent-text); flex: none; }
-.skills__row ul { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.skills__row li { padding: 0.5rem 0.9rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); font-weight: 500; font-size: 0.94rem; }
-@media (max-width: 700px) { .skills__row { grid-template-columns: 1fr; } }
-
 /* ---------- Experience ---------- */
 .journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .journey .subsection { position: sticky; top: calc(var(--header-h) + 1.5rem); }
 .journey .section__actions { margin-top: 1rem; }
-.timeline { border-left: 1px solid var(--border-strong); margin-left: 6px; }
-.timeline__item { position: relative; padding: 0 0 2.25rem 1.75rem; color: var(--muted); font-size: 0.96rem; max-width: 66ch; }
-.timeline__item:last-child { padding-bottom: 0; }
-.timeline__item::before { content: ''; position: absolute; left: -6px; top: 0.4rem; width: 11px; height: 11px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--bg); }
-.timeline__period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; font: 500 0.8rem var(--font-mono); color: var(--accent-text); }
-.timeline__item h3 { font-size: 1.2rem; color: var(--text); margin-top: 0.45rem; }
-.timeline__org { font-weight: 600; color: var(--text); margin: 0.15rem 0 0.35rem; font-size: 0.92rem; }
-.timeline__item ul { margin-top: 0.5rem; display: grid; gap: 0.2rem; }
-.timeline__item ul li { position: relative; padding-left: 1rem; }
-.timeline__item ul li::before { content: ''; position: absolute; left: 0; top: 0.75em; width: 6px; height: 1px; background: var(--muted); }
-.timeline__link { margin-top: 0.5rem; }
-.timeline__photo { display: block; width: 190px; aspect-ratio: 4 / 3; margin-top: 0.85rem; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); cursor: zoom-in; }
-.timeline__photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px) {
   .journey { grid-template-columns: 1fr; }
   .journey .subsection { position: static; max-width: 340px; }
@@ -55,23 +11,6 @@
 .resume__preview { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow); }
 .resume__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .resume__preview span { position: absolute; right: 0.7rem; bottom: 0.7rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); background: #0B1220; color: #F9FAFB; font: 500 0.74rem var(--font-mono); }
-
-/* ---------- Achievements ---------- */
-.agrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.acard { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
-.acard__media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; cursor: zoom-in; background: #fff; }
-.acard__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.acard__media:focus-visible { outline-offset: -4px; }
-.acard__zoom { position: absolute; right: 0.7rem; bottom: 0.7rem; display: inline-flex; align-items: center; gap: 0.35rem; min-height: 34px; padding: 0 0.6rem; border-radius: var(--radius-sm); background: rgba(11, 18, 32, 0.86); color: #F9FAFB; font: 500 0.8rem var(--font-mono); }
-.acard__body, .alist li { padding: 1.25rem 1.35rem 1.35rem; display: grid; gap: 0.4rem; align-content: start; }
-.acard__kind { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 600; color: var(--accent-text); }
-.acard__kind span { margin-left: auto; font: 500 0.78rem var(--font-mono); color: var(--muted); }
-.agrid h3, .alist h3 { font-size: 1.15rem; }
-.agrid h3 ~ p, .alist h3 ~ p { color: var(--muted); font-size: 0.92rem; }
-.agrid .acard__issuer, .alist .acard__issuer { color: var(--text); font-weight: 500; }
-.alist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-.alist li { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
-@media (max-width: 700px) { .agrid, .alist { grid-template-columns: 1fr; } }
 
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 4.5rem); align-items: start; }

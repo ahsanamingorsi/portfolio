@@ -39,18 +39,13 @@ export const personal = {
   heroTech: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'Angular', 'JavaScript', 'Git'],
 
   about: {
-    image: images.galaPortrait,
-    story: [
-      'I am a Computer Science student from Kotli, AJK, and I enjoy software development most when it turns an idea into something people can actually use.',
-      'Most of my work is built with .NET and web technologies: C#, ASP.NET MVC, ASP.NET Core Web API, Entity Framework Core and SQL Server on the back end, with HTML, CSS, JavaScript and Angular on the front end.',
-      'I like building products. Life OS, my planner for Windows and Android, is released on GitHub, AskPaperGen helps teachers format exam papers in the browser, and Monivo, a money manager for Android, is in development.',
-      'As an independent developer and founder, I started Resomity in 2025: a platform for students and teachers to share study resources. I plan the product, design the interface and write the code. It is still an MVP in development.',
-    ],
-    facts: [
-      { label: 'Based in', value: 'Kotli, AJK' },
-      { label: 'Building', value: 'Resomity' },
-      { label: 'Main stack', value: 'C#, .NET, SQL Server' },
-      { label: 'Languages', value: 'Urdu, English' },
+    image: images.profile,
+    greeting: 'Hello, I’m Ahsan',
+    intro:
+      'A Computer Science student from Kotli, AJK. I enjoy software most when it turns an idea into something people can actually use.',
+    points: [
+      { before: 'Most of my work is built with ', strong: '.NET and web technologies', after: ', from the database behind an app to the screens people see.' },
+      { before: 'I like building products of my own. In 2025 I started ', strong: 'Resomity', after: ', where students and teachers share study resources. I plan it, design it and write the code.' },
     ],
   },
 
