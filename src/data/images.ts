@@ -50,6 +50,18 @@ export const images = {
     original: 'source/images/projects/lifeos-new-task.png', slug: 'lifeos-new-task', widths: [640, 1280],
     width: 1280, height: 686, alt: 'Life OS new task form',
   },
+  resomityHome: {
+    original: 'source/images/projects/resomity-home.png', slug: 'resomity-home', widths: [640, 869],
+    width: 869, height: 543, alt: 'Resomity home page',
+  },
+  resomityDashboard: {
+    original: 'source/images/projects/resomity-dashboard.png', slug: 'resomity-dashboard', widths: [640, 1280],
+    width: 1280, height: 800, alt: 'Resomity dashboard in the dark theme',
+  },
+  resomityDashboardLight: {
+    original: 'source/images/projects/resomity-dashboard-light.png', slug: 'resomity-dashboard-light', widths: [640, 1280],
+    width: 1280, height: 800, alt: 'Resomity dashboard in the light theme',
+  },
   askpapergenHome: {
     original: 'source/images/projects/askpapergen-home.png', slug: 'askpapergen-home', widths: [640, 1024],
     width: 1024, height: 900, alt: 'AskPaperGen home page with a sample exam paper',

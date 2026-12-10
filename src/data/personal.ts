@@ -8,7 +8,7 @@ export const personal = {
   /** Hero headline, one entry per line. The last line is coloured. */
   headline: ['I turn ideas into', 'working software.'],
   intro:
-    'I’m a Computer Science student from Kotli, AJK. I build web, desktop and mobile apps with .NET, and I’m creating Acadivo.',
+    'I’m a Computer Science student from Kotli, AJK. I build web, desktop and mobile apps with .NET, and I’m creating Resomity.',
   siteUrl: 'https://ahsanamingorsi.com',
   email: 'ahsanamingorsi@gmail.com',
   whatsappUrl: 'https://wa.me/923495473628',
@@ -31,7 +31,7 @@ export const personal = {
     hint: 'Tap a part of the logo to see who I am.',
     roles: [
       { id: 'dev', label: 'Developer', text: 'C#, ASP.NET Core, SQL Server and Angular. I built Life OS and AskPaperGen.' },
-      { id: 'founder', label: 'Founder', text: 'I started Acadivo in 2025, a platform for students and teachers to share study resources. The MVP is in development.' },
+      { id: 'founder', label: 'Founder', text: 'I started Resomity in 2025, a platform for students and teachers to share study resources. The MVP is in development.' },
       { id: 'student', label: 'Student', text: 'BS Computer Science at the University of Kotli, AJK, 2023–2027.' },
     ],
   },
@@ -44,11 +44,11 @@ export const personal = {
       'I am a Computer Science student from Kotli, AJK, and I enjoy software development most when it turns an idea into something people can actually use.',
       'Most of my work is built with .NET and web technologies: C#, ASP.NET MVC, ASP.NET Core Web API, Entity Framework Core and SQL Server on the back end, with HTML, CSS, JavaScript and Angular on the front end.',
       'I like building products. Life OS, my planner for Windows and Android, is released on GitHub, AskPaperGen helps teachers format exam papers in the browser, and Monivo, a money manager for Android, is in development.',
-      'As an independent developer and founder, I started Acadivo in 2025: a platform for students and teachers to share study resources. I plan the product, design the interface and write the code. It is still an MVP in development.',
+      'As an independent developer and founder, I started Resomity in 2025: a platform for students and teachers to share study resources. I plan the product, design the interface and write the code. It is still an MVP in development.',
     ],
     facts: [
       { label: 'Based in', value: 'Kotli, AJK' },
-      { label: 'Building', value: 'Acadivo' },
+      { label: 'Building', value: 'Resomity' },
       { label: 'Main stack', value: 'C#, .NET, SQL Server' },
       { label: 'Languages', value: 'Urdu, English' },
     ],

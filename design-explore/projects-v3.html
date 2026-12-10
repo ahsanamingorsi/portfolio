@@ -1,0 +1,268 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects section preview v3</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B1220;--card:#131C2E;--border:#223049;--strong:#5C6C88;--text:#F9FAFB;--muted:#94A3B8;--primary:#2563EB;--accent:#3B82F6;--link:#60A5FA;--out:cubic-bezier(.23,1,.32,1);--slant:-33.4deg;--mono:ui-monospace,'Cascadia Code',Consolas,monospace;color-scheme:dark}
+:root[data-theme=light]{--bg:#F8FAFC;--card:#FFFFFF;--border:#DEE5EF;--strong:#64748B;--text:#0B1220;--muted:#475569;--accent:#2563EB;--link:#1D4ED8;color-scheme:light}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{width:min(1160px,100% - 2*clamp(1.1rem,4vw,2rem));margin-inline:auto}
+.theme{position:fixed;right:12px;bottom:12px;z-index:9;min-height:44px;padding:0 16px;border:1px solid var(--strong);border-radius:8px;background:var(--card);font-size:13px;font-weight:600}
+section{padding-block:clamp(3.5rem,7vw,6rem)}
+
+/* heading: three slanted strokes, the rhythm of the logo */
+.marks{display:flex;gap:7px;margin:0 0 18px 8px}
+.marks i{width:12px;height:26px;background:var(--primary);transform:skewX(var(--slant))}
+.marks i:nth-child(2){opacity:.6}.marks i:nth-child(3){opacity:.3}
+h2{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:750;letter-spacing:-.04em;line-height:1.05}
+.lead{color:var(--muted);max-width:52ch;margin-top:12px;font-size:17px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:center;margin-block:34px 30px}
+.filters{display:flex;flex-wrap:wrap;gap:6px 2px}
+.filter{position:relative;isolation:isolate;min-height:44px;padding:0 17px;font-size:14px;font-weight:600;color:var(--muted);transition:transform 160ms var(--out),color 160ms ease}
+.filter::before{content:'';position:absolute;inset:4px 2px;z-index:-1;border:1.5px solid var(--border);border-radius:3px;transform:skewX(var(--slant));transition:background-color 160ms ease,border-color 160ms ease}
+.filter[aria-pressed=true]{color:#fff}
+.filter[aria-pressed=true]::before{background:var(--primary);border-color:var(--primary)}
+.filter small{font:500 11px var(--mono);opacity:.7;margin-left:6px}
+.filter:active{transform:scale(.97)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{height:44px;padding:0 14px;border:1px solid var(--border);border-radius:8px;background:var(--card);font-size:14px}
+.tools input{width:200px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color 200ms ease,transform 300ms var(--out),opacity 500ms var(--out)}
+.card.wait{opacity:0;transform:translateY(24px)}
+.media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#111B33}
+.media img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 600ms var(--out)}
+/* a slanted light passes over the screenshot on hover */
+.media::after{content:'';position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-180%) skewX(var(--slant));pointer-events:none}
+.none{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:repeating-linear-gradient(123.4deg,rgba(37,99,235,.2) 0 40px,transparent 40px 80px),#111B33;color:#F9FAFB}
+.none svg{width:90px;fill:#3B82F6}
+.none span{font:500 12px var(--mono);color:#B6C2D9}
+.body{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 24px 24px;flex:1}
+.status{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:7px;padding:3px 12px;margin-left:6px;font-size:12px;font-weight:600}
+.status::before{content:'';position:absolute;inset:0;z-index:-1;border:1px solid var(--strong);border-radius:2px;transform:skewX(var(--slant))}
+.status.active{color:#fff}.status.active::before{background:var(--primary);border-color:var(--primary)}
+h3{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.summary{color:var(--muted);font-size:15px}
+.problem{font-size:14px;color:var(--muted);padding-left:14px;position:relative}
+.problem::before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:3px;background:var(--primary);transform:skewX(-12deg)}
+.problem strong{display:block;color:var(--text);font-weight:600}
+.stack{display:flex;flex-wrap:wrap;gap:2px 0;font:500 12.5px var(--mono);color:var(--muted)}
+.stack li:not(:last-child)::after{content:'/';margin-inline:10px;color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:auto;padding-top:6px}
+.slant{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline:9px 4px;padding:0 18px;color:#fff;font-size:14px;font-weight:600;transition:transform 160ms var(--out)}
+.slant::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:3px;background:var(--primary);transform:skewX(var(--slant))}
+.slant:active{transform:scale(.97)}
+.slant b{display:inline-block;transition:transform 200ms var(--out)}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--link)}
+.norepo{font-size:13px;color:var(--muted)}
+
+/* featured project: the screenshot is cut at the logo's angle */
+.card.feature{grid-column:1/-1;position:relative;min-height:480px;flex-direction:row}
+.feature .media{position:absolute;top:0;bottom:0;right:0;width:66%;aspect-ratio:auto;clip-path:polygon(240px 0,100% 0,100% 100%,0 100%)}
+.feature .media img{object-position:30% 50%}
+.edge{position:absolute;top:0;bottom:0;right:0;width:66%;background:var(--primary);clip-path:polygon(240px 0,258px 0,18px 100%,0 100%);pointer-events:none;z-index:1}
+.feature .body{width:50%;flex:none;justify-content:center;padding:40px;gap:16px;position:relative;z-index:2;pointer-events:none}
+.feature .body>*{pointer-events:auto;max-width:360px}
+.feature h3{font-size:clamp(2.2rem,4vw,3rem)}
+.feature .actions{margin-top:8px}
+
+@media (hover:hover) and (pointer:fine){
+ .card:hover{border-color:var(--accent)}
+ .card:not(.feature):hover{transform:translateY(-4px)}
+ .card:hover .media img{transform:scale(1.04)}
+ .card:hover .media::after{transform:translateX(420%) skewX(var(--slant));transition:transform 800ms var(--out)}
+ .slant:hover b{transform:translateX(4px)}
+ .link:hover{text-decoration:underline;text-underline-offset:4px}
+ .filter:not([aria-pressed=true]):hover{color:var(--text)}
+ .filter:not([aria-pressed=true]):hover::before{border-color:var(--accent)}
+}
+.empty{padding:40px;border:1px dashed var(--border);border-radius:14px;text-align:center;color:var(--muted)}
+@media (max-width:860px){
+ .card.feature{flex-direction:column;min-height:0}
+ .feature .media{position:relative;width:100%;aspect-ratio:16/10;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
+ .edge{display:none}
+ .feature .body{width:100%;padding:18px 22px 24px}
+ .feature .body>*{max-width:none}
+}
+@media (max-width:700px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .tools{width:100%}.tools label{flex:1 1 100%}.tools input,.tools select{width:100%}
+ .body{padding:20px}
+}
+
+/* ---- v2: showcase rows, real app windows, compact list ---- */
+.grid{gap:28px}
+.num{font:800 clamp(3rem,5vw,4.25rem)/.8 'Inter',sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--strong)}
+.top{display:flex;align-items:flex-end;gap:14px;margin-bottom:4px}
+.feature .top{pointer-events:auto}
+
+.card.row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:460px}
+.card.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.row.flip .stage{order:2}
+.row .body{justify-content:center;padding:40px}
+.row h3{font-size:clamp(1.9rem,3vw,2.5rem)}
+
+/* a blue stage with the logo's slanted bands; the screenshots stand on it */
+.stage{position:relative;overflow:hidden;min-height:340px;background:repeating-linear-gradient(123.4deg,rgba(255,255,255,.09) 0 56px,transparent 56px 130px),linear-gradient(140deg,#2563EB,#14307A);container-type:inline-size}
+.win{position:absolute;display:block;width:78%;border-radius:10px;overflow:hidden;background:#0B1220;border:1px solid rgba(255,255,255,.22);box-shadow:0 28px 50px -18px rgba(3,8,22,.75);transition:transform 500ms var(--out)}
+.win i{display:flex;gap:5px;height:22px;align-items:center;padding-left:10px;background:#1B2740}
+.win i::before,.win i::after,.win i b{content:'';width:7px;height:7px;border-radius:50%;background:#5C6C88}
+.win img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0}
+.win.back{left:6%;top:11%;opacity:.8}
+.win.front{left:17%;top:28%}
+
+.card.mini{flex-direction:column}
+.mini .body{padding:26px}
+.mini .top{width:100%;justify-content:space-between;align-items:center}
+.mini .badge{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:linear-gradient(140deg,#2563EB,#14307A)}
+.mini .badge svg{width:32px;fill:#fff}
+.mini .num{font-size:2.6rem}
+.mini .soon{font:500 12px var(--mono);color:var(--muted)}
+
+@media (hover:hover) and (pointer:fine){
+ .card.row:hover{transform:none}
+ .card.row:hover .win.front{transform:translate(18px,-12px)}
+ .card.row:hover .win.back{transform:translate(-14px,-10px) rotate(-2deg)}
+}
+@media (max-width:860px){
+ .card.row,.card.row.flip{grid-template-columns:minmax(0,1fr)}
+ .row.flip .stage{order:0}
+ .stage{min-height:0;aspect-ratio:4/3}
+ .win{width:82%}
+ .win.back{left:5%;top:9%}.win.front{left:13%;top:30%}
+ .row .body{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card.wait{opacity:1;transform:none}}
+
+/* ---- v3: screenshot switcher, depth on hover, sliding filter ---- */
+.filters{position:relative;isolation:isolate}
+.pill{position:absolute;z-index:-1;border-radius:3px;background:var(--primary);transform:skewX(var(--slant));transition:left 320ms var(--out),top 320ms var(--out),width 320ms var(--out)}
+.filter[aria-pressed=true]::before{background:transparent;border-color:transparent}
+
+.tilt{position:absolute;inset:0;display:block;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 250ms var(--out)}
+.win img{transition:opacity 180ms ease}
+.win img.out{opacity:0}
+.card.row.wait .win{opacity:0}
+.card.row:not(.wait) .win{animation:win-in 800ms var(--out) both}
+.card.row:not(.wait) .win.front{animation-delay:140ms}
+@keyframes win-in{from{opacity:0;translate:0 70px}}
+.win.front{top:22%}
+.shots{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(7,14,34,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.shot{min-height:36px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:#C3CDDD;transition:background-color 160ms ease,color 160ms ease,transform 160ms var(--out)}
+.shot[aria-pressed=true]{background:#fff;color:#0B1220}
+.shot:active{transform:scale(.97)}
+
+.ticks{display:grid;gap:6px;font-size:14px}
+.ticks li{display:flex;gap:12px;align-items:baseline}
+.ticks li::before{content:'';flex:none;width:6px;height:11px;background:var(--accent);transform:skewX(var(--slant))}
+.mini{position:relative;isolation:isolate}
+.mini::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;right:-40px;width:150px;transform:skewX(var(--slant));background:linear-gradient(180deg,rgba(37,99,235,.16),transparent 70%);transition:transform 500ms var(--out)}
+@media (hover:hover) and (pointer:fine){
+ .mini:hover::after{transform:translateX(-30px) skewX(var(--slant))}
+ .shot:not([aria-pressed=true]):hover{color:#fff;background:rgba(255,255,255,.12)}
+}
+@media (max-width:860px){.win.front{top:24%}.shots{bottom:10px}}
+@media (prefers-reduced-motion:reduce){.card.row .win{animation:none!important;opacity:1!important}.tilt{transform:none!important}}
+</style></head><body>
+<button class="theme" id="theme">Light theme</button>
+<section><div class="wrap">
+ <div class="marks" aria-hidden="true"><i></i><i></i><i></i></div>
+ <h2>Projects</h2>
+ <p class="lead">Products and tools I have built or am building. Each one shows the stage it is really at.</p>
+ <div class="toolbar">
+  <div class="filters" id="filters" role="group" aria-label="Project category"></div>
+  <div class="tools">
+   <label><span class="sr">Search projects</span><input id="q" type="search" placeholder="Search projects"></label>
+   <label><span class="sr">Sort projects</span><select id="sort"><option value="featured">Sort: featured</option><option value="name">Sort: name A to Z</option><option value="status">Sort: status</option></select></label>
+  </div>
+ </div>
+ <p class="sr" role="status" id="count"></p>
+ <div class="grid" id="grid"></div>
+</div></section>
+<script>
+const img = n => '../public/images/optimized/' + n + '.webp';
+const P = [
+ {title:'Acadivo',status:'MVP in development',rank:2,cats:['Startup','Web','Backend'],cover:img('egala-2026-stage-1280'),summary:'A study resource-sharing platform that connects students and teachers through educational resources.',problem:'Notes, slides, books and past papers are hard to find in one place when a student needs them.',stack:['Angular','ASP.NET Core Web API','SQL Server','C#','ASP.NET MVC (first build)']},
+ {title:'Life OS',status:'Released',active:true,rank:0,cats:['Desktop','Mobile','Personal tools'],cover:img('lifeos-dashboard-1280'),second:img('lifeos-new-task-1280'),shots:[['Dashboard',img('lifeos-dashboard-1280')],['Light theme',img('lifeos-dashboard-light-1280')],['New task',img('lifeos-new-task-1280')]],summary:'A personal productivity and life management app for tasks, projects, studies and goals, on Windows and Android.',problem:'Tasks, projects, studies and personal goals end up spread across separate apps.',stack:['C#','.NET MAUI Blazor Hybrid','SQLite'],live:'Download',repo:true},
+ {title:'Monivo',points:['Income and expense entry with a built-in calculator','Daily, weekly and monthly budgets','Reports with category and spending-trend charts'],status:'In development',rank:3,cats:['Mobile','Personal tools'],summary:'A personal money management app for tracking income, expenses and financial activity on Android.',problem:'Keeping track of where money comes from and where it goes, without handing financial data to an online service.',stack:['C#','.NET MAUI','MVVM','SQLite']},
+ {title:'AskPaperGen',status:'Active',active:true,rank:1,cats:['Web','Personal tools'],cover:img('askpapergen-home-1024'),second:img('askpapergen-generator-1024'),shots:[['Home',img('askpapergen-home-1024')],['Paper editor',img('askpapergen-generator-1024')]],summary:'An exam paper formatting tool that helps teachers prepare structured question papers, with Urdu support and PDF export.',problem:'Formatting an exam paper in a word processor is slow, especially with sections, marks, tables, images and Urdu text running right to left.',stack:['HTML','CSS','JavaScript'],live:'Open app',repo:true},
+ {title:'FlixSan',points:['Movie cards with description, rating and category','Search by movie name','Admin page to add, edit and delete movies'],status:'Completed',rank:4,cats:['Web','Backend'],summary:'A movie catalogue web app with search, category filtering and an admin area for managing entries.',problem:'Browsing and maintaining a collection of movie details in one place.',stack:['ASP.NET Core MVC','C#','Entity Framework Core','SQL Server','Bootstrap'],repo:true}
+];
+P.forEach((p,i)=>p.order=i);
+const mark='<svg viewBox="0 0 514 457" aria-hidden="true"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4ZM469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg>';
+const $ = id => document.getElementById(id);
+let filter='All';
+const cats=['All','Startup','Web','Backend','Desktop','Mobile','Personal tools'];
+$('filters').innerHTML=cats.map(c=>`<button class="filter" aria-pressed="${c===filter}" data-c="${c}">${c}<small>${c==='All'?P.length:P.filter(p=>p.cats.includes(c)).length}</small></button>`).join('');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');io.unobserve(e.target)}}),{threshold:.1});
+const pad = n => String(n).padStart(2,'0');
+function card(p,feature,i,flip){
+ const reveal = still?'':'wait';
+ const text = `<p class="summary">${p.summary}</p><p class="problem"><strong>Problem solved</strong>${p.problem}</p>${!p.cover&&p.points?`<ul class="ticks" aria-label="Key features">${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <ul class="stack" aria-label="Technology stack">${p.stack.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <div class="actions"><a class="slant" href="#">Details <b aria-hidden="true">→</b></a>${p.live?`<a class="link" href="#">${p.live} ↗</a>`:''}${p.repo?'<a class="link" href="#">GitHub ↗</a>':'<span class="norepo">No public repository</span>'}</div>`;
+ const num = `<span class="num" aria-hidden="true">${pad(i+1)}</span>`;
+ const status = `<span class="status ${p.active?'active':''}">${p.status}</span>`;
+ if(feature) return `<article class="card feature ${reveal}"><a class="media" href="#" tabindex="-1" aria-hidden="true"><img src="${p.cover}" alt=""></a><span class="edge" aria-hidden="true"></span>
+ <div class="body"><div class="top">${num}${status}</div><h3>${p.title}</h3>${text}</div></article>`;
+ const win = (src,c) => `<span class="win ${c}"><i><b></b></i><img src="${src}" alt=""></span>`;
+ if(p.cover) return `<article class="card row ${flip?'flip':''} ${reveal}"><div class="stage"><a class="tilt" href="#" tabindex="-1" aria-hidden="true">${p.second?win(p.second,'back'):''}${win(p.cover,'front')}</a>${p.shots?`<div class="shots" role="group" aria-label="${p.title} screenshots">${p.shots.map(([n,src],k)=>`<button class="shot" aria-pressed="${k===0}" data-p="${p.order}" data-k="${k}">${n}</button>`).join('')}</div>`:''}</div>
+ <div class="body"><div class="top">${num}${status}</div><h3>${p.title}</h3>${text}</div></article>`;
+ return `<article class="card mini ${reveal}"><div class="body"><div class="top"><span class="badge" aria-hidden="true">${mark}</span>${num}</div>${status}<h3>${p.title}</h3>${text}<span class="soon">Screenshot not added yet</span></div></article>`;
+}
+function draw(){
+ const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean), sort=$('sort').value;
+ const list=P.filter(p=>(filter==='All'||p.cats.includes(filter))&&words.every(w=>[p.title,p.summary,p.status,...p.stack,...p.cats].join(' ').toLowerCase().includes(w)));
+ list.sort(sort==='name'?(a,b)=>a.title.localeCompare(b.title):sort==='status'?(a,b)=>a.rank-b.rank:(a,b)=>a.order-b.order);
+ const pristine=filter==='All'&&!words.length&&sort==='featured';
+ let rows=0;
+ // Projects with screenshots get a full row; the rest sit side by side at the end.
+ if(pristine) list.sort((a,b)=>(!a.cover)-(!b.cover)||a.order-b.order);
+ $('grid').innerHTML=list.length?list.map((p,i)=>{const f=pristine&&i===0;return card(p,f,i,!f&&p.cover&&rows++%2===1)}).join(''):'<p class="empty" style="grid-column:1/-1">No projects match that filter.</p>';
+ $('count').textContent=`${list.length} of ${P.length} projects shown`;
+ document.querySelectorAll('.card.wait').forEach(c=>io.observe(c));
+}
+// Screenshot switcher: the chosen one comes to the front, the next one waits behind it.
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('.shot'); if(!b) return;
+ const p=P[b.dataset.p], k=+b.dataset.k, stage=b.closest('.stage');
+ stage.querySelectorAll('.shot').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ [['.front img',p.shots[k][1]],['.back img',p.shots[(k+1)%p.shots.length][1]]].forEach(([sel,src])=>{
+  const el=stage.querySelector(sel); if(!el) return;
+  el.classList.add('out');
+  setTimeout(()=>{el.src=src;el.classList.remove('out')},180);
+ });
+});
+// The windows lean towards the pointer.
+if(!still&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+ $('grid').addEventListener('pointermove',e=>{
+  const st=e.target.closest('.stage'); if(!st) return;
+  const r=st.getBoundingClientRect(), t=st.querySelector('.tilt');
+  t.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');
+  t.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg');
+ });
+ $('grid').addEventListener('pointerout',e=>{
+  const st=e.target.closest('.stage'); if(!st||st.contains(e.relatedTarget)) return;
+  const t=st.querySelector('.tilt'); t.style.removeProperty('--rx'); t.style.removeProperty('--ry');
+ });
+}
+// The blue slab slides to the chosen filter.
+const pill=document.createElement('span'); pill.className='pill'; pill.setAttribute('aria-hidden','true'); $('filters').append(pill);
+function movePill(){
+ const b=$('filters').querySelector('[aria-pressed=true]');
+ Object.assign(pill.style,{left:b.offsetLeft+2+'px',top:b.offsetTop+4+'px',width:b.offsetWidth-4+'px',height:b.offsetHeight-8+'px'});
+}
+addEventListener('resize',movePill); document.fonts.ready.then(movePill); movePill();
+$('filters').addEventListener('click',e=>{const b=e.target.closest('.filter');if(!b)return;filter=b.dataset.c;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',x===b));movePill();draw()});
+$('q').addEventListener('input',draw);$('sort').addEventListener('change',draw);
+$('theme').addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=light?'Dark theme':'Light theme'});
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+draw();
+</script>
+</body></html>

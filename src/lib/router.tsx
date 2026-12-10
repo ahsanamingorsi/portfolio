@@ -95,7 +95,7 @@ export function matchPath(pattern: string, path: string): Record<string, string>
 
 interface LinkProps extends Omit<ComponentProps<'a'>, 'href'> { to: string }
 
-/** Internal link. `to` is root-relative, e.g. '/#about' or '/projects/acadivo/'. */
+/** Internal link. `to` is root-relative, e.g. '/#about' or '/projects/resomity/'. */
 export function Link({ to, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {

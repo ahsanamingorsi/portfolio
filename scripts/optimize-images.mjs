@@ -22,6 +22,9 @@ const jobs = [
   ['projects/lifeos-dashboard.png', 'lifeos-dashboard', [640, 1280]],
   ['projects/lifeos-dashboard-light.png', 'lifeos-dashboard-light', [640, 1280]],
   ['projects/lifeos-new-task.png', 'lifeos-new-task', [640, 1280]],
+  ['projects/resomity-home.png', 'resomity-home', [640, 869]],
+  ['projects/resomity-dashboard.png', 'resomity-dashboard', [640, 1280]],
+  ['projects/resomity-dashboard-light.png', 'resomity-dashboard-light', [640, 1280]],
   ['projects/askpapergen-home.png', 'askpapergen-home', [640, 1024]],
   ['projects/askpapergen-generator.png', 'askpapergen-generator', [640, 1024]],
 ];

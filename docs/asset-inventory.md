@@ -4,11 +4,14 @@ Originals are kept under `public/source/` at stable paths. The site shows WebP d
 
 | Original | Shows | Used in |
 | --- | --- | --- |
-| `source/images/profile-2026.webp` | Portrait on a blue background | Hero, share image |
+| `source/images/profile-2026.webp` | Portrait on a blue background | Share image |
 | `source/images/gala-2026-portrait.jpg` | Portrait at the Entrepreneurial Gala 2026 | About |
 | `source/images/Award.jpeg` | EIC 25 award plaque | Achievements |
 | `source/images/eic-award-stage.jpg` | Receiving the award | Achievements viewer |
-| `source/images/E-Gala 2026.jpeg` | Acadivo screen graphic | Acadivo |
+| `source/images/projects/resomity-home.png` | Resomity home page | Resomity |
+| `source/images/projects/resomity-dashboard.png` | Resomity dashboard, dark | Resomity |
+| `source/images/projects/resomity-dashboard-light.png` | Resomity dashboard, light | Resomity |
+| `source/images/E-Gala 2026.jpeg` | Acadivo screen graphic (the old name of Resomity) | Not shown on the site |
 | `source/images/E-Gala 2026 {Apprication Certificate ).jpeg` | Receiving a certificate | Achievements |
 | `source/images/EIC-25 Team Graphics.jpg` | Graphics team | Experience |
 | `source/images/SEC MEDIA TEAM 2024.jpg` | Media team poster | Experience |

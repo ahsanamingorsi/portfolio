@@ -53,6 +53,10 @@ export interface Project {
   cover?: ImageAsset;
   /** Shown in the case study gallery. */
   screenshots: ImageAsset[];
+  /** Button names for switching screenshots on the home page, in the same order. */
+  shotLabels?: string[];
+  /** Key features listed on the card of a project that has no screenshot. */
+  highlights?: string[];
   /** Order on the home page under the default sort. */
   order: number;
   caseStudy: {

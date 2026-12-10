@@ -22,9 +22,9 @@ export const statusMeta: Record<ProjectStatus, { label: string; tone: 'active' |
  */
 export const projects: Project[] = [
   {
-    slug: 'acadivo',
+    slug: 'resomity',
     order: 1,
-    title: 'Acadivo',
+    title: 'Resomity',
     summary:
       'A study resource-sharing platform that connects students and teachers through educational resources.',
     categories: ['Startup', 'Web', 'Backend'],
@@ -32,11 +32,11 @@ export const projects: Project[] = [
     statusNote: 'The MVP is in development. It is not publicly launched yet.',
     stack: ['Angular', 'ASP.NET Core Web API', 'SQL Server', 'C#', 'ASP.NET MVC (first build)'],
     year: 2025,
-    cover: images.egalaStage,
-    screenshots: [images.egalaStage],
+    cover: images.resomityHome,
+    screenshots: [images.resomityHome, images.resomityDashboard, images.resomityDashboardLight],
     caseStudy: {
       overview: [
-        'Acadivo is an educational resource-sharing platform. Students and teachers upload academic materials, and others can find, view and download them.',
+        'Resomity is an educational resource-sharing platform. Students and teachers upload academic materials, and others can find, view and download them.',
         'I founded it in 2025 and built the first version with ASP.NET MVC and C#, with user profiles, file management and a points system. The current work is an MVP with an Angular client, an ASP.NET Core Web API and SQL Server.',
       ],
       problem:
@@ -79,6 +79,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/ahsanamingorsi/Life-OS',
     cover: images.lifeosDashboard,
     screenshots: [images.lifeosDashboard, images.lifeosDashboardLight, images.lifeosNewTask],
+    shotLabels: ['Dashboard', 'Light theme', 'New task'],
     caseStudy: {
       overview: [
         'Life OS is a personal planner that keeps tasks, projects, studies, skills, goals and daily prayers in one place, with dark and light themes.',
@@ -120,6 +121,7 @@ export const projects: Project[] = [
     stack: ['C#', '.NET MAUI', 'MVVM', 'SQLite'],
     year: 2026,
     screenshots: [],
+    highlights: ['Income and expense entry with a built-in calculator', 'Daily, weekly and monthly budgets', 'Reports with category and spending-trend charts'],
     caseStudy: {
       overview: [
         'Monivo is an Android, offline-first personal money manager. The finance database stays in the app’s private storage on the device, with no account, cloud service or bank connection.',
@@ -164,6 +166,7 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/ahsanamingorsi/AskPaperGen',
     cover: images.askpapergenHome,
     screenshots: [images.askpapergenHome, images.askpapergenEditor],
+    shotLabels: ['Home', 'Paper editor'],
     caseStudy: {
       overview: [
         'AskPaperGen is a browser-based tool for creating and formatting examination papers. A teacher writes or scans the questions, picks a template and header, checks the A4 preview and prints or saves a PDF.',
@@ -207,6 +210,7 @@ export const projects: Project[] = [
     year: 2025,
     repoUrl: 'https://github.com/ahsanamingorsi/FlixSan',
     screenshots: [],
+    highlights: ['Movie cards with description, rating and category', 'Search by movie name', 'Admin page to add, edit and delete movies'],
     caseStudy: {
       overview: [
         'FlixSan is a movie catalogue built with ASP.NET Core MVC. Movie details are stored in SQL Server through Entity Framework Core and shown as cards with a rating and category.',

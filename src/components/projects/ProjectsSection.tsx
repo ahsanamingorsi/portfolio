@@ -1,18 +1,21 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { projectCategories, projects, statusMeta } from '../../data/projects';
 import type { Project, ProjectCategory } from '../../data/types';
-import { FilterChips } from '../ui/Chips';
 import { Icon } from '../ui/Icon';
 import { Section } from '../ui/Section';
 import { ProjectCard } from './ProjectCard';
+import { ProjectFilters } from './ProjectFilters';
 
 type Filter = 'All' | ProjectCategory;
 type Sort = 'featured' | 'name' | 'status';
+
+const hasShot = (p: Project) => Boolean(p.cover ?? p.screenshots[0]);
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<Filter>('All');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('featured');
+  const grid = useRef<HTMLDivElement>(null);
 
   // Categories with at least one project.
   const used = useMemo(() => projectCategories.filter((c) => projects.some((p) => p.categories.includes(c))), []);
@@ -22,6 +25,8 @@ export function ProjectsSection() {
     return c;
   }, [used]);
 
+  const pristine = filter === 'All' && !query && sort === 'featured';
+
   const visible = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const list = projects.filter((p) => {
@@ -30,20 +35,41 @@ export function ProjectsSection() {
       return words.every((w) => hay.includes(w));
     });
     const by: Record<Sort, (a: Project, b: Project) => number> = {
-      featured: (a, b) => a.order - b.order,
+      // In the default view, projects with screenshots come first so the compact cards sit together.
+      featured: (a, b) => (pristine ? Number(hasShot(b)) - Number(hasShot(a)) : 0) || a.order - b.order,
       name: (a, b) => a.title.localeCompare(b.title),
       status: (a, b) => statusMeta[a.status].rank - statusMeta[b.status].rank || a.order - b.order,
     };
     return [...list].sort(by[sort]);
-  }, [filter, query, sort]);
+  }, [filter, query, sort, pristine]);
 
-  const pristine = filter === 'All' && !query && sort === 'featured';
+  // Cards below the screen wait, then rise in as they are scrolled to.
+  useEffect(() => {
+    if (!grid.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        (e.target as HTMLElement).dataset.reveal = 'in';
+        io.unobserve(e.target);
+      }
+    }, { threshold: 0.1 });
+    for (const card of Array.from(grid.current.children) as HTMLElement[]) {
+      if (card.dataset.reveal === 'in') continue;
+      if (card.getBoundingClientRect().top < window.innerHeight) continue;
+      card.dataset.reveal = 'wait';
+      io.observe(card);
+    }
+    return () => io.disconnect();
+  }, [visible]);
+
   const reset = () => { setFilter('All'); setQuery(''); setSort('featured'); };
+
+  let rows = 0;
 
   return (
     <Section id="projects" title="Projects" lead="Products and tools I have built or am building. Each one shows the stage it is really at.">
       <div className="toolbar toolbar--projects">
-        <FilterChips label="Project category" options={['All', ...used]} value={filter} onChange={setFilter} counts={counts} />
+        <ProjectFilters options={['All', ...used]} value={filter} onChange={setFilter} counts={counts} />
         <div className="toolbar__right">
           <label className="field field--search">
             <span className="sr-only">Search projects</span>
@@ -64,8 +90,12 @@ export function ProjectsSection() {
       <p className="sr-only" role="status">{visible.length} of {projects.length} projects shown</p>
 
       {visible.length ? (
-        <div className="pgrid">
-          {visible.map((p, i) => <ProjectCard key={p.slug} project={p} feature={pristine && i === 0} />)}
+        <div className="pgrid" ref={grid}>
+          {visible.map((p, i) => {
+            const feature = pristine && i === 0;
+            const flip = !feature && hasShot(p) && rows++ % 2 === 1;
+            return <ProjectCard key={p.slug} project={p} index={i} feature={feature} flip={flip} />;
+          })}
         </div>
       ) : (
         <div className="empty">

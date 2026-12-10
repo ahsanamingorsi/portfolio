@@ -7,7 +7,7 @@ export const experience: ExperienceEntry[] = [
     kind: 'Founder',
     period: '2025 – present',
     title: 'Founder and Developer',
-    organisation: 'Acadivo',
+    organisation: 'Resomity',
     summary: 'Building an educational platform for sharing study resources.',
     points: [
       'Built the first version with ASP.NET MVC and C#.',
