@@ -4,8 +4,8 @@ interface Props {
   id: string;
   title: string;
   lead?: string;
-  /** Alternate background band, or a solid band of the brand blue. */
-  tone?: 'base' | 'raised' | 'brand';
+  /** Alternate background band. */
+  tone?: 'base' | 'raised';
   children: ReactNode;
 }
 

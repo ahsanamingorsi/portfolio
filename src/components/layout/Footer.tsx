@@ -1,32 +1,57 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { sections } from '../../data/navigation';
 import { personal } from '../../data/personal';
-import { socialLinks } from '../../data/social-links';
+import { Link } from '../../lib/router';
 import { Icon } from '../ui/Icon';
 import { Logo } from '../ui/Logo';
+
+const links = sections.filter((s) => s.nav);
 
 export function Footer() {
   // Starts with the build year (matches the pre-rendered HTML), then follows the clock.
   const [year, setYear] = useState(__BUILD_YEAR__);
   useEffect(() => setYear(new Date().getFullYear()), []);
+  const giant = useRef<HTMLParagraphElement>(null);
+
+  // A blue light follows the pointer across the big name.
+  const light = (e: PointerEvent) => {
+    const el = giant.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+
+  // The last word goes on its own line on a phone.
+  const words = personal.name.split(' ');
+  const last = words.pop();
 
   return (
-    <footer className="footer">
-      <div className="wrap footer__row">
-        <div className="footer__id">
-          <Logo height={36} />
-          <div>
-            <p className="footer__name">{personal.name}</p>
-            <p className="footer__role">{personal.role}</p>
+    <footer className="footer" onPointerMove={light}>
+      <div className="wrap">
+        <p className="footer__giant" ref={giant} aria-hidden="true">
+          <span>{words.join(' ')}</span> <span>{last}</span>
+        </p>
+        <div className="footer__row">
+          <div className="footer__id">
+            <Logo height={36} />
+            <div>
+              <p className="footer__name">{personal.name}</p>
+              <p className="footer__role">{personal.role}</p>
+            </div>
           </div>
+          <nav aria-label="Footer">
+            <ul className="footer__nav">
+              {links.map((s) => <li key={s.id}><Link to={`/#${s.id}`}>{s.label}</Link></li>)}
+            </ul>
+          </nav>
         </div>
-        <ul className="social-row">
-          {socialLinks.map((s) => (
-            <li key={s.id}><a className="icon-btn" href={s.url} target="_blank" rel="noopener me" aria-label={s.label}><Icon name={s.icon} /></a></li>
-          ))}
-        </ul>
-      </div>
-      <div className="wrap footer__base">
-        <p>© {year} {personal.name}. All rights reserved.</p>
+        <div className="footer__base">
+          <p>© {year} {personal.name}. All rights reserved.</p>
+          <button type="button" className="footer__up" onClick={() => window.scrollTo({ top: 0 })}>
+            Back to top <Icon name="arrowUp" size={15} />
+          </button>
+        </div>
       </div>
     </footer>
   );

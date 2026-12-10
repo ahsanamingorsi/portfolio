@@ -1,21 +1,9 @@
 import { useState } from 'react';
 import { personal } from '../../data/personal';
-import { socialLink } from '../../data/social-links';
-import type { IconName } from '../../data/types';
+import { socialLinks } from '../../data/social-links';
 import { copyText } from '../../lib/contact';
 import { Icon } from '../ui/Icon';
-import { Section } from '../ui/Section';
 import { ContactForm } from './ContactForm';
-
-const host = new URL(personal.siteUrl).host;
-
-const routes: { icon: IconName; label: string; value: string; url: string }[] = [
-  ...(['linkedin', 'github', 'instagram', 'twitter', 'youtube', 'whatsapp'] as const).map((id) => {
-    const s = socialLink(id);
-    return { icon: s.icon, label: s.label, value: s.handle, url: s.url };
-  }),
-  { icon: 'globe', label: 'Website', value: host, url: `${personal.siteUrl}/` },
-];
 
 export function Contact() {
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -23,35 +11,39 @@ export function Contact() {
     setCopy((await copyText(personal.email)) ? 'copied' : 'failed');
     window.setTimeout(() => setCopy('idle'), 2500);
   };
+  const { availability, location } = personal;
 
   return (
-    <Section id="contact" title="Get in touch" lead="For a project, a collaboration or a question. Use email, a message form or any of the profiles below." tone="brand">
-      <div className="contact">
-        <div className="contact__direct">
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="wrap contact__grid">
+        <div>
+          <div className="contact__strokes" aria-hidden="true" />
+          <h2 id="contact-title" className="contact__title">Let’s build <em>something.</em></h2>
+          <p className="contact__lead">Have a project, an idea or a question? Send me a message, or email me directly.</p>
+
           <div className="contact__email">
             <a href={`mailto:${personal.email}`}>{personal.email}</a>
-            <button className="btn btn--small" onClick={onCopy}>
-              <Icon name={copy === 'copied' ? 'check' : 'copy'} size={14} />
-              <span aria-live="polite">{copy === 'copied' ? 'Copied' : copy === 'failed' ? 'Copy failed, select the address' : 'Copy email'}</span>
+            <button type="button" className="sbtn" onClick={onCopy}>
+              <Icon name={copy === 'copied' ? 'check' : 'copy'} size={15} />
+              <span aria-live="polite">{copy === 'copied' ? 'Copied' : copy === 'failed' ? 'Select the address to copy' : 'Copy email'}</span>
             </button>
           </div>
 
-          <ul className="contact__routes">
-            {routes.map((r) => (
-              <li key={r.label}>
-                <a
-                  href={r.url}
-                  {...(r.label === 'Website' ? {} : { target: '_blank', rel: 'noopener me' })}
-                >
-                  <Icon name={r.icon} /> <span><strong>{r.label}</strong>{r.value}</span>
-                </a>
+          <ul className="contact__socials">
+            {socialLinks.map((s) => (
+              <li key={s.id}>
+                <a href={s.url} target="_blank" rel="noopener me" aria-label={s.label} title={s.label}><Icon name={s.icon} /></a>
               </li>
             ))}
           </ul>
-          <p className="contact__location"><Icon name="mapPin" size={16} /> {personal.location}</p>
+
+          <p className={`contact__where ${availability.show && availability.open ? 'is-open' : ''}`}>
+            <i aria-hidden="true" />
+            {availability.show ? `${location} · ${availability.label}` : location}
+          </p>
         </div>
         <ContactForm />
       </div>
-    </Section>
+    </section>
   );
 }

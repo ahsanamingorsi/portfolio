@@ -1,0 +1,114 @@
+/* ---------- Contact: a band of brand blue, the same in both themes ---------- */
+.contact { isolation: isolate; overflow: hidden; color: #fff; background: linear-gradient(150deg, #2563EB, #1B3FA8 55%, #0F2266); }
+.contact::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(123.4deg, transparent 0 118px, rgba(255, 255, 255, 0.045) 118px 168px); }
+.contact :focus-visible { outline-color: #fff; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 4.75rem); align-items: center; }
+.contact__strokes { width: 52px; height: 26px; margin: 0 0 1.1rem 8px; transform: skewX(var(--slant)); background: linear-gradient(90deg, #fff 0 12px, transparent 12px 20px, rgba(255, 255, 255, 0.6) 20px 32px, transparent 32px 40px, rgba(255, 255, 255, 0.3) 40px 52px); }
+.contact__title { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.contact__title em { display: block; font-style: normal; color: #5EEAD4; }
+.contact__lead { max-width: 40ch; margin-top: 1rem; color: #DBE6FF; }
+.contact__email { display: grid; justify-items: start; gap: 1.1rem; margin-top: 1.9rem; }
+.contact__email > a { padding-bottom: 5px; font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; background: linear-gradient(#5EEAD4, #5EEAD4) 0 100% / 100% 3px no-repeat; }
+
+/* Outlined slanted button on the blue band */
+.sbtn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 46px; margin-left: 8px; padding: 0 1.5rem; font-size: 0.88rem; font-weight: 700; color: #fff; transition: transform 160ms var(--ease-out); }
+.sbtn::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 3px; transform: skewX(var(--slant)); transition: background-color 200ms ease, border-color 200ms ease; }
+.sbtn:active { transform: scale(0.96); }
+
+.contact__socials { display: flex; gap: 0.6rem; margin-top: 2.1rem; }
+.contact__socials li { flex: 0 1 52px; }
+.contact__socials a { position: relative; isolation: isolate; display: grid; place-items: center; height: 46px; transition: color 200ms ease, transform 300ms var(--ease-out); }
+.contact__socials a::before { content: ''; position: absolute; inset: 0 6px; z-index: -1; border-radius: 4px; background: rgba(255, 255, 255, 0.14); transform: skewX(var(--slant)); transition: background-color 200ms ease; }
+.contact__where { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.4rem; font-size: 0.88rem; color: #C7D6FF; }
+.contact__where i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #94A3B8; }
+.contact__where.is-open i { background: #34D399; animation: contact-ping 2s ease-out infinite; }
+@keyframes contact-ping {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); }
+}
+
+/* ---------- Message card ---------- */
+.post { position: relative; min-width: 0; }
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.mcard { position: relative; isolation: isolate; overflow: hidden; padding: clamp(1.25rem, 3.2vw, 2.1rem); border-radius: 26px; background: #0A1128; box-shadow: 0 50px 80px -34px rgba(2, 6, 28, 0.9); transition: opacity 400ms ease, scale 450ms var(--ease-out), translate 450ms var(--ease-out), visibility 450ms; }
+/* A light that travels round the edge */
+.mcard::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; padding: 1.5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--spin), transparent 0 62%, #38BDF8 76%, #5EEAD4 82%, transparent 94%), linear-gradient(rgba(148, 180, 255, 0.22), rgba(148, 180, 255, 0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: mcard-spin 6s linear infinite;
+}
+@keyframes mcard-spin { to { --spin: 360deg; } }
+.mcard::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(300px circle at var(--mx, 85%) var(--my, 0%), rgba(59, 130, 246, 0.3), transparent 70%); }
+.mcard.is-sent { visibility: hidden; opacity: 0; scale: 0.92; translate: 0 -30px; }
+.mcard__who { display: flex; align-items: center; gap: 0.9rem; }
+.mcard__face { position: relative; flex: none; }
+.mcard__face img { width: 58px; height: 58px; padding: 2px; border: 2px solid #5EEAD4; border-radius: 50%; object-fit: cover; }
+.mcard__face i { position: absolute; right: 2px; bottom: 2px; width: 13px; height: 13px; border: 2.5px solid #0A1128; border-radius: 50%; background: #34D399; }
+.mcard__who h3 { font-size: 1.3rem; letter-spacing: -0.025em; line-height: 1.25; }
+.mcard__who p { font-size: 0.85rem; color: #9FB0D8; }
+
+.topics { min-width: 0; margin-top: 1.5rem; padding: 0; border: 0; }
+.topics legend { margin-bottom: 0.6rem; font-size: 0.82rem; font-weight: 700; color: #C7D3F5; }
+.topics > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.topics label { position: relative; display: flex; align-items: center; gap: 0.7rem; min-height: 56px; padding: 0.55rem 0.75rem; cursor: pointer; border: 1.5px solid #223256; border-radius: 14px; background: #0F1936; font-size: 0.85rem; font-weight: 600; line-height: 1.3; color: #C7D3F5; transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
+.topics input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.topics label span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #1B2A52; transition: background-color 200ms ease, rotate 300ms var(--ease-out); }
+.topics label:has(:checked) { border-color: #5EEAD4; background: #12264A; color: #fff; }
+.topics label:has(:checked) span { background: #5EEAD4; color: #06142B; rotate: -8deg; }
+.topics label:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.topics label:active { transform: scale(0.97); }
+
+.mcard__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.1rem; align-items: start; }
+.mfield { position: relative; min-width: 0; }
+.mfield input, .mfield textarea { display: block; width: 100%; padding: 24px 15px 7px; border: 1.5px solid #223256; border-radius: 14px; background: #0F1936; color: #fff; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.mfield input { height: 60px; }
+.mfield textarea { height: 140px; min-height: 110px; padding-top: 28px; resize: vertical; line-height: 1.55; }
+.mfield label { position: absolute; left: 16px; top: 17px; font-size: 0.95rem; color: #9FB0D8; pointer-events: none; transform-origin: left top; transition: translate 200ms var(--ease-out), scale 200ms var(--ease-out), color 200ms ease; }
+.mfield :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label { translate: 0 -10px; scale: 0.76; color: #5EEAD4; }
+.mfield input:focus, .mfield textarea:focus { outline: 2px solid transparent; border-color: #5EEAD4; box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.18); }
+.mfield [aria-invalid='true'] { border-color: #F87171; }
+.mfield__error { display: flex; align-items: flex-start; gap: 0.35rem; margin-top: 0.4rem; font-size: 0.8rem; font-weight: 600; color: #FCA5A5; }
+.mfield__error svg { flex: none; margin-top: 0.15rem; }
+.mfield--message { margin-top: 0.6rem; }
+
+.mcard__send { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: calc(100% - 20px); min-height: 58px; margin: 1.25rem 10px 0; font-size: 1rem; font-weight: 800; color: #06142B; transition: transform 160ms var(--ease-out); }
+.mcard__send::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 4px; transform: skewX(var(--slant)); background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat, #5EEAD4; transition: background-position 600ms ease; }
+.mcard__send svg { transition: translate 250ms var(--ease-out); }
+.mcard__send:active { transform: scale(0.97); }
+.mcard__note { margin-top: 0.75rem; text-align: center; font-size: 0.8rem; color: #9FB0D8; }
+
+/* Takes the card's place after the email app has been asked to open */
+.sent { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.75rem; text-align: center; animation: sent-in 500ms var(--ease-out) both; }
+.sent:focus { outline: 0; }
+.sent__tick { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #5EEAD4; }
+.sent__tick svg { width: 42px; fill: none; stroke: #06142B; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; animation: sent-draw 600ms 250ms var(--ease-out) both; }
+.sent h3 { font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.2; }
+.sent p { max-width: 36ch; color: #DBE6FF; }
+.sent__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+@keyframes sent-in { from { opacity: 0; translate: 0 24px; } }
+@keyframes sent-draw { from { stroke-dashoffset: 30; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .sbtn:hover::before { border-color: #fff; background: rgba(255, 255, 255, 0.16); }
+  .contact__socials a:hover { color: #1B3FA8; transform: translateY(-6px); }
+  .contact__socials a:hover::before { background: #fff; }
+  .topics label:hover { border-color: #60A5FA; }
+  .mcard__send:hover::before { background-position: -20% 0; }
+  .mcard__send:hover svg { translate: 5px -5px; }
+}
+@media (max-width: 860px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .mcard__row { grid-template-columns: 1fr; }
+  .contact__socials { gap: 0.25rem; }
+  .contact__socials a::before { inset: 0 5px; }
+  .topics label { gap: 0.5rem; padding: 0.5rem; font-size: 0.78rem; }
+  .topics label span { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact__where.is-open i, .mcard::before, .sent, .sent__tick svg { animation: none; }
+  .mcard, .contact__socials a { transition: none; }
+  .contact__socials a:hover { transform: none; }
+}

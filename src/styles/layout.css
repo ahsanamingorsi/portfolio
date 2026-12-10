@@ -64,25 +64,40 @@
 .section__lead { color: var(--muted); max-width: 60ch; margin-top: 0.8rem; font-size: 1.05rem; }
 .section__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-/* Contact: a band of brand blue, the same in both themes. */
-.section--brand {
-  --bg: rgba(7, 17, 54, 0.28); --card: rgba(255, 255, 255, 0.08); --border: rgba(255, 255, 255, 0.26);
-  --border-strong: rgba(255, 255, 255, 0.6);
-  --text: #FFFFFF; --muted: #DBEAFE; --accent: #FFFFFF; --accent-text: #FFFFFF; --cyan-text: #CFFAFE;
-  --primary: #FFFFFF; --primary-hover: #DBEAFE; --on-primary: #1E40AF;
-  background: linear-gradient(140deg, #1D4ED8, #1E3A8A); color: var(--text);
-}
-.section--brand option { background: #FFFFFF; color: #0B1220; }
-
 .subsection__head { margin-bottom: 1rem; }
 .subsection__title { font-size: 1.35rem; }
 .subsection__lead { color: var(--muted); max-width: 60ch; margin-top: 0.3rem; font-size: 0.95rem; }
 
 /* ---------- Footer ---------- */
-.footer { border-top: 1px solid var(--border); padding-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
-.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+.footer { overflow: hidden; border-top: 1px solid var(--border); padding-block: 3.5rem 1.6rem; color: var(--muted); font-size: 0.9rem; }
+/* The whole name in outline, lit from where the pointer is. */
+.footer__giant {
+  text-align: center; white-space: nowrap; user-select: none;
+  font-size: clamp(2rem, 9vw, 7.2rem); font-weight: 850; line-height: 1.05; letter-spacing: -0.045em; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--border-strong) 75%, transparent);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #22D3EE, #2563EB 45%, transparent 72%);
+  -webkit-background-clip: text; background-clip: text;
+}
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem; margin-top: 1.9rem; padding-top: 1.6rem; border-top: 1px solid var(--border); }
 .footer__id { display: flex; align-items: center; gap: 0.9rem; }
+.footer__id .logo { color: var(--accent); }
 .footer__name { color: var(--text); font-weight: 700; font-size: 1.05rem; }
-.footer__role { font-size: 0.86rem; }
-.footer__base { margin-top: 2rem; padding-block: 1.25rem; border-top: 1px solid var(--border); font-size: 0.84rem; }
-@media (max-width: 640px) { .footer__base { padding-bottom: 4.5rem; } }
+.footer__role { font-size: 0.84rem; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 0.15rem 0.25rem; }
+.footer__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.65rem; font-weight: 600; transition: color 160ms ease; }
+.footer__nav a::after { content: ''; position: absolute; left: 0.65rem; right: 0.65rem; bottom: 8px; height: 3px; background: var(--primary); transform: skewX(var(--slant)); scale: 0 1; transform-origin: left; transition: scale 250ms var(--ease-out); }
+.footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.25rem; font-size: 0.84rem; }
+.footer__up { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-inline: 8px; padding: 0 1.25rem; font-weight: 700; color: var(--text); transition: transform 160ms var(--ease-out); }
+.footer__up::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1.5px solid var(--border-strong); border-radius: 3px; transform: skewX(var(--slant)); }
+.footer__up:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .footer__nav a:hover { color: var(--text); }
+  .footer__nav a:hover::after { scale: 1 1; }
+}
+@media (max-width: 700px) {
+  .footer__giant { font-size: 13.2vw; }
+  .footer__giant span { display: block; }
+}
+/* Room for the floating back-to-top button. */
+@media (max-width: 640px) { .footer { padding-bottom: 4.75rem; } }
+@media (max-width: 520px) { .footer__row { flex-direction: column; align-items: flex-start; } }
