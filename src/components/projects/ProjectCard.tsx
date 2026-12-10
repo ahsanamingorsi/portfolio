@@ -1,14 +1,17 @@
-import { useState, type PointerEvent } from 'react';
+import { useState } from 'react';
 import { projectPath, statusMeta } from '../../data/projects';
 import type { ImageAsset, Project } from '../../data/types';
 import { Link } from '../../lib/router';
+import { lean, settle } from '../../lib/tilt';
+import { useLaunch } from '../../lib/useLaunch';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
 import { Logo } from '../ui/Logo';
-import { ProjectVisual } from './ProjectVisual';
+import { ShowcaseCard } from './ShowcaseCard';
 
 export function StatusBadge({ project }: { project: Project }) {
-  const s = statusMeta[project.status];
+  const { launched } = useLaunch(project.launch?.at);
+  const s = launched ? { label: 'Now live', tone: 'active' } : statusMeta[project.status];
   return <span className={`badge badge--${s.tone}`}>{s.label}</span>;
 }
 
@@ -16,8 +19,6 @@ interface Props {
   project: Project;
   /** Position in the list, shown as 01, 02… */
   index: number;
-  /** The large first card. */
-  feature?: boolean;
   /** Puts the screenshots on the right in every other row. */
   flip?: boolean;
 }
@@ -71,18 +72,6 @@ function Title({ project }: { project: Project }) {
   return <h3 className="pc__title"><Link to={projectPath(project.slug)}>{project.title}</Link></h3>;
 }
 
-/** The windows lean towards a mouse pointer. */
-function lean(e: PointerEvent<HTMLDivElement>) {
-  if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const box = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--ry', `${((e.clientX - box.left) / box.width - 0.5) * 9}deg`);
-  e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - box.top) / box.height) * 7}deg`);
-}
-function settle(e: PointerEvent<HTMLDivElement>) {
-  e.currentTarget.style.removeProperty('--rx');
-  e.currentTarget.style.removeProperty('--ry');
-}
-
 function Window({ image, place }: { image: ImageAsset; place: 'back' | 'front' }) {
   return (
     <span className={`pc__win pc__win--${place}`}>
@@ -118,27 +107,13 @@ function Stage({ project }: { project: Project }) {
 }
 
 /**
- * Three shapes: the large first card, a row with app windows for projects with
- * screenshots, and a compact card for those without.
+ * Three shapes: a showcase for a project that has one, a row with app windows for
+ * projects with screenshots, and a compact card for those without.
  */
-export function ProjectCard({ project, index, feature, flip }: Props) {
+export function ProjectCard({ project, index, flip }: Props) {
   const cover = project.cover ?? project.screenshots[0];
 
-  if (feature) {
-    return (
-      <article className="pc pc--feature">
-        <Link to={projectPath(project.slug)} className="pc__media" tabIndex={-1} aria-hidden="true">
-          {cover ? <Img image={cover} alt="" sizes="(max-width: 860px) 92vw, 760px" fallback={<ProjectVisual project={project} />} /> : <ProjectVisual project={project} />}
-        </Link>
-        <span className="pc__edge" aria-hidden="true" />
-        <div className="pc__body">
-          <Top project={project} index={index} />
-          <Title project={project} />
-          <Details project={project} />
-        </div>
-      </article>
-    );
-  }
+  if (project.showcase) return <ShowcaseCard project={project} showcase={project.showcase} />;
 
   if (cover) {
     return (

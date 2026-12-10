@@ -8,6 +8,7 @@ import { projectPath, projects } from '../data/projects';
 import type { Project } from '../data/types';
 import { Link } from '../lib/router';
 import { useSeo } from '../lib/seo';
+import { useLaunch } from '../lib/useLaunch';
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return <section className="cs__block"><h2>{title}</h2>{children}</section>;
@@ -16,6 +17,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
 /** Reusable project page template. Sections with no content are left out. */
 export default function ProjectPage({ project }: { project: Project }) {
   const cs = project.caseStudy;
+  const { launched } = useLaunch(project.launch?.at);
   useSeo(`${project.title} | Ahsan Amin Gorsi`, project.summary, projectPath(project.slug));
 
   const shots = project.screenshots;
@@ -35,7 +37,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <p className="cs__cats">{project.categories.join(' / ')}</p>
           <h1>{project.title}</h1>
           <p className="cs__summary">{project.summary}</p>
-          <p className="cs__status"><StatusBadge project={project} /> <span>{project.statusNote}</span></p>
+          <p className="cs__status"><StatusBadge project={project} /> <span>{launched ? project.launch!.liveNote : project.statusNote}</span></p>
           {(project.liveUrl || project.repoUrl) && (
             <div className="cs__links">
               {project.liveUrl && (

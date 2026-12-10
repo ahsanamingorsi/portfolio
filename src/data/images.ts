@@ -62,6 +62,14 @@ export const images = {
     original: 'source/images/projects/resomity-dashboard-light.png', slug: 'resomity-dashboard-light', widths: [640, 1280],
     width: 1280, height: 800, alt: 'Resomity dashboard in the light theme',
   },
+  resomityPhoneDark: {
+    original: 'source/images/projects/resomity-phone-dark.png', slug: 'resomity-phone-dark', widths: [423],
+    width: 423, height: 867, alt: 'Resomity on a phone in the dark theme',
+  },
+  resomityPhoneLight: {
+    original: 'source/images/projects/resomity-phone-light.png', slug: 'resomity-phone-light', widths: [423],
+    width: 423, height: 867, alt: 'Resomity on a phone in the light theme',
+  },
   askpapergenHome: {
     original: 'source/images/projects/askpapergen-home.png', slug: 'askpapergen-home', widths: [640, 1024],
     width: 1024, height: 900, alt: 'AskPaperGen home page with a sample exam paper',

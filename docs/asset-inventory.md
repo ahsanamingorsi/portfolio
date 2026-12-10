@@ -11,6 +11,8 @@ Originals are kept under `public/source/` at stable paths. The site shows WebP d
 | `source/images/projects/resomity-home.png` | Resomity home page | Resomity |
 | `source/images/projects/resomity-dashboard.png` | Resomity dashboard, dark | Resomity |
 | `source/images/projects/resomity-dashboard-light.png` | Resomity dashboard, light | Resomity |
+| `source/images/projects/resomity-phone-dark.png` | Resomity on a phone, dark | Resomity card |
+| `source/images/projects/resomity-phone-light.png` | Resomity on a phone, light | Resomity card |
 | `source/images/E-Gala 2026.jpeg` | Acadivo screen graphic (the old name of Resomity) | Not shown on the site |
 | `source/images/E-Gala 2026 {Apprication Certificate ).jpeg` | Receiving a certificate | Achievements |
 | `source/images/EIC-25 Team Graphics.jpg` | Graphics team | Experience |

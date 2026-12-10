@@ -35,6 +35,17 @@ export interface ArchitectureNode {
   detail: string;
 }
 
+export interface Showcase {
+  tags: [string, ...string[]];
+  motto: string[];
+  features: { icon: 'file' | 'book' | 'users' | 'download'; label: string }[];
+  /** Small labels floating over the screens on wide displays. */
+  chips: [string, string, string];
+  /** Phone screenshot shown beside each of `screenshots`, in the same order. */
+  phones: ImageAsset[];
+  note: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -49,12 +60,16 @@ export interface Project {
   year?: number;
   liveUrl?: string;
   liveLabel?: string;
+  /** Shows a countdown until `at`, then marks the project as live by itself. */
+  launch?: { at: string; liveNote: string };
   repoUrl?: string;
   cover?: ImageAsset;
   /** Shown in the case study gallery. */
   screenshots: ImageAsset[];
   /** Button names for switching screenshots on the home page, in the same order. */
   shotLabels?: string[];
+  /** Gives the project its own large card with a laptop and a phone screen. */
+  showcase?: Showcase;
   /** Key features listed on the card of a project that has no screenshot. */
   highlights?: string[];
   /** Order on the home page under the default sort. */

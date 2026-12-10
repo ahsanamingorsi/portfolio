@@ -25,6 +25,8 @@ const jobs = [
   ['projects/resomity-home.png', 'resomity-home', [640, 869]],
   ['projects/resomity-dashboard.png', 'resomity-dashboard', [640, 1280]],
   ['projects/resomity-dashboard-light.png', 'resomity-dashboard-light', [640, 1280]],
+  ['projects/resomity-phone-dark.png', 'resomity-phone-dark', [423]],
+  ['projects/resomity-phone-light.png', 'resomity-phone-light', [423]],
   ['projects/askpapergen-home.png', 'askpapergen-home', [640, 1024]],
   ['projects/askpapergen-generator.png', 'askpapergen-generator', [640, 1024]],
 ];

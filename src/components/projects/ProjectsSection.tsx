@@ -92,9 +92,8 @@ export function ProjectsSection() {
       {visible.length ? (
         <div className="pgrid" ref={grid}>
           {visible.map((p, i) => {
-            const feature = pristine && i === 0;
-            const flip = !feature && hasShot(p) && rows++ % 2 === 1;
-            return <ProjectCard key={p.slug} project={p} index={i} feature={feature} flip={flip} />;
+            const flip = !p.showcase && hasShot(p) && rows++ % 2 === 1;
+            return <ProjectCard key={p.slug} project={p} index={i} flip={flip} />;
           })}
         </div>
       ) : (

@@ -14,7 +14,7 @@
 - Contact: ahsanamingorsi@gmail.com
 
 ## Projects
-- Resomity (MVP in development, not publicly launched): study resource-sharing platform for students and teachers. https://ahsanamingorsi.com/projects/resomity/
+- Resomity (MVP in development, launching 30 December 2026 at https://resomity.com): study resource-sharing platform for students and teachers. https://ahsanamingorsi.com/projects/resomity/
 - Life OS (released): personal productivity app for Windows and Android, built with .NET MAUI Blazor Hybrid and SQLite. https://github.com/ahsanamingorsi/Life-OS
 - Monivo (in development): offline-first money manager for Android, built with .NET MAUI and SQLite. https://ahsanamingorsi.com/projects/monivo/
 - AskPaperGen (active): exam paper formatting tool with Urdu support and PDF export. https://ahsanamingorsi.github.io/AskPaperGen/

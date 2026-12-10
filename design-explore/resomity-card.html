@@ -1,0 +1,144 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resomity card preview</title>
+<style>
+@font-face{font-family:'Inter';src:url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B1220;--text:#F9FAFB;--out:cubic-bezier(.23,1,.32,1);--slant:-33.4deg;--mono:ui-monospace,'Cascadia Code',Consolas,monospace;--teal:#5EEAD4}
+:root[data-theme=light]{--bg:#F8FAFC;--text:#0B1220}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-block:48px 90px}
+ul{list-style:none}img{display:block;width:100%}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{width:min(1160px,100% - 2*clamp(1.1rem,4vw,2rem));margin-inline:auto}
+.theme{position:fixed;right:12px;bottom:12px;z-index:9;min-height:44px;padding:0 16px;border:1px solid #5C6C88;border-radius:8px;background:var(--bg);font-size:13px;font-weight:600}
+
+/* The card wears Resomity's own indigo and teal, so it stands apart from the other projects. */
+.card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:640px;border-radius:22px;color:#fff;
+ background:radial-gradient(ellipse 70% 60% at 100% 100%,rgba(20,184,166,.55),transparent 70%),radial-gradient(ellipse 60% 70% at 70% 0%,rgba(99,132,255,.55),transparent 70%),linear-gradient(135deg,#0C1440 0%,#1B2C80 55%,#2B47BF 100%);
+ border:1px solid rgba(148,170,255,.28);box-shadow:0 40px 80px -40px rgba(37,70,200,.65)}
+.card::before{content:'';position:absolute;inset:-2% -40%;z-index:-1;transform:skewX(var(--slant));background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 70px,transparent 70px 210px);animation:drift 26s linear infinite}
+@keyframes drift{to{translate:210px 0}}
+
+.info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;padding:48px 0 48px 48px;position:relative;z-index:3}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-left:8px}
+.tag{position:relative;isolation:isolate;padding:4px 14px;font-size:12px;font-weight:700}
+.tag::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:2px;border:1px solid rgba(255,255,255,.45)}
+.tag.main{color:#0C1440}.tag.main::before{background:var(--teal);border-color:var(--teal)}
+h3{font-size:clamp(2.75rem,6vw,4.5rem);font-weight:800;letter-spacing:-.045em;line-height:1}
+.motto{display:flex;gap:12px;font-size:15px;font-weight:700;color:var(--teal);margin-top:-6px}
+.motto span+span::before{content:'';display:inline-block;width:5px;height:11px;margin-right:12px;background:currentColor;opacity:.55;transform:skewX(var(--slant))}
+.summary{font-size:17px;color:#DCE4FF;max-width:42ch}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;width:100%;max-width:430px;margin-top:4px}
+.features li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;line-height:1.35}
+.features i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.features svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stack{display:flex;flex-wrap:wrap;gap:6px;max-width:440px}
+.stack li{padding:2px 9px;border:1px solid rgba(255,255,255,.2);border-radius:6px;font:500 11.5px var(--mono);color:#C7D3FF}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}
+.cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:52px;margin-inline:14px 8px;padding:0 20px;font-weight:700;font-size:15px;color:#0C1440;transition:transform 160ms var(--out)}
+.cta::before{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(var(--slant));border-radius:4px;background:linear-gradient(90deg,transparent 40%,rgba(94,234,212,.65) 50%,transparent 60%) 150% 0/300% 100% no-repeat #fff;transition:background-position 600ms var(--out)}
+.cta b{transition:transform 200ms var(--out)}.cta:active{transform:scale(.97)}
+.note{font-size:13px;color:#AFBEF2}
+
+/* devices */
+.stage{position:relative;min-height:520px}
+.scene{position:absolute;inset:0;transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform 300ms var(--out)}
+.browser{position:absolute;left:11%;top:15%;width:104%;border-radius:14px;overflow:hidden;background:#0F1830;border:1px solid rgba(255,255,255,.28);box-shadow:0 40px 70px -24px rgba(2,6,30,.8);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);animation:in 900ms var(--out) both}
+.bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#1A2547}
+.bar i{width:9px;height:9px;border-radius:50%;background:#4B5B8C}
+.bar span{margin-left:10px;padding:0 14px;border-radius:6px;background:rgba(255,255,255,.08);font:500 11px/20px var(--mono);color:#AFBEF2}
+.browser img{aspect-ratio:16/10;object-fit:cover;object-position:0 0}
+.phone{position:absolute;left:1%;bottom:7%;width:27%;max-width:178px;padding:6px;border-radius:30px;background:#070B1C;border:1px solid rgba(255,255,255,.35);box-shadow:0 34px 60px -18px rgba(2,6,30,.9);animation:in 900ms var(--out) 160ms both,bob 6s ease-in-out 1.2s infinite}
+.phone img{aspect-ratio:1/2.05;border-radius:24px;object-fit:cover;object-position:0 0}
+.phone::before{content:'';position:absolute;top:11px;left:50%;width:34%;height:12px;translate:-50% 0;border-radius:99px;background:#070B1C;z-index:1}
+.float{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:12px;background:rgba(255,255,255,.95);color:#0C1440;font-size:13px;font-weight:700;box-shadow:0 18px 30px -12px rgba(2,6,30,.6);animation:in 700ms var(--out) var(--d) both,bob 5s ease-in-out var(--b) infinite}
+.float i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c)}
+.float svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f1{left:4%;top:9%;--d:450ms;--b:1.4s;--c:#3B5BDB}
+.f2{right:5%;top:6%;--d:600ms;--b:2.6s;--c:#0F9C8C}
+.f3{right:7%;bottom:17%;--d:750ms;--b:3.4s;--c:#C2640C}
+@keyframes in{from{opacity:0;translate:0 60px}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.browser img,.phone img{transition:opacity 180ms ease}
+.out{opacity:0}
+.tabs{position:absolute;z-index:4;left:56%;bottom:18px;translate:-50% 0;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(7,12,40,.78);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);white-space:nowrap}
+.tab{min-height:36px;padding:0 15px;border-radius:999px;font-size:12.5px;font-weight:600;color:#C7D3FF;transition:background-color 160ms ease,color 160ms ease}
+.tab[aria-pressed=true]{background:#fff;color:#0C1440}
+
+@media (hover:hover) and (pointer:fine){.cta:hover::before{background-position:-50% 0}.cta:hover b{transform:translateX(4px)}.tab:not([aria-pressed=true]):hover{color:#fff;background:rgba(255,255,255,.12)}}
+/* Phone and tablet: one centred column. Name first, then the screens, then the details. */
+@media (max-width:900px){
+ .card{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:0;max-width:520px;margin-inline:auto;padding:26px 18px 24px;border-radius:18px;text-align:center}
+ .info{display:contents}
+ .tags{order:1;justify-content:center;margin:0;gap:8px 16px}
+ .tag{font-size:11.5px;padding:3px 11px}
+ h3{order:2;font-size:2.85rem}
+ .motto{order:3;margin-top:-8px;font-size:14px}
+ .stage{order:4;width:100%;min-height:0;margin-block:6px 4px}
+ .scene{position:relative;aspect-ratio:1/.95;transform:none!important}
+ .browser{left:0;top:0;width:100%;transform:none}
+ .phone{left:auto;right:3%;bottom:0;width:26%;padding:4px;border-radius:20px}
+ .phone img{border-radius:16px}
+ .phone::before{top:8px;height:8px}
+ .float{display:none}
+ .tabs{position:static;translate:none;margin-top:16px;justify-content:space-between}
+ .tab{flex:1;min-height:40px;padding:0 6px;font-size:12px}
+ .summary{order:5;font-size:15px}
+ .features{order:6;max-width:none;gap:10px}
+ .features li{flex-direction:column;justify-content:flex-start;gap:6px;padding:10px 8px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);font-size:12.5px}
+ .features i{width:30px;height:30px;border-radius:8px}
+ .stack{order:7;justify-content:center}
+ .actions{order:8;flex-direction:column;align-items:stretch;width:100%;gap:10px}
+ .cta{justify-content:center;margin-inline:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.scene{transform:none!important}}
+</style></head><body>
+<button class="theme" id="theme">Light theme</button>
+<div class="wrap">
+<article class="card">
+ <div class="info">
+  <div class="tags"><span class="tag main">Featured · Founder</span><span class="tag">MVP in development</span></div>
+  <h3>Resomity</h3>
+  <p class="motto"><span>Learn</span><span>Share</span><span>Connect</span></p>
+  <p class="summary">A study resource-sharing platform that connects students and teachers through educational resources.</p>
+  <ul class="features" aria-label="Key features">
+   <li><i><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></svg></i>Notes and slides</li>
+   <li><i><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-1v13c4-1 7-.5 9 1 2-1.500 5-2 9-1V5c-4-1-7-.5-9 1zm0 0v13"/></svg></i>Books and past papers</li>
+   <li><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"/></svg></i>Student and teacher accounts</li>
+   <li><i><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg></i>Resource viewing and downloading</li>
+  </ul>
+  <ul class="stack" aria-label="Technology stack"><li>Angular</li><li>ASP.NET Core Web API</li><li>SQL Server</li><li>C#</li><li>ASP.NET MVC (first build)</li></ul>
+  <div class="actions"><a class="cta" href="#">Explore Resomity <b aria-hidden="true">→</b></a><span class="note">Not publicly launched yet</span></div>
+ </div>
+ <div class="stage" id="stage">
+  <div class="scene" aria-hidden="true">
+   <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Resomity</span></div><img id="desk" src="../public/images/optimized/resomity-home-869.webp" alt=""></div>
+   <div class="phone"><img id="phone" src="resomity-phone-dark.webp" alt=""></div>
+   <span class="float f1"><i><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8"/></svg></i>Notes</span>
+   <span class="float f2"><i><svg viewBox="0 0 24 24"><path d="M3 4h18v11H3zM8 21l4-6 4 6"/></svg></i>Slides</span>
+   <span class="float f3"><i><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 12v5c3 2.500 9 2.500 12 0v-5"/></svg></i>Exam papers</span>
+  </div>
+  <div class="tabs" role="group" aria-label="Resomity screenshots"><button class="tab" aria-pressed="true" data-k="0">Home page</button><button class="tab" aria-pressed="false" data-k="1">Dashboard</button><button class="tab" aria-pressed="false" data-k="2">Light theme</button></div>
+ </div>
+</article>
+</div>
+<script>
+const img = n => '../public/images/optimized/' + n + '.webp';
+const shots = [[img('resomity-home-869'),'resomity-phone-dark.webp'],[img('resomity-dashboard-1280'),'resomity-phone-dark.webp'],[img('resomity-dashboard-light-1280'),'resomity-phone-light.webp']];
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-pressed', x === t));
+  [$('desk'), $('phone')].forEach((el, i) => { el.classList.add('out'); setTimeout(() => { el.src = shots[t.dataset.k][i]; el.classList.remove('out'); }, 180); });
+}));
+const stage = $('stage');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect(), s = stage.querySelector('.scene');
+    s.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+    s.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => { const s = stage.querySelector('.scene'); s.style.removeProperty('--rx'); s.style.removeProperty('--ry'); });
+}
+$('theme').addEventListener('click', () => { const light = document.documentElement.dataset.theme !== 'light'; document.documentElement.dataset.theme = light ? 'light' : 'dark'; $('theme').textContent = light ? 'Dark theme' : 'Light theme'; });
+document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
+</script>
+</body></html>
