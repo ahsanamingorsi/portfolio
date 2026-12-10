@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animation polish preview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B1220;color:#F9FAFB;font-family:Inter,system-ui,sans-serif}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto}
+iframe{width:100%;height:100%;border:0;display:block}
+.bar{padding:10px 12px 12px;border-top:2px solid #2563EB;background:#0F172A}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
+button{position:relative;isolation:isolate;border:0;background:none;color:#F9FAFB;font:700 13.5px/1 inherit;font-family:inherit;min-height:44px;margin:0 8px;padding:0 14px;cursor:pointer}
+button::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:4px;background:#1E293B;transform:skewX(-33.4deg)}
+button[aria-pressed=true]::before{background:#2563EB}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+p{margin-top:8px;text-align:center;font-size:13px;color:#94A3B8;min-height:1.4em}
+@media (max-width:520px){button{font-size:12.5px;margin:0 6px;padding:0 9px}}
+</style>
+</head>
+<body>
+<iframe id="site" src="/" title="Portfolio site with the new animations"></iframe>
+<div class="bar">
+ <div class="tabs">
+  <button data-d="headings">1. Headings</button>
+  <button data-d="contact">2. Contact</button>
+  <button data-d="footer">2. Footer</button>
+  <button data-d="theme">3. Theme</button>
+  <button data-d="project">4. Project page</button>
+  <button data-d="press">5. Buttons</button>
+ </div>
+ <p id="note" aria-live="polite">Koi button dabayein. Dobara dekhne ke liye wahi button phir dabayein.</p>
+</div>
+
+<script>
+const frame = document.getElementById('site');
+const note = document.getElementById('note');
+const OUT = 'cubic-bezier(.23,1,.32,1)';
+const HEADS = ['about','projects','skills','experience','gallery','achievements'];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const doc = () => frame.contentDocument;
+const win = () => frame.contentWindow;
+
+// One entrance, used everywhere: starts offset and invisible, ends where the page already has it.
+const enter = (el, from, delay = 0, duration = 600) =>
+  el && el.animate([{ opacity: 0, ...from }, { opacity: 1, translate: '0 0' }], { duration, delay, easing: OUT, fill: 'backwards' });
+
+/* 1. Section headings */
+function heading(section) {
+  const q = s => section.querySelector(s);
+  enter(q('.section__path'), { translate: '-70px 0' }, 0, 550);
+  enter(q('.section__title'), { translate: '0 38px' }, 120);
+  enter(q('.section__lead'), { translate: '0 24px' }, 220);
+}
+
+/* 2. Contact */
+function contact() {
+  const d = doc();
+  const left = d.querySelector('.contact__grid > div');
+  [...left.children].forEach((el, i) => { if (!el.matches('.contact__socials')) enter(el, { translate: '0 28px' }, i * 70); });
+  left.querySelectorAll('.contact__socials li').forEach((li, i) => enter(li, { translate: '-24px 36px' }, 340 + i * 60, 500));
+  enter(d.querySelector('.post'), { translate: '0 70px' }, 150, 800);
+}
+
+/* 2. Footer: the name is uncovered along the logo's slant */
+function footer() {
+  const d = doc();
+  d.querySelector('.footer__giant').animate(
+    [{ clipPath: 'polygon(-40% 0, -15% 0, -40% 100%, -65% 100%)', translate: '0 40px' },
+     { clipPath: 'polygon(-40% 0, 165% 0, 140% 100%, -65% 100%)', translate: '0 0' }],
+    { duration: 1100, easing: OUT, fill: 'backwards' });
+  enter(d.querySelector('.footer__row'), { translate: '0 20px' }, 350);
+  enter(d.querySelector('.footer__base'), { translate: '0 20px' }, 450);
+}
+
+/* 3. Theme: the new colours sweep across at the logo's angle */
+function wipe() {
+  const d = doc(), root = d.documentElement;
+  const swap = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; };
+  if (!d.startViewTransition) { swap(); return; }
+  const w = win().innerWidth, h = win().innerHeight, s = Math.round(h * 0.66);
+  d.startViewTransition(swap).ready.then(() => {
+    root.animate(
+      { clipPath: [`polygon(${-s}px 0, 0px 0, ${-s}px ${h}px, ${-2 * s}px ${h}px)`,
+                   `polygon(${-s}px 0, ${w + s}px 0, ${w}px ${h}px, ${-2 * s}px ${h}px)`] },
+      { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+  });
+}
+
+/* 4. Project page */
+function project() {
+  const d = doc();
+  d.querySelectorAll('.cs__hero .wrap > *').forEach((el, i) => enter(el, { translate: '0 26px' }, i * 70));
+  enter(d.querySelector('.cs__facts'), { translate: '-30px 0' }, 380);
+  d.querySelectorAll('.cs__block').forEach((el, i) => enter(el, { translate: '0 30px' }, 420 + Math.min(i, 4) * 90));
+  d.querySelectorAll('.cs__shots li').forEach((el, i) => enter(el, { translate: '0 40px' }, 700 + i * 100));
+}
+
+/* Add the new behaviour to whatever page is in the frame */
+function dress() {
+  const d = doc();
+  const style = d.createElement('style');
+  style.textContent = `
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    .btn:active { transform: scale(.96) !important; }`;
+  d.head.append(style);
+  d.addEventListener('click', e => {
+    if (e.target.closest('button[aria-label^="Theme:"]')) { e.preventDefault(); e.stopPropagation(); wipe(); }
+  }, true);
+
+  // While scrolling by hand, each block plays once.
+  const plays = new Map();
+  HEADS.forEach(id => { const el = d.querySelector(`#${id} .section__head`); if (el) plays.set(el, () => heading(d.getElementById(id))); });
+  [['.contact__grid', contact], ['.footer__giant', footer]].forEach(([sel, fn]) => { const el = d.querySelector(sel); if (el) plays.set(el, fn); });
+  const io = new (win().IntersectionObserver)(entries => entries.forEach(en => {
+    if (en.isIntersecting) { plays.get(en.target)(); io.unobserve(en.target); }
+  }), { threshold: 0.25 });
+  plays.forEach((fn, el) => io.observe(el));
+  return io;
+}
+
+let observer;
+async function open(path, ready) {
+  if (win().location.pathname !== path || !doc().querySelector(ready)) {
+    await new Promise(r => { frame.addEventListener('load', r, { once: true }); frame.src = path; });
+  }
+  for (let i = 0; i < 60 && !doc().querySelector(ready); i++) await wait(50);
+  await wait(60);
+  if (!doc().documentElement.dataset.dressed) { doc().documentElement.dataset.dressed = '1'; observer = dress(); }
+}
+const jump = (sel, block = 'start') => { observer && observer.disconnect(); doc().querySelector(sel).scrollIntoView({ behavior: 'instant', block }); };
+
+const demos = {
+  async headings() {
+    note.textContent = 'Teen tirchi lines side se aati hain, phir heading neeche se uthti hai.';
+    await open('/', '#skills');
+    jump('#skills'); heading(doc().getElementById('skills'));
+  },
+  async contact() {
+    note.textContent = 'Likhai upar aati hai, social icons ek ek kar ke, aur card neeche se.';
+    await open('/', '#contact');
+    jump('#contact'); contact();
+  },
+  async footer() {
+    note.textContent = 'Bara naam logo ke tirche angle mein khulta hai.';
+    await open('/', '.footer__giant');
+    jump('.footer', 'end'); footer();
+  },
+  async theme() {
+    note.textContent = 'Naya theme tircha sweep ho kar aata hai. Upar wala theme button bhi aise hi chalega.';
+    await open('/', '#about');
+    jump('#about'); // the contact band looks the same in both themes, so show another section
+    await wait(250);
+    wipe();
+  },
+  async project() {
+    note.textContent = 'Page khulte hi title, details aur screenshots bari bari aate hain.';
+    await open('/projects/resomity/', '.cs__hero');
+    win().scrollTo({ top: 0, behavior: 'instant' }); project();
+  },
+  async press() {
+    note.textContent = 'Har button dabane par ek jaisa thora sa chhota hota hai.';
+    await open('/', '#experience .btn');
+    jump('#experience .section__actions', 'center');
+    await wait(400);
+    for (const b of doc().querySelectorAll('#experience .section__actions .btn')) {
+      b.animate([{ scale: 1 }, { scale: .9, offset: .5 }, { scale: 1 }], { duration: 450, easing: OUT });
+      await wait(550);
+    }
+  }
+};
+
+const tabs = [...document.querySelectorAll('button[data-d]')];
+tabs.forEach(b => b.onclick = () => {
+  tabs.forEach(t => t.setAttribute('aria-pressed', t === b));
+  demos[b.dataset.d]();
+});
+frame.addEventListener('load', () => open(win().location.pathname, 'main, body'), { once: true });
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { themeSweep } from '../lib/themeSweep';
 
 export type ThemePref = 'dark' | 'light' | 'auto';
 type Applied = 'dark' | 'light';
@@ -15,8 +17,10 @@ const readPref = (): ThemePref => {
   return 'auto';
 };
 
+const resolve = (pref: ThemePref): Applied => (pref === 'auto' ? (systemPrefersLight() ? 'light' : 'dark') : pref);
+
 const apply = (pref: ThemePref) => {
-  const theme: Applied = pref === 'auto' ? (systemPrefersLight() ? 'light' : 'dark') : pref;
+  const theme = resolve(pref);
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B1220' : '#F8FAFC');
 };
@@ -42,6 +46,15 @@ export function useTheme() {
     return () => mq.removeEventListener('change', onChange);
   }, [pref]);
 
-  const cycle = useCallback(() => setPref((p) => order[(order.indexOf(p ?? 'auto') + 1) % order.length]), []);
+  const cycle = useCallback(() => {
+    const next = order[(order.indexOf(pref ?? 'auto') + 1) % order.length];
+    const change = () => {
+      flushSync(() => setPref(next));
+      apply(next);
+    };
+    // Nothing to sweep when the colours stay the same, such as dark to auto on a dark system.
+    if (resolve(next) === document.documentElement.dataset.theme) change();
+    else themeSweep(change);
+  }, [pref]);
   return { pref: pref ?? 'auto', cycle };
 }

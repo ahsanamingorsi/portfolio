@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useReveal } from '../../lib/useReveal';
 
 interface Props {
   id: string;
@@ -14,13 +15,14 @@ interface Props {
  * section's real anchor, the same one the search palette jumps to.
  */
 export function Section({ id, title, lead, tone = 'base', children }: Props) {
+  const head = useReveal<HTMLElement>();
   return (
     <section id={id} className={`section section--${tone}`} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <header className="section__head">
-          <p className="section__path" aria-hidden="true">/{id}</p>
-          <h2 id={`${id}-title`} className="section__title">{title}</h2>
-          {lead && <p className="section__lead">{lead}</p>}
+        <header className="section__head" ref={head}>
+          <p className="section__path" aria-hidden="true" data-rise>/{id}</p>
+          <h2 id={`${id}-title`} className="section__title" data-rise>{title}</h2>
+          {lead && <p className="section__lead" data-rise>{lead}</p>}
         </header>
         {children}
       </div>

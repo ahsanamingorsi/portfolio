@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { sections } from '../../data/navigation';
 import { personal } from '../../data/personal';
 import { Link } from '../../lib/router';
+import { useReveal } from '../../lib/useReveal';
 import { Icon } from '../ui/Icon';
 import { Logo } from '../ui/Logo';
 
@@ -12,6 +13,7 @@ export function Footer() {
   const [year, setYear] = useState(__BUILD_YEAR__);
   useEffect(() => setYear(new Date().getFullYear()), []);
   const giant = useRef<HTMLParagraphElement>(null);
+  const box = useReveal<HTMLDivElement>();
 
   // A blue light follows the pointer across the big name.
   const light = (e: PointerEvent) => {
@@ -28,11 +30,11 @@ export function Footer() {
 
   return (
     <footer className="footer" onPointerMove={light}>
-      <div className="wrap">
-        <p className="footer__giant" ref={giant} aria-hidden="true">
+      <div className="wrap" ref={box}>
+        <p className="footer__giant" ref={giant} aria-hidden="true" data-rise>
           <span>{words.join(' ')}</span> <span>{last}</span>
         </p>
-        <div className="footer__row">
+        <div className="footer__row" data-rise>
           <div className="footer__id">
             <Logo height={36} />
             <div>
@@ -46,7 +48,7 @@ export function Footer() {
             </ul>
           </nav>
         </div>
-        <div className="footer__base">
+        <div className="footer__base" data-rise>
           <p>© {year} {personal.name}. All rights reserved.</p>
           <button type="button" className="footer__up" onClick={() => window.scrollTo({ top: 0 })}>
             Back to top <Icon name="arrowUp" size={15} />

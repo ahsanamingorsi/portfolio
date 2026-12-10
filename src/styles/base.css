@@ -39,10 +39,10 @@ main:focus, section:focus { outline: none; }
   min-height: 46px; padding: 0 1.15rem; border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--card) 70%, transparent);
   font-weight: 600; font-size: 0.94rem; line-height: 1.2; white-space: nowrap; cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+  transition: border-color 0.2s, background-color 0.2s, transform 160ms var(--ease-out);
 }
 .btn:hover { border-color: var(--accent); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(0.97); }
 .btn--primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .btn--primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn--small { min-height: 40px; padding: 0 0.85rem; font-size: 0.86rem; }
@@ -131,6 +131,9 @@ kbd { font-size: 0.7rem; padding: 0.12rem 0.38rem; border-radius: 3px; border: 1
 .tile__caption { position: absolute; inset: auto 0 0 0; padding: 2rem 0.9rem 0.7rem; font-size: 0.82rem; font-weight: 500; color: #F9FAFB; background: linear-gradient(transparent, rgba(11, 18, 32, 0.9)); text-align: left; }
 
 @keyframes fade { from { opacity: 0; } }
+
+/* The theme sweep is drawn by lib/themeSweep.ts, so the default cross-fade is off. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 .page { min-height: 70vh; }
 

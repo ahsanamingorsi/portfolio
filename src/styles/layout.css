@@ -63,6 +63,12 @@
 .section__title { font-size: clamp(1.9rem, 4vw, 2.75rem); max-width: 24ch; }
 .section__lead { color: var(--muted); max-width: 60ch; margin-top: 0.8rem; font-size: 1.05rem; }
 .section__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+/* Heading entrance: the strokes slide in from the side, then the words rise. */
+.section__head > [data-reveal='in'] { transition: opacity 600ms var(--ease-out), translate 600ms var(--ease-out); }
+.section__head > [data-reveal='wait'] { opacity: 0; translate: 0 38px; }
+.section__head > .section__path[data-reveal='wait'] { translate: -70px 0; }
+.section__head > .section__title[data-reveal='in'] { transition-delay: 120ms; }
+.section__head > .section__lead[data-reveal='in'] { transition-delay: 220ms; }
 
 .subsection__head { margin-bottom: 1rem; }
 .subsection__title { font-size: 1.35rem; }
@@ -98,6 +104,16 @@
   .footer__giant { font-size: 13.2vw; }
   .footer__giant span { display: block; }
 }
+/* The name is uncovered along the logo's slant, then the rest follows. */
+.footer__giant[data-reveal='wait'] { opacity: 0; }
+.footer__giant[data-reveal='in'] { animation: footer-name 1100ms var(--ease-out) backwards; }
+@keyframes footer-name {
+  from { clip-path: polygon(-40% 0, -15% 0, -40% 100%, -65% 100%); translate: 0 40px; }
+  to { clip-path: polygon(-40% 0, 165% 0, 140% 100%, -65% 100%); translate: 0 0; }
+}
+:is(.footer__row, .footer__base)[data-reveal='wait'] { opacity: 0; translate: 0 20px; }
+.footer__row[data-reveal='in'] { transition: opacity 600ms var(--ease-out) 350ms, translate 600ms var(--ease-out) 350ms; }
+.footer__base[data-reveal='in'] { transition: opacity 600ms var(--ease-out) 450ms, translate 600ms var(--ease-out) 450ms; }
 /* Room for the floating back-to-top button. */
 @media (max-width: 640px) { .footer { padding-bottom: 4.75rem; } }
 @media (max-width: 520px) { .footer__row { flex-direction: column; align-items: flex-start; } }

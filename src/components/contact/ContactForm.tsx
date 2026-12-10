@@ -72,7 +72,7 @@ export function ContactForm() {
     errors[key] && <p className="mfield__error" id={`cf-${key}-err`}><Icon name="alert" size={14} /> {errors[key]}</p>;
 
   return (
-    <div className="post">
+    <div className="post" data-rise>
       <form className={`mcard ${sent ? 'is-sent' : ''}`} ref={form} onSubmit={onSubmit} onPointerMove={glow} noValidate aria-label="Contact form">
         <div className="mcard__who">
           <span className="mcard__face"><Img image={images.profile} alt="" sizes="58px" /><i aria-hidden="true" /></span>
