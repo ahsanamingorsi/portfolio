@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ahsan Amin Gorsi - Resume</title>
+<style>
+@font-face { font-family: Inter; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 9.1pt/1.38 Inter, Arial, sans-serif; color: #1F2937; background: #fff; }
+a { color: inherit; text-decoration: none; }
+.page { width: 210mm; height: 297mm; overflow: hidden; padding: 10mm 14mm 8mm; display: flex; flex-direction: column; gap: 3.2mm; }
+
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; padding-bottom: 3.5mm; border-bottom: 1.6pt solid #2563EB; }
+h1 { font-size: 25pt; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #0B1220; }
+.role { margin-top: 1.2mm; font-size: 11.5pt; font-weight: 700; color: #2563EB; }
+.contact { margin-top: 2.2mm; font-size: 8.6pt; color: #374151; }
+.contact p { display: flex; flex-wrap: wrap; gap: 0 4.5mm; }
+.logo { width: 21mm; flex: none; fill: #2563EB; }
+
+h2 { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.8mm; font-size: 9pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #0B1220; }
+h2::before { content: ''; width: 5mm; height: 3.2mm; background: #2563EB; clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
+h2::after { content: ''; flex: 1; height: 0.6pt; background: #D6DEEC; }
+h3 { font-size: 9.8pt; font-weight: 700; color: #0B1220; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.when { flex: none; font-size: 8.4pt; font-weight: 600; color: #4B5563; font-variant-numeric: tabular-nums; }
+ul { list-style: none; margin-top: 0.7mm; }
+li { position: relative; padding-left: 3.6mm; }
+li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 1.8mm; height: 1.3mm; background: #2563EB; clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
+.item + .item { margin-top: 2.2mm; }
+.tech { font-weight: 500; color: #2563EB; font-size: 8.4pt; }
+
+.skills { display: grid; grid-template-columns: 38mm 1fr; gap: 0.6mm 3mm; }
+.skills dt { font-weight: 700; color: #0B1220; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.small .item + .item { margin-top: 1.4mm; }
+.small h3 { font-size: 9.1pt; }
+.small p { font-size: 8.6pt; color: #4B5563; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <div>
+      <h1>Ahsan Amin Gorsi</h1>
+      <p class="role">Software Developer · Founder of Resomity</p>
+      <div class="contact">
+        <p><span>Kotli, AJK</span><a href="mailto:ahsanamingorsi@gmail.com">ahsanamingorsi@gmail.com</a><a href="tel:+923495473628">+92 349 5473628</a></p>
+        <p><a href="https://ahsanamingorsi.com">ahsanamingorsi.com</a><a href="https://github.com/ahsanamingorsi">github.com/ahsanamingorsi</a><a href="https://www.linkedin.com/in/ahsanamingorsi/">linkedin.com/in/ahsanamingorsi</a></p>
+      </div>
+    </div>
+    <svg class="logo" viewBox="0 0 514 457" aria-hidden="true"><path d="M292 0L0 442.4L165 388.7L278 343L199.8 455.4L282 454.7L426.8 251.4L450.7 221.4L383 220.3L364 223.1L154 344.6L293 147L322 183.5L422.7 183.4ZM469 251.1L329 455.5L413 456.2L426 452.7L433.3 445.4L509.3 338.4L513.7 327.4L512.4 315.4Z"/></svg>
+  </header>
+
+  <section>
+    <h2>Profile</h2>
+    <p>Computer Science student from Kotli who builds web, desktop and mobile apps with C# and .NET, from the database to the screens people use. Founder of Resomity, a platform where students and teachers share study resources. Open to internships and collaborations.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Backend</dt><dd>C#, ASP.NET Core Web API, ASP.NET MVC, Entity Framework Core, REST APIs</dd>
+      <dt>Frontend</dt><dd>Angular, JavaScript, HTML, CSS, Bootstrap</dd>
+      <dt>Mobile and desktop</dt><dd>.NET MAUI, Blazor Hybrid, WinForms</dd>
+      <dt>Database</dt><dd>SQL Server, SQLite</dd>
+      <dt>Tools and practices</dt><dd>Git, GitHub, Visual Studio, VS Code, Clean Architecture</dd>
+      <dt>Design</dt><dd>UI design, posters, social media graphics, event branding</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="row"><h3>Founder and Developer, <a href="https://resomity.com">Resomity</a></h3><span class="when">2025 – Present</span></div>
+      <ul>
+        <li>Built the first version with ASP.NET MVC and C#, with user profiles, file management and a points system.</li>
+        <li>Developing the new MVP with Angular, ASP.NET Core Web API and SQL Server; launching 30 December 2026.</li>
+        <li>Plan the product, design the interface and write the code.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Graphic Designer, SOCTECH Society, University of Kotli</h3><span class="when">2024 – Present</span></div>
+      <ul>
+        <li>Design posters, social media graphics and event visuals for university technology events such as EIC 25.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/ahsanamingorsi/Life-OS">Life OS</a> <span class="tech">· C#, .NET MAUI Blazor Hybrid, SQLite</span></h3><span class="when">Released 2026</span></div>
+      <ul><li>Planner for tasks, projects, studies and goals on Windows and Android, with phone–PC sync and data backup.</li></ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3><a href="https://ahsanamingorsi.github.io/AskPaperGen/">AskPaperGen</a> <span class="tech">· HTML, CSS, JavaScript</span></h3><span class="when">Live</span></div>
+      <ul><li>Exam paper maker for teachers with templates, Urdu right-to-left text, live A4 preview and PDF export; works offline.</li></ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3>Monivo <span class="tech">· C#, .NET MAUI, MVVM, SQLite</span></h3><span class="when">In development</span></div>
+      <ul><li>Offline-first Android money manager with budgets, reports, loans and savings goals.</li></ul>
+    </div>
+    <div class="item">
+      <div class="row"><h3><a href="https://github.com/ahsanamingorsi/FlixSan">FlixSan</a> <span class="tech">· ASP.NET Core MVC, EF Core, SQL Server</span></h3><span class="when">2025</span></div>
+      <ul><li>Movie catalogue with search, category filter and an admin area to add, edit and delete entries.</li></ul>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="small">
+      <h2>Education</h2>
+      <div class="item"><h3>BS Computer Science</h3><p>University of Kotli, AJK · 2023–2027</p></div>
+      <div class="item"><h3>Intermediate in Computer Science</h3><p>Allama Iqbal College Seri · 2021–2023</p></div>
+      <div class="item"><h3>Matric in Science</h3><p>Allama Iqbal College Seri · 2019–2021</p></div>
+    </section>
+    <section class="small">
+      <h2>Awards and certificates</h2>
+      <div class="item"><h3>Best Management and Content Creation</h3><p>EIC 25, University of Kotli AJK · 2025</p></div>
+      <div class="item"><h3>Certificate of Appreciation</h3><p>Graphics and creative design, Entrepreneurial Gala · 2026</p></div>
+      <div class="item"><h3>C# .NET MVC Web Development</h3><p>Certificate</p></div>
+      <div class="item"><h3>Web Development Course</h3><p>MCI Kotli</p></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Activities</h2>
+    <ul>
+      <li>Content creator: short videos about coding, with 2,900+ followers across social platforms.</li>
+      <li>Took part in the NaSCon 2026 hackathon; media team member at the 2nd Startup and Entrepreneurship Conference (2024).</li>
+      <li>Languages: Urdu, English.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

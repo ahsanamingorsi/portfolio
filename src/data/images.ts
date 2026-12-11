@@ -80,6 +80,6 @@ export const images = {
   },
   resumePreview: {
     original: 'images/optimized/resume-preview-1100.webp',
-    width: 1100, height: 1556, alt: 'Preview of the one-page CV of Ahsan Amin',
+    width: 1100, height: 1556, alt: 'Preview of the one-page CV of Ahsan Amin Gorsi',
   },
 } satisfies Record<string, ImageAsset>;

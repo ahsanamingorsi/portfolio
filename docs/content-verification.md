@@ -28,7 +28,6 @@ Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 
 - Screenshots for Monivo and FlixSan; a product screenshot for Acadivo (an event photo is used).
 - Images, dates and verification links for the C# .NET MVC certificate (issuer too) and the MCI Kotli course.
-- The CV still says "Ahsan Amin", uses `linkedin.com/in/ahsan-amin-gorsi`, and describes the exam paper tool as ASP.NET MVC and FlixSan as using external APIs.
 
 ## Naming note
 
