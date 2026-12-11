@@ -1,16 +1,51 @@
 /* ---------- Experience ---------- */
 .journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.journey .subsection { position: sticky; top: calc(var(--header-h) + 1.5rem); }
-.journey .section__actions { margin-top: 1rem; }
+.journey .resume { position: sticky; top: calc(var(--header-h) + 1.5rem); }
 @media (max-width: 900px) {
   .journey { grid-template-columns: 1fr; }
-  .journey .subsection { position: static; max-width: 340px; }
+  .journey .resume { position: relative; top: 0; max-width: 340px; }
 }
 
 /* ---------- Resume ---------- */
-.resume__preview { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow); }
-.resume__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.resume__preview span { position: absolute; right: 0.7rem; bottom: 0.7rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); background: #0B1220; color: #F9FAFB; font: 500 0.74rem var(--font-mono); }
+/* A deep blue card in both themes, like the founder card beside it. */
+.resume { isolation: isolate; overflow: hidden; padding: 24px; border-radius: 24px; color: #fff; background: linear-gradient(165deg, #1E3A9F, #14226A 45%, #0A1128); box-shadow: 0 40px 60px -34px rgba(2, 6, 28, 0.9); }
+.resume::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(123.4deg, transparent 0 70px, rgba(255, 255, 255, 0.05) 70px 100px); }
+.resume__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.resume__title { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.resume__who { margin-top: 4px; font-size: 0.86rem; color: #C7D6FF; }
+.resume__chip { position: relative; isolation: isolate; flex: none; margin-right: 6px; padding: 4px 12px; font-size: 0.72rem; font-weight: 800; color: #06142B; }
+.resume__chip::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: #5EEAD4; transform: skewX(var(--slant)); }
+
+/* The CV as two sheets of paper; the front one straightens and lifts on hover. */
+.resume__papers { position: relative; display: block; width: min(100%, 250px); margin: 30px auto 28px; aspect-ratio: 210 / 260; }
+.resume__sheet { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 24px 34px -14px rgba(2, 6, 28, 0.75); transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out); }
+.resume__sheet--back { rotate: 7deg; translate: 12px 4px; background: #BFD0FF; }
+.resume__sheet--back::after { content: ''; position: absolute; inset: 22px 20px; background: repeating-linear-gradient(rgba(20, 34, 106, 0.28) 0 6px, transparent 6px 18px); }
+.resume__sheet--front { rotate: -4deg; }
+.resume__sheet--front img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.resume__sheet--front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.7) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat; transition: background-position 700ms ease; }
+.resume__open { position: absolute; left: 50%; bottom: -12px; z-index: 1; translate: -50% 0; display: inline-flex; align-items: center; gap: 0.3rem; padding: 7px 14px; border-radius: 99px; background: #0A1128; border: 1px solid rgba(255, 255, 255, 0.28); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+
+.resume__btns { display: flex; gap: 14px; padding-inline: 10px; }
+.resume__btn { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 18px; font-size: 0.9rem; font-weight: 800; white-space: nowrap; transition: transform 160ms var(--ease-out); }
+.resume__btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 4px; transform: skewX(var(--slant)); transition: background-color 200ms ease; }
+.resume__btn--main { flex: 1; color: #06142B; }
+.resume__btn--main::before { border-color: #5EEAD4; background: #5EEAD4; }
+.resume__btn:active { transform: scale(0.97); }
+.resume__btn svg { transition: translate 250ms var(--ease-out); }
+.resume :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .resume__papers:hover .resume__sheet--front { rotate: 0deg; translate: 0 -10px; }
+  .resume__papers:hover .resume__sheet--back { rotate: 12deg; translate: 24px 4px; }
+  .resume__papers:hover .resume__sheet--front::after { background-position: -40% 0; }
+  .resume__btn:hover::before { background-color: rgba(255, 255, 255, 0.16); }
+  .resume__btn--main:hover::before { background-color: #8BF3E2; }
+  .resume__btn--main:hover svg { translate: 0 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resume__sheet, .resume__sheet--front::after, .resume__btn svg { transition: none; }
+}
 
 /* ---------- Case study ---------- */
 .cs__hero { position: relative; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4rem); background: var(--bg-2); border-bottom: 1px solid var(--border); }

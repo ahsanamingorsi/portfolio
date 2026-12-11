@@ -3,21 +3,36 @@ import { personal } from '../../data/personal';
 import { asset } from '../../lib/site';
 import { Icon } from '../ui/Icon';
 import { Img } from '../ui/Img';
-import { SubSection } from '../ui/SubSection';
 
 export function Resume() {
   const cv = asset(personal.cvPath);
 
   return (
-    <SubSection id="resume" title="Resume" lead="The one-page CV.">
-      <a className="resume__preview" href={cv} target="_blank" rel="noopener" aria-label="Open the CV as a PDF in a new tab">
-        <Img image={images.resumePreview} sizes="(max-width: 900px) 92vw, 340px" />
-        <span>PDF, 1 page <Icon name="arrowUpRight" size={14} /></span>
-      </a>
-      <div className="section__actions">
-        <a className="btn btn--primary" href={cv} target="_blank" rel="noopener"><Icon name="eye" size={16} /> View CV</a>
-        <a className="btn" href={cv} download={personal.cvFileName}><Icon name="download" size={16} /> Download CV</a>
+    <div id="resume" className="resume" role="region" aria-labelledby="resume-title">
+      <div className="resume__head">
+        <div>
+          <h3 id="resume-title" className="resume__title">My resume</h3>
+          <p className="resume__who">{personal.name} · Software Developer</p>
+        </div>
+        <span className="resume__chip">PDF</span>
       </div>
-    </SubSection>
+
+      <a className="resume__papers" href={cv} target="_blank" rel="noopener" aria-label="Open the resume as a PDF in a new tab">
+        <span className="resume__sheet resume__sheet--back" />
+        <span className="resume__sheet resume__sheet--front">
+          <Img image={images.resumePreview} sizes="250px" />
+        </span>
+        <span className="resume__open">1 page · Open <Icon name="arrowUpRight" size={13} /></span>
+      </a>
+
+      <div className="resume__btns">
+        <a className="resume__btn resume__btn--main" href={cv} download={personal.cvFileName}>
+          Download CV <Icon name="download" size={17} />
+        </a>
+        <a className="resume__btn" href={cv} target="_blank" rel="noopener">
+          View<span className="sr-only"> resume (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
   );
 }

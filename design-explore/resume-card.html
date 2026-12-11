@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume card preview</title>
+<style>
+*{margin:0;padding:0}
+html,body{height:100%;background:#0B1220}
+iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<!-- The real site, with only the Resume card swapped for the new design. -->
+<iframe id="site" src="/#experience" title="Portfolio with the new resume card"></iframe>
+
+<script>
+const frame = document.getElementById('site');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const css = `
+#resume { padding: 0; }
+.rcard { position: relative; isolation: isolate; overflow: hidden; padding: 24px; border-radius: 24px; color: #fff; background: linear-gradient(165deg, #1E3A9F, #14226A 45%, #0A1128); box-shadow: 0 40px 60px -34px rgba(2, 6, 28, .9); }
+.rcard::before { content: ''; position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(123.4deg, transparent 0 70px, rgba(255,255,255,.05) 70px 100px); }
+.rcard__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.rcard h3 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+.rcard__who { margin-top: 4px; font-size: .86rem; color: #C7D6FF; }
+.rcard__chip { position: relative; isolation: isolate; flex: none; margin-right: 6px; padding: 4px 12px; font-size: .72rem; font-weight: 800; color: #06142B; }
+.rcard__chip::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 3px; background: #5EEAD4; transform: skewX(var(--slant)); }
+
+.rcard__papers { position: relative; display: block; width: min(100%, 250px); margin: 30px auto 28px; aspect-ratio: 210 / 260; }
+.sheet { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 24px 34px -14px rgba(2, 6, 28, .75); transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out); }
+.sheet--back { rotate: 7deg; translate: 12px 4px; background: #BFD0FF; }
+.sheet--back::after { content: ''; position: absolute; inset: 22px 20px; background: repeating-linear-gradient(rgba(20,34,106,.28) 0 6px, transparent 6px 18px); }
+.sheet--front { rotate: -4deg; }
+.sheet--front img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sheet--front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%) 130% 0 / 300% 100% no-repeat; transition: background-position 700ms ease; }
+.rcard__open { position: absolute; left: 50%; bottom: -12px; z-index: 1; translate: -50% 0; padding: 7px 14px; border-radius: 99px; background: #0A1128; border: 1px solid rgba(255,255,255,.28); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+
+.rcard__btns { display: flex; gap: 14px; padding-inline: 10px; }
+.rbtn { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 18px; font-size: .9rem; font-weight: 800; white-space: nowrap; transition: transform 160ms var(--ease-out); }
+.rbtn::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1.5px solid rgba(255,255,255,.55); border-radius: 4px; transform: skewX(var(--slant)); transition: background-color 200ms ease; }
+.rbtn--main { flex: 1; color: #06142B; }
+.rbtn--main::before { border-color: #5EEAD4; background: #5EEAD4; }
+.rbtn:active { transform: scale(.96); }
+.rbtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate 250ms var(--ease-out); }
+.rcard :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .rcard__papers:hover .sheet--front { rotate: 0deg; translate: 0 -10px; }
+  .rcard__papers:hover .sheet--back { rotate: 12deg; translate: 24px 4px; }
+  .rcard__papers:hover .sheet--front::after { background-position: -40% 0; }
+  .rbtn:hover::before { background-color: rgba(255,255,255,.16); }
+  .rbtn--main:hover::before { background-color: #8BF3E2; }
+  .rbtn--main:hover svg { translate: 0 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet--front::after, .rbtn svg { transition: none; } }
+`;
+
+async function dress() {
+  const d = frame.contentDocument;
+  for (let i = 0; i < 100 && !d.querySelector('#resume img'); i++) await wait(50);
+  const box = d.getElementById('resume');
+  const link = box.querySelector('a').href;
+  const img = box.querySelector('img').cloneNode();
+  img.loading = 'eager';
+
+  d.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+  box.innerHTML = `
+  <div class="rcard">
+    <div class="rcard__head">
+      <div><h3>My resume</h3><p class="rcard__who">Ahsan Amin Gorsi · Software Developer</p></div>
+      <span class="rcard__chip">PDF</span>
+    </div>
+    <a class="rcard__papers" href="${link}" target="_blank" rel="noopener" aria-label="Open the resume in a new tab">
+      <span class="sheet sheet--back"></span>
+      <span class="sheet sheet--front"></span>
+      <span class="rcard__open">1 page · Open ↗</span>
+    </a>
+    <div class="rcard__btns">
+      <a class="rbtn rbtn--main" href="${link}" download="Ahsan Amin - Resume.pdf">Download CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg></a>
+      <a class="rbtn" href="${link}" target="_blank" rel="noopener">View</a>
+    </div>
+  </div>`;
+  box.querySelector('.sheet--front').append(img);
+
+  // On a wide screen the card stays in view while the timeline scrolls.
+  const win = frame.contentWindow;
+  let column = box;
+  while (column.parentElement && win.getComputedStyle(column.parentElement).display !== 'grid') column = column.parentElement;
+  const stick = () => Object.assign(column.style, win.innerWidth > 900 ? { position: 'sticky', top: '100px', alignSelf: 'start' } : { position: '', top: '', alignSelf: '' });
+  stick();
+  win.addEventListener('resize', stick);
+
+  await wait(300);
+  (win.innerWidth > 900 ? d.getElementById('experience') : box).scrollIntoView({ behavior: 'instant' });
+  if (win.innerWidth > 900) win.scrollBy({ top: 130, behavior: 'instant' });
+}
+frame.addEventListener('load', dress, { once: true });
+</script>
+</body>
+</html>
