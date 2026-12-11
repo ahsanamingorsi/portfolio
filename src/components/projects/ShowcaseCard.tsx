@@ -65,9 +65,11 @@ export function ShowcaseCard({ project, showcase }: { project: Project; showcase
         <ul className="rs__features" aria-label="Key features">
           {showcase.features.map((f) => <li key={f.label}><i><Glyph name={f.icon} /></i>{f.label}</li>)}
         </ul>
-        <ul className="rs__stack" aria-label="Technology stack">
-          {project.stack.map((t) => <li key={t}>{t}</li>)}
-        </ul>
+        {project.stack.length > 0 && (
+          <ul className="rs__stack" aria-label="Technology stack">
+            {project.stack.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        )}
         <div className="rs__actions">
           <Link to={projectPath(project.slug)} className="rs__cta">
             Explore {project.title} <Icon name="arrowRight" size={15} />

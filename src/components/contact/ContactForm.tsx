@@ -84,7 +84,7 @@ export function ContactForm() {
     <div className="post" data-rise>
       <form className={`mcard ${sent ? 'is-sent' : ''}`} ref={form} onSubmit={onSubmit} onPointerMove={glow} noValidate aria-label="Contact form">
         <div className="mcard__who">
-          <span className="mcard__face"><Img image={images.profile} alt="" sizes="58px" /><i aria-hidden="true" /></span>
+          <span className="mcard__face"><Img image={images.aboutPortrait} alt="" sizes="58px" /><i aria-hidden="true" /></span>
           <div>
             <h3>Send me a message</h3>
             <p>It comes straight to Ahsan</p>

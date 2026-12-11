@@ -10,6 +10,10 @@ export const images = {
     original: 'source/images/profile-2026.webp', slug: 'profile', widths: [480, 960],
     width: 960, height: 960, alt: 'Portrait of Ahsan Amin Gorsi in a navy blazer',
   },
+  aboutPortrait: {
+    original: 'source/images/profile-about-2026.webp', slug: 'profile-about', widths: [480, 960],
+    width: 1598, height: 2000, alt: 'Portrait of Ahsan Amin Gorsi in a navy blazer and white shirt',
+  },
   galaPortrait: {
     original: 'source/images/gala-2026-portrait.jpg', slug: 'gala-2026-portrait', widths: [640, 1068],
     width: 1068, height: 1600, alt: 'Ahsan Amin Gorsi in front of the Entrepreneurial Gala 2026 screen',

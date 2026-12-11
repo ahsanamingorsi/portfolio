@@ -42,7 +42,7 @@
 .mcard.is-sent { visibility: hidden; opacity: 0; scale: 0.92; translate: 0 -30px; }
 .mcard__who { display: flex; align-items: center; gap: 0.9rem; }
 .mcard__face { position: relative; flex: none; }
-.mcard__face img { width: 58px; height: 58px; padding: 2px; border: 2px solid #5EEAD4; border-radius: 50%; object-fit: cover; }
+.mcard__face img { width: 58px; height: 58px; padding: 2px; border: 2px solid #5EEAD4; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .mcard__face i { position: absolute; right: 2px; bottom: 2px; width: 13px; height: 13px; border: 2.5px solid #0A1128; border-radius: 50%; background: #34D399; }
 .mcard__who h3 { font-size: 1.3rem; letter-spacing: -0.025em; line-height: 1.25; }
 .mcard__who p { font-size: 0.85rem; color: #9FB0D8; }

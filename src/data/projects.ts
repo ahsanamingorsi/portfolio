@@ -33,7 +33,7 @@ export const projects: Project[] = [
     liveUrl: 'https://resomity.com',
     liveLabel: 'Visit resomity.com',
     launch: { at: '2026-12-30T00:00:00+05:00', liveNote: 'Now live at resomity.com.' },
-    stack: ['Angular', 'ASP.NET Core Web API', 'SQL Server', 'C#', 'ASP.NET MVC (first build)'],
+    stack: [],
     year: 2025,
     cover: images.resomityHome,
     screenshots: [images.resomityHome, images.resomityDashboard, images.resomityDashboardLight],
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     caseStudy: {
       overview: [
         'Resomity is an educational resource-sharing platform. Students and teachers upload academic materials, and others can find, view and download them.',
-        'I founded it in 2025 and built the first version with ASP.NET MVC and C#, with user profiles, file management and a points system. The current work is an MVP with an Angular client, an ASP.NET Core Web API and SQL Server.',
+        'I founded it in 2025 and built the first version, with user profiles, file management and a points system. The current work is the MVP.',
       ],
       problem:
         'Notes, slides, books and past papers are hard to find in one place when a student needs them.',
@@ -68,14 +68,6 @@ export const projects: Project[] = [
         'File management for uploads',
         'Resource viewing and downloading',
       ],
-      architecture: {
-        caption: 'Planned architecture for the MVP',
-        nodes: [
-          { label: 'Angular client', detail: 'Browsing, upload and account screens' },
-          { label: 'ASP.NET Core Web API', detail: 'Accounts, resources and file handling' },
-          { label: 'SQL Server', detail: 'Users, resources and metadata' },
-        ],
-      },
       challenges: [],
       lessons: [],
     },

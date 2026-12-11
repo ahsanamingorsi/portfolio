@@ -39,7 +39,7 @@ export const personal = {
   heroTech: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'Angular', 'JavaScript', 'Git'],
 
   about: {
-    image: images.profile,
+    image: images.aboutPortrait,
     greeting: 'Hello, I’m Ahsan',
     intro:
       'A Computer Science student from Kotli, AJK. I enjoy software most when it turns an idea into something people can actually use.',

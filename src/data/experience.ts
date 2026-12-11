@@ -9,9 +9,9 @@ export const experience: ExperienceEntry[] = [
     organisation: 'Resomity',
     summary: 'Building an educational platform for sharing study resources.',
     points: [
-      'Built the first version with ASP.NET MVC and C#.',
+      'Built the first version.',
       'Implemented user profiles, file management and a points system.',
-      'Now developing the MVP with Angular, ASP.NET Core Web API and SQL Server.',
+      'Now developing the MVP.',
     ],
   },
   {

@@ -12,6 +12,7 @@ const OUT = 'public/images/optimized';
 /** [original filename, output slug, widths, optional crop {left, top, width, height}] */
 const jobs = [
   ['profile-2026.webp', 'profile', [480, 960]],
+  ['profile-about-2026.webp', 'profile-about', [480, 960]],
   ['gala-2026-portrait.jpg', 'gala-2026-portrait', [640, 1068]],
   ['Award.jpeg', 'eic25-award', [640, 1280]],
   ['eic-award-stage.jpg', 'eic25-award-stage', [480]],
@@ -111,7 +112,7 @@ const line = async (text, left, top, size, weight, color) => ({
   }).png().toBuffer(),
   left, top,
 });
-const profile = await sharp(path.join(SRC, 'profile-2026.webp'))
+const profile = await sharp(path.join(SRC, 'profile-about-2026.webp'))
   .resize({ width: 450, height: 630, fit: 'cover', position: 'top' })
   .png()
   .toBuffer();

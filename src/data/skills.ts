@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'HTML', projects: ['askpapergen'] },
       { name: 'CSS', projects: ['askpapergen'] },
       { name: 'JavaScript', projects: ['askpapergen'] },
-      { name: 'Angular', projects: ['resomity'] },
+      { name: 'Angular', projects: [] },
       { name: '.NET MAUI', projects: ['lifeos', 'monivo'] },
       { name: 'Blazor Hybrid', projects: ['lifeos'] },
     ],
@@ -20,16 +20,16 @@ export const skillGroups: SkillGroup[] = [
   {
     category: 'Backend', icon: 'server',
     items: [
-      { name: 'C#', projects: ['resomity', 'lifeos', 'monivo', 'flixsan'] },
-      { name: 'ASP.NET MVC', projects: ['resomity', 'flixsan'] },
-      { name: 'ASP.NET Core Web API', projects: ['resomity'] },
+      { name: 'C#', projects: ['lifeos', 'monivo', 'flixsan'] },
+      { name: 'ASP.NET MVC', projects: ['flixsan'] },
+      { name: 'ASP.NET Core Web API', projects: [] },
       { name: 'Entity Framework Core', projects: ['flixsan'] },
     ],
   },
   {
     category: 'Database', icon: 'database',
     items: [
-      { name: 'SQL Server', projects: ['resomity', 'flixsan'] },
+      { name: 'SQL Server', projects: ['flixsan'] },
       { name: 'SQLite', projects: ['lifeos', 'monivo'] },
     ],
   },
@@ -37,7 +37,7 @@ export const skillGroups: SkillGroup[] = [
     category: 'Architecture and Tools', icon: 'wrench',
     items: [
       { name: 'Clean Architecture', projects: ['monivo'] },
-      { name: 'REST APIs', projects: ['resomity'] },
+      { name: 'REST APIs', projects: [] },
       { name: 'Git', projects: ['lifeos', 'askpapergen', 'flixsan'] },
       { name: 'GitHub', projects: ['lifeos', 'askpapergen', 'flixsan'] },
       { name: 'Visual Studio', projects: [] },
