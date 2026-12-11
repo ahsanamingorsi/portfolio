@@ -15,8 +15,7 @@
 .sbtn::before { content: ''; position: absolute; inset: 0; z-index: -1; border: 1.5px solid rgba(255, 255, 255, 0.55); border-radius: 3px; transform: skewX(var(--slant)); transition: background-color 200ms ease, border-color 200ms ease; }
 .sbtn:active { transform: scale(0.96); }
 
-.contact__socials { display: flex; gap: 0.6rem; margin-top: 2.1rem; }
-.contact__socials li { flex: 0 1 52px; }
+.contact__socials { display: grid; grid-template-columns: repeat(5, minmax(0, 52px)); gap: 0.6rem; margin-top: 2.1rem; }
 .contact__socials a { position: relative; isolation: isolate; display: grid; place-items: center; height: 46px; transition: color 200ms ease, transform 300ms var(--ease-out); }
 .contact__socials a::before { content: ''; position: absolute; inset: 0 6px; z-index: -1; border-radius: 4px; background: rgba(255, 255, 255, 0.14); transform: skewX(var(--slant)); transition: background-color 200ms ease; }
 .contact__where { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.4rem; font-size: 0.88rem; color: #C7D6FF; }
@@ -102,6 +101,10 @@
 .contact__socials li:nth-child(4) { --wait: 520ms; }
 .contact__socials li:nth-child(5) { --wait: 580ms; }
 .contact__socials li:nth-child(6) { --wait: 640ms; }
+.contact__socials li:nth-child(7) { --wait: 700ms; }
+.contact__socials li:nth-child(8) { --wait: 760ms; }
+.contact__socials li:nth-child(9) { --wait: 820ms; }
+.contact__socials li:nth-child(10) { --wait: 880ms; }
 .contact .contact__socials li[data-reveal='wait'] { translate: -24px 36px; }
 .contact .post[data-reveal='wait'] { translate: 0 70px; }
 .contact .post[data-reveal='in'] { transition: opacity 800ms var(--ease-out) 150ms, translate 800ms var(--ease-out) 150ms; }

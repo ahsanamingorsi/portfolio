@@ -26,7 +26,6 @@ Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 
 ## Still missing
 
-- Screenshots for FlixSan.
 - Images, dates and verification links for the C# .NET MVC certificate (issuer too) and the MCI Kotli course.
 
 ## Naming note

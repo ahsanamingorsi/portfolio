@@ -1,5 +1,6 @@
 export type IconName =
   | 'github' | 'linkedin' | 'instagram' | 'youtube' | 'whatsapp' | 'mail' | 'globe' | 'twitter'
+  | 'facebook' | 'tiktok' | 'threads' | 'snapchat'
   | 'arrowRight' | 'arrowUpRight' | 'arrowUp' | 'download' | 'search' | 'sun' | 'moon'
   | 'menu' | 'x' | 'copy' | 'check' | 'code' | 'server' | 'database' | 'layout' | 'palette'
   | 'rocket' | 'wrench' | 'file' | 'award' | 'mapPin' | 'chevronLeft' | 'chevronRight'
@@ -19,7 +20,7 @@ export interface ImageAsset {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'twitter' | 'whatsapp';
+  id: 'github' | 'linkedin' | 'instagram' | 'youtube' | 'twitter' | 'facebook' | 'tiktok' | 'threads' | 'snapchat' | 'whatsapp';
   label: string;
   handle: string;
   url: string;

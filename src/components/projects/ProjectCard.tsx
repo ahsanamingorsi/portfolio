@@ -86,7 +86,8 @@ function Window({ image, place }: { image: ImageAsset; place: 'back' | 'front' }
 /** Screenshots standing as app windows, with buttons to bring one to the front. */
 function Stage({ project }: { project: Project }) {
   const [shown, setShown] = useState(0);
-  const shots = project.screenshots;
+  // A tall phone screen does not suit a desktop window; the project page still shows it.
+  const shots = project.screenshots.filter((s) => s.height / s.width < 1.5);
   const next = shots.length > 1 ? shots[(shown + 1) % shots.length] : undefined;
   return (
     <div className="pc__stage" onPointerMove={lean} onPointerLeave={settle}>

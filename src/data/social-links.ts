@@ -7,6 +7,10 @@ export const socialLinks: SocialLink[] = [
   { id: 'instagram', label: 'Instagram', handle: '@ahsanamingorsi', url: 'https://www.instagram.com/ahsanamingorsi/', icon: 'instagram' },
   { id: 'youtube', label: 'YouTube', handle: '@ahsanamingorsi', url: 'https://www.youtube.com/@ahsanamingorsi', icon: 'youtube' },
   { id: 'twitter', label: 'X', handle: '@ahsanamingorsi', url: 'https://x.com/ahsanamingorsi', icon: 'twitter' },
+  { id: 'facebook', label: 'Facebook', handle: 'ahsanamingorsi', url: 'https://www.facebook.com/ahsanamingorsi', icon: 'facebook' },
+  { id: 'tiktok', label: 'TikTok', handle: '@ahsanamingorsi', url: 'https://www.tiktok.com/@ahsanamingorsi', icon: 'tiktok' },
+  { id: 'threads', label: 'Threads', handle: '@ahsanamingorsi', url: 'https://www.threads.com/@ahsanamingorsi', icon: 'threads' },
+  { id: 'snapchat', label: 'Snapchat', handle: 'ahsanamingorsi', url: 'https://www.snapchat.com/add/ahsanamingorsi', icon: 'snapchat' },
   { id: 'whatsapp', label: 'WhatsApp', handle: 'Send a message', url: personal.whatsappUrl, icon: 'whatsapp' },
 ];
 

@@ -235,8 +235,9 @@ export const projects: Project[] = [
     stack: ['ASP.NET Core MVC', 'C#', 'Entity Framework Core', 'SQL Server', 'Bootstrap'],
     year: 2025,
     repoUrl: 'https://github.com/ahsanamingorsi/FlixSan',
-    screenshots: [],
-    highlights: ['Movie cards with description, rating and category', 'Search by movie name', 'Admin page to add, edit and delete movies'],
+    cover: images.flixsanHome,
+    screenshots: [images.flixsanHome, images.flixsanMovie, images.flixsanAdmin, images.flixsanMobile],
+    shotLabels: ['Home', 'Movie', 'Admin'],
     caseStudy: {
       overview: [
         'FlixSan is a movie catalogue built with ASP.NET Core MVC. Movie details are stored in SQL Server through Entity Framework Core and shown as cards with a rating and category.',

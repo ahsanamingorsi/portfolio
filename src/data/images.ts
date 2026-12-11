@@ -74,6 +74,22 @@ export const images = {
     original: 'source/images/projects/askpapergen-generator.png', slug: 'askpapergen-generator', widths: [640, 1024],
     width: 1024, height: 778, alt: 'AskPaperGen paper editor with a live page preview',
   },
+  flixsanHome: {
+    original: 'source/images/projects/flixsan-home.webp', slug: 'flixsan-home', widths: [640, 1280],
+    width: 1440, height: 1640, alt: 'FlixSan home page with a featured movie, search, categories and movie cards',
+  },
+  flixsanMovie: {
+    original: 'source/images/projects/flixsan-movie.webp', slug: 'flixsan-movie', widths: [640, 1280],
+    width: 1440, height: 1240, alt: 'FlixSan movie page with the rating, description and similar movies',
+  },
+  flixsanAdmin: {
+    original: 'source/images/projects/flixsan-admin.webp', slug: 'flixsan-admin', widths: [640, 1280],
+    width: 1440, height: 1140, alt: 'FlixSan admin panel with the movie list and edit and delete buttons',
+  },
+  flixsanMobile: {
+    original: 'source/images/projects/flixsan-mobile.webp', slug: 'flixsan-mobile', widths: [560],
+    width: 560, height: 1250, alt: 'FlixSan home page on a phone',
+  },
   monivoHome: {
     original: 'source/images/projects/monivo-home.webp', slug: 'monivo-home', widths: [360, 720],
     width: 900, height: 1841, alt: 'Monivo home screen with the available balance and this month’s spending',
