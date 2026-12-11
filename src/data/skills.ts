@@ -13,6 +13,8 @@ export const skillGroups: SkillGroup[] = [
       { name: 'CSS', projects: ['askpapergen'] },
       { name: 'JavaScript', projects: ['askpapergen'] },
       { name: 'Angular', projects: ['resomity'] },
+      { name: '.NET MAUI', projects: ['lifeos', 'monivo'] },
+      { name: 'Blazor Hybrid', projects: ['lifeos'] },
     ],
   },
   {
@@ -26,7 +28,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Database', icon: 'database',
-    items: [{ name: 'SQL Server', projects: ['resomity', 'flixsan'] }],
+    items: [
+      { name: 'SQL Server', projects: ['resomity', 'flixsan'] },
+      { name: 'SQLite', projects: ['lifeos', 'monivo'] },
+    ],
   },
   {
     category: 'Architecture and Tools', icon: 'wrench',

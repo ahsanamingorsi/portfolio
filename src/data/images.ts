@@ -22,10 +22,6 @@ export const images = {
     original: 'source/images/eic-award-stage.jpg', slug: 'eic25-award-stage', widths: [480],
     width: 480, height: 320, alt: 'Ahsan receiving the award on stage at EIC 25',
   },
-  egalaStage: {
-    original: 'source/images/E-Gala 2026.jpeg', slug: 'egala-2026-stage', widths: [640, 1280],
-    width: 1280, height: 854, alt: 'Ahsan standing in front of the Acadivo screen graphic at the Entrepreneurial Gala 2026',
-  },
   egalaCertificate: {
     original: 'source/images/E-Gala 2026 {Apprication Certificate ).jpeg', slug: 'egala-2026-certificate', widths: [640, 1280],
     width: 1280, height: 854, alt: 'Ahsan receiving a certificate of appreciation at the Entrepreneurial Gala 2026',
@@ -77,6 +73,42 @@ export const images = {
   askpapergenEditor: {
     original: 'source/images/projects/askpapergen-generator.png', slug: 'askpapergen-generator', widths: [640, 1024],
     width: 1024, height: 778, alt: 'AskPaperGen paper editor with a live page preview',
+  },
+  monivoHome: {
+    original: 'source/images/projects/monivo-home.webp', slug: 'monivo-home', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo home screen with the available balance and this month’s spending',
+  },
+  monivoHousehold: {
+    original: 'source/images/projects/monivo-household.webp', slug: 'monivo-household', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo household mode with the money left for this month and a daily limit',
+  },
+  monivoAnalytics: {
+    original: 'source/images/projects/monivo-analytics.webp', slug: 'monivo-analytics', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo analytics with total spending, savings rate and insights',
+  },
+  monivoAccounts: {
+    original: 'source/images/projects/monivo-accounts.webp', slug: 'monivo-accounts', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo accounts: cash, mobile wallet and bank balances',
+  },
+  monivoBudgets: {
+    original: 'source/images/projects/monivo-budgets.webp', slug: 'monivo-budgets', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo monthly budgets with progress bars',
+  },
+  monivoBills: {
+    original: 'source/images/projects/monivo-bills.webp', slug: 'monivo-bills', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo list of bills to pay with due dates',
+  },
+  monivoRation: {
+    original: 'source/images/projects/monivo-ration.webp', slug: 'monivo-ration', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo ration shopping list with quantities and prices',
+  },
+  monivoLoans: {
+    original: 'source/images/projects/monivo-loans.webp', slug: 'monivo-loans', widths: [360, 720],
+    width: 900, height: 1841, alt: 'Monivo loans screen showing money lent and the amount still due',
+  },
+  monivoLogo: {
+    original: 'source/images/projects/monivo-logo.png', slug: 'monivo-logo', widths: [128],
+    width: 724, height: 724, alt: 'Monivo logo',
   },
   resumePreview: {
     original: 'images/optimized/resume-preview-1100.webp',

@@ -5,8 +5,8 @@ import { Lightbox } from '../ui/Lightbox';
 import { Section } from '../ui/Section';
 
 /** Resting places on a wide screen: x and y as a part of the table, then the tilt. */
-const scattered = [[-0.37, -0.19, -8], [-0.125, -0.22, 4], [0.13, -0.18, -4], [0.37, -0.22, 7], [-0.27, 0.23, 6], [0.01, 0.22, -6], [0.28, 0.23, 3]];
-const tidy = [[-0.375, -0.22, 0], [-0.125, -0.22, 0], [0.125, -0.22, 0], [0.375, -0.22, 0], [-0.27, 0.25, 0], [0, 0.25, 0], [0.27, 0.25, 0]];
+const scattered = [[-0.31, -0.19, -8], [0, -0.22, 4], [0.31, -0.18, -4], [-0.29, 0.23, 6], [0.01, 0.22, -6], [0.3, 0.23, 3]];
+const tidy = [[-0.3, -0.22, 0], [0, -0.22, 0], [0.3, -0.22, 0], [-0.3, 0.25, 0], [0, 0.25, 0], [0.3, 0.25, 0]];
 
 const items = gallery.map((p) => ({ image: p.image, caption: p.caption }));
 const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, v));

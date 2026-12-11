@@ -13,7 +13,7 @@ Originals are kept under `public/source/` at stable paths. The site shows WebP d
 | `source/images/projects/resomity-dashboard-light.png` | Resomity dashboard, light | Resomity |
 | `source/images/projects/resomity-phone-dark.png` | Resomity on a phone, dark | Resomity card |
 | `source/images/projects/resomity-phone-light.png` | Resomity on a phone, light | Resomity card |
-| `source/images/E-Gala 2026.jpeg` | Acadivo screen graphic (the old name of Resomity) | Gallery |
+| `source/images/E-Gala 2026.jpeg` | Acadivo screen graphic (the old name of Resomity) | Not used |
 | `source/images/E-Gala 2026 {Apprication Certificate ).jpeg` | Receiving a certificate | Achievements viewer, Gallery |
 | `source/images/EIC-25 Team Graphics.jpg` | Graphics team | Gallery |
 | `source/images/SEC MEDIA TEAM 2024.jpg` | Media team poster | Gallery |

@@ -63,7 +63,11 @@ export interface Project {
   /** Shows a countdown until `at`, then marks the project as live by itself. */
   launch?: { at: string; liveNote: string };
   repoUrl?: string;
+  /** Small app logo shown on the card. */
+  logo?: ImageAsset;
   cover?: ImageAsset;
+  /** The screenshots are portrait phone screens, so they are framed as phones. */
+  phoneShots?: boolean;
   /** Shown in the case study gallery. */
   screenshots: ImageAsset[];
   /** Button names for switching screenshots on the home page, in the same order. */

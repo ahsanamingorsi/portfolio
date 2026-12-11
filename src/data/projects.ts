@@ -131,21 +131,26 @@ export const projects: Project[] = [
     slug: 'monivo',
     order: 3,
     title: 'Monivo',
-    summary: 'A personal money management app for tracking income, expenses and financial activity on Android.',
+    summary: 'A money management app for personal and household spending on Android, in English, Urdu and Roman Urdu.',
     categories: ['Mobile', 'Personal tools'],
     status: 'development',
     statusNote: 'In development. There is no public download or repository yet.',
     stack: ['C#', '.NET MAUI', 'MVVM', 'SQLite'],
     year: 2026,
-    screenshots: [],
-    highlights: ['Income and expense entry with a built-in calculator', 'Daily, weekly and monthly budgets', 'Reports with category and spending-trend charts'],
+    logo: images.monivoLogo,
+    cover: images.monivoHome,
+    phoneShots: true,
+    // The card on the home page shows the first three.
+    screenshots: [images.monivoHome, images.monivoHousehold, images.monivoAnalytics, images.monivoAccounts, images.monivoBudgets, images.monivoBills, images.monivoRation, images.monivoLoans],
+    shotLabels: ['Home', 'Household', 'Analytics'],
     caseStudy: {
       overview: [
         'Monivo is an Android, offline-first personal money manager. The finance database stays in the app’s private storage on the device, with no account, cloud service or bank connection.',
+        'It has a personal mode and a household mode for running a home: a monthly amount with a daily spending limit, a ration list, bills, committee installments and staff salaries.',
       ],
       problem:
         'Keeping track of where money comes from and where it goes, without handing financial data to an online service.',
-      audience: ['Individuals managing their own money'],
+      audience: ['Individuals managing their own money', 'People who run a household budget'],
       role: 'Developer.',
       features: [
         'Income and expense entry with a built-in calculator',
@@ -155,6 +160,10 @@ export const projects: Project[] = [
         'Loans with partial repayments, and savings goals',
         'Searchable transaction history',
         'Reminders, and database backup and restore',
+        'Household mode with a monthly amount and a daily spending limit',
+        'Ration list, bills, committee installments and staff salaries',
+        'English, Urdu and Roman Urdu',
+        'Light and dark themes',
       ],
       architecture: {
         caption: 'Layers, following Clean Architecture boundaries',

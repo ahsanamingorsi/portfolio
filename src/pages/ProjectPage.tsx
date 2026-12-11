@@ -89,11 +89,11 @@ export default function ProjectPage({ project }: { project: Project }) {
 
           <Block title="Screenshots">
             {shots.length ? (
-              <ul className="cs__shots">
+              <ul className={`cs__shots ${project.phoneShots ? 'cs__shots--phones' : ''}`}>
                 {shots.map((s, i) => (
                   <li key={s.original}>
                     <button className="tile" onClick={() => setOpen(i)} aria-label={`View image: ${s.alt}`}>
-                      <Img image={s} alt="" sizes="(max-width: 700px) 92vw, 400px" />
+                      <Img image={s} alt="" sizes={project.phoneShots ? '(max-width: 700px) 46vw, 220px' : '(max-width: 700px) 92vw, 400px'} />
                       <span className="tile__caption">{s.alt}</span>
                     </button>
                   </li>

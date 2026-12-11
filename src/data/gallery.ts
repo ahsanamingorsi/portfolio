@@ -3,7 +3,7 @@ import type { GalleryPhoto } from './types';
 
 /**
  * Photos on the Gallery table, in order. The resting places in Gallery.tsx
- * are made for seven; add a place there when you add a photo.
+ * are made for six; add a place there when you add a photo.
  */
 export const gallery: GalleryPhoto[] = [
   { image: images.galaPortrait, tag: 'Event · 2026', caption: 'At the Entrepreneurial Gala' },
@@ -12,5 +12,4 @@ export const gallery: GalleryPhoto[] = [
   { image: images.eicAward, tag: 'Award · 2025', caption: 'EIC 25 award plaque' },
   { image: images.eicAwardStage, tag: 'Award · 2025', caption: 'Receiving the award on stage' },
   { image: images.secMediaTeam, tag: 'Team · 2024', caption: 'SEC 2024 media team' },
-  { image: images.egalaStage, tag: 'Event · 2026', caption: 'On stage at the Entrepreneurial Gala' },
 ];

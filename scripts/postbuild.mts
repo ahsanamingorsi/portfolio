@@ -84,6 +84,29 @@ for (const p of projects) {
   writeFileSync(path.join(dir, 'index.html'), prerender(head(`${p.title} | ${personal.name}`, p.summary, route), route));
 }
 
+// Old project addresses that were shared before a rename still work.
+const renamed: Record<string, string> = { acadivo: 'resomity' };
+for (const [from, to] of Object.entries(renamed)) {
+  const target = projects.find((p) => p.slug === to);
+  if (!target) { problems.push(`projects/${from}/ points to a missing project (${to})`); continue; }
+  const route = projectPath(to);
+  const dir = path.join(DIST, projectPath(from));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(target.title)} | ${esc(personal.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${SITE}${route}">
+<meta http-equiv="refresh" content="0; url=${route}">
+<script>location.replace('${route}' + location.search + location.hash)</script>
+</head>
+<body><p>This page has moved to <a href="${route}">${esc(target.title)}</a>.</p></body>
+</html>
+`);
+}
+
 // 2. 404: left empty on purpose, because the app has to read the real address.
 const noscript = `<noscript><p style="font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1.25rem">This page does not exist. <a href="/" style="color:#3B82F6">Go to the home page</a>.</p></noscript>`;
 writeFileSync(

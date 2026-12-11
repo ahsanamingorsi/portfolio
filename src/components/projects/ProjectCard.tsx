@@ -28,6 +28,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 function Top({ project, index }: Pick<Props, 'project' | 'index'>) {
   return (
     <div className="pc__top">
+      {project.logo && <Img image={project.logo} className="pc__logo" alt="" sizes="52px" />}
       <span className="pc__num" aria-hidden="true">{number(index)}</span>
       <StatusBadge project={project} />
     </div>
@@ -106,6 +107,33 @@ function Stage({ project }: { project: Project }) {
   );
 }
 
+/** Where a phone stands, counted from the one in front. */
+const places = ['front', 'right', 'left'] as const;
+
+/** Three phone screens fanned out, with buttons to bring one to the front. */
+function Phones({ project }: { project: Project }) {
+  const [shown, setShown] = useState(0);
+  const shots = project.screenshots.slice(0, places.length);
+  return (
+    <div className="pc__stage pc__stage--phones" onPointerMove={lean} onPointerLeave={settle}>
+      <Link to={projectPath(project.slug)} className="pc__tilt" tabIndex={-1} aria-hidden="true">
+        {shots.map((s, i) => (
+          <span key={s.original} className={`pc__phone pc__phone--${places[(i - shown + shots.length) % shots.length]}`}>
+            <Img image={s} alt="" sizes="(max-width: 860px) 50vw, 230px" />
+          </span>
+        ))}
+      </Link>
+      <div className="pc__shots" role="group" aria-label={`${project.title} screenshots`}>
+        {shots.map((s, i) => (
+          <button key={s.original} type="button" className="pc__shot" aria-pressed={shown === i} onClick={() => setShown(i)}>
+            {project.shotLabels?.[i] ?? `Screen ${i + 1}`}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Three shapes: a showcase for a project that has one, a row with app windows for
  * projects with screenshots, and a compact card for those without.
@@ -118,7 +146,7 @@ export function ProjectCard({ project, index, flip }: Props) {
   if (cover) {
     return (
       <article className={`pc pc--row ${flip ? 'pc--flip' : ''}`}>
-        <Stage project={project} />
+        {project.phoneShots ? <Phones project={project} /> : <Stage project={project} />}
         <div className="pc__body">
           <Top project={project} index={index} />
           <Title project={project} />

@@ -74,6 +74,10 @@
 .cs__shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; max-width: none; }
 .cs__block:has(.cs__shots) { max-width: none; }
 .cs__shots .tile img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
+.cs__shots--phones { grid-template-columns: repeat(auto-fill, minmax(min(150px, 44%), 1fr)); }
+.cs__shots--phones .tile img { aspect-ratio: 900 / 1841; }
+/* The captions would cover narrow screens; the image viewer still shows them. */
+.cs__shots--phones .tile__caption { display: none; }
 .cs__noshots { aspect-ratio: 16 / 7; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
 .flow ol { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; }
 .flow li { position: relative; flex: 1 1 150px; display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card); font-size: 0.84rem; color: var(--muted); }

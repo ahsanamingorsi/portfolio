@@ -9,7 +9,7 @@ Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 | Life OS: released, Windows and Android, .NET MAUI Blazor Hybrid, SQLite | Public repository and GitHub Releases; screenshots from its `docs/` folder |
 | FlixSan: database-backed MVC app with search, category filter, admin CRUD | Public repository source. No external movie API call was found, so that older claim was removed |
 | AskPaperGen: active, HTML, CSS, JavaScript | Live app and public repository; screenshots from the repository |
-| Monivo: in development, Android, .NET MAUI, SQLite, feature list | README of the local project. Not built or tested here. No public repository |
+| Monivo: in development, Android, .NET MAUI, SQLite, feature list | README of the local project; screenshots and logo supplied by the owner (11 December 2026), including household mode and the three languages. Not built or tested here. No public repository |
 | Gala certificate wording: "graphics and creative design" | Text visible on the certificate photo |
 | Gala issuer: Department of Business Administration | Event banner photo; confirmed by the owner's approval of the plan |
 | Angular, Web API, EF Core, Clean Architecture in skills | Public repositories `leadflow-crm`, `LibraryManagementSystem` |
@@ -26,7 +26,7 @@ Last checked: 29 November 2026. Each item is one edit in `src/data/`.
 
 ## Still missing
 
-- Screenshots for Monivo and FlixSan; a product screenshot for Acadivo (an event photo is used).
+- Screenshots for FlixSan.
 - Images, dates and verification links for the C# .NET MVC certificate (issuer too) and the MCI Kotli course.
 
 ## Naming note

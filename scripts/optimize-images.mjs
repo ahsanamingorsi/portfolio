@@ -29,6 +29,15 @@ const jobs = [
   ['projects/resomity-phone-light.png', 'resomity-phone-light', [423]],
   ['projects/askpapergen-home.png', 'askpapergen-home', [640, 1024]],
   ['projects/askpapergen-generator.png', 'askpapergen-generator', [640, 1024]],
+  ['projects/monivo-home.webp', 'monivo-home', [360, 720]],
+  ['projects/monivo-household.webp', 'monivo-household', [360, 720]],
+  ['projects/monivo-analytics.webp', 'monivo-analytics', [360, 720]],
+  ['projects/monivo-accounts.webp', 'monivo-accounts', [360, 720]],
+  ['projects/monivo-budgets.webp', 'monivo-budgets', [360, 720]],
+  ['projects/monivo-bills.webp', 'monivo-bills', [360, 720]],
+  ['projects/monivo-ration.webp', 'monivo-ration', [360, 720]],
+  ['projects/monivo-loans.webp', 'monivo-loans', [360, 720]],
+  ['projects/monivo-logo.png', 'monivo-logo', [128]],
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -118,9 +127,8 @@ const ogSvg = `
 await sharp(Buffer.from(ogSvg))
   .composite([
     await line('Ahsan Amin Gorsi', 64, 210, 40, 'Bold', '#F9FAFB'),
-    await line('Building software', 64, 296, 66, 'Bold', '#F9FAFB'),
-    await line('that solves', 64, 372, 66, 'Bold', '#F9FAFB'),
-    await line('real problems.', 64, 448, 66, 'Bold', '#3B82F6'),
+    await line('I turn ideas into', 64, 322, 66, 'Bold', '#F9FAFB'),
+    await line('working software.', 64, 408, 66, 'Bold', '#3B82F6'),
     await line('Software Developer  |  Founder  |  BSCS Student', 64, 558, 24, 'Medium', '#94A3B8'),
   ])
   .jpeg({ quality: 86, mozjpeg: true })
