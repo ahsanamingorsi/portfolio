@@ -39,7 +39,7 @@ export const platformCount = counted.length;
 
 /** YouTube Shorts, newest first. */
 export const creatorVideos = [
+  { id: 'myvdFX0GwrY', tag: 'Resomity', title: 'Exam kal hai aur past papers nahi mile?' },
   { id: 'MyCFAk9kuL0', tag: 'Coding', title: 'Stop watching coding tutorials. Start building projects.' },
   { id: 'jypnihLg4q8', tag: 'Day 02', title: 'Stop overthinking, start doing' },
-  { id: 'yk-HZSLmSG8', tag: 'The beginning', title: 'My first video: who am I?' },
 ];

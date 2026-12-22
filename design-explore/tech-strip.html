@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech strip preview</title>
+<style>
+:root {
+  --bg: #0B1220; --bg-2: #111827; --border: #223049; --text: #F9FAFB; --muted: #94A3B8;
+  --accent: #3B82F6; --headline: #60A5FA;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --slant: -33.4deg;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #F8FAFC; --bg-2: #F1F5F9; --border: #DEE5EF; --text: #0B1220; --muted: #475569;
+  --accent: #2563EB; --headline: #2563EB; color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, 'Segoe UI', sans-serif; overflow-x: hidden; }
+.wrap { width: min(1160px, 100% - 2.2rem); margin-inline: auto; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.bar p { font-size: 0.85rem; color: var(--muted); }
+button { font: inherit; cursor: pointer; }
+.toggle { padding: 0.6rem 1rem; border: 1px solid var(--border); border-radius: 7px; background: transparent; color: var(--text); font-size: 0.85rem; white-space: nowrap; }
+
+/* Bottom of the landing page, so the strip is seen in place. */
+.hero { padding-block: clamp(2rem, 7vw, 5rem); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.08; letter-spacing: -0.035em; }
+.hero h1 span { display: block; color: var(--headline); }
+.hero p { margin-top: 1rem; max-width: 30rem; color: var(--muted); line-height: 1.6; }
+
+.label { margin: 0 auto 0.7rem; font: 600 0.72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.old { padding-block: 1.25rem; border-block: 1px solid var(--border); }
+.old ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; list-style: none; }
+.old li { font: 500 0.8rem var(--mono); color: var(--muted); }
+
+/* ---------- New strip ---------- */
+.strip { position: relative; overflow: hidden; background: linear-gradient(100deg, #1E40AF, #2563EB 55%, #1D4ED8); color: #fff; }
+/* Slanted light bands, the same angle as the logo. */
+.strip::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(123.4deg, transparent 0 90px, rgba(255, 255, 255, 0.06) 90px 140px); }
+.strip__view { position: relative; display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.strip__row { display: flex; flex: none; list-style: none; animation: run 42s linear infinite; }
+.strip:hover .strip__row, .strip:focus-within .strip__row, .strip.is-paused .strip__row { animation-play-state: paused; }
+@keyframes run { to { transform: translateX(-100%); } }
+.strip li { display: flex; }
+.tech { display: flex; align-items: center; gap: 1rem; height: 78px; padding-inline: 1.15rem; border: 0; background: transparent; color: #fff; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; transition: color 150ms ease, transform 150ms var(--ease-out); }
+.tech::before { content: ''; width: 9px; height: 22px; background: #5EEAD4; transform: skewX(var(--slant)); transition: width 250ms var(--ease-out); }
+.tech:active { transform: scale(0.97); }
+.tech:focus-visible { outline: 2px solid #fff; outline-offset: -8px; }
+.tech[aria-pressed='true'] { color: #5EEAD4; }
+.tech[aria-pressed='true']::before { width: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .tech:hover { color: #5EEAD4; }
+  .tech:hover::before { width: 20px; }
+}
+
+.proof { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; min-height: 64px; padding-block: 0.9rem; font-size: 0.9rem; color: var(--muted); }
+.proof b { color: var(--text); }
+.proof span { padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.82rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .strip__view { -webkit-mask-image: none; mask-image: none; }
+  .strip__row { animation: none; flex-wrap: wrap; justify-content: center; flex: 1; }
+  .strip__row[aria-hidden='true'] { display: none; }
+  .tech { height: 52px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap bar">
+  <p>Preview · landing page ki technology patti</p>
+  <button class="toggle" id="theme">Light theme</button>
+</div>
+
+<div class="wrap hero">
+  <h1>I turn ideas into <span>working software.</span></h1>
+  <p>I’m a Computer Science student from Kotli, AJK. I build web, desktop and mobile apps with .NET, and I’m creating Resomity.</p>
+</div>
+
+<p class="wrap label">Naya design</p>
+<div class="strip" id="strip">
+  <div class="strip__view" id="view">
+    <ul class="strip__row" aria-label="Technologies I work with"></ul>
+    <ul class="strip__row" aria-hidden="true"></ul>
+  </div>
+</div>
+<div class="wrap proof" id="proof" aria-live="polite">Kisi naam par click karke dekhein.</div>
+<div class="wrap" style="margin-bottom:2.5rem"><button class="toggle" id="motion">Pause motion</button></div>
+
+<p class="wrap label">Abhi site par</p>
+<div class="wrap old" style="margin-bottom:3rem">
+  <ul><li>C#</li><li>ASP.NET Core</li><li>ASP.NET MVC</li><li>SQL Server</li><li>Angular</li><li>JavaScript</li><li>Git</li></ul>
+</div>
+
+<script>
+// Projects per technology, the same as the Skills section.
+const tech = [
+  ['C#', ['Life OS', 'Monivo', 'FlixSan']],
+  ['ASP.NET Core', ['FlixSan']],
+  ['ASP.NET MVC', ['FlixSan']],
+  ['.NET MAUI', ['Life OS', 'Monivo']],
+  ['Blazor', ['Life OS']],
+  ['Angular', []],
+  ['JavaScript', ['AskPaperGen']],
+  ['SQL Server', ['FlixSan']],
+  ['SQLite', ['Life OS', 'Monivo']],
+  ['Entity Framework Core', ['FlixSan']],
+  ['Git', ['Life OS', 'AskPaperGen', 'FlixSan']],
+  ['GitHub', ['Life OS', 'AskPaperGen', 'FlixSan']],
+];
+const [row, copy] = document.querySelectorAll('.strip__row');
+const proof = document.getElementById('proof');
+tech.forEach(([name, used]) => {
+  [row, copy].forEach((list) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tech';
+    b.textContent = name;
+    b.setAttribute('aria-pressed', 'false');
+    if (list === copy) b.tabIndex = -1;
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.tech').forEach((t) => t.setAttribute('aria-pressed', String(t.textContent === name)));
+      proof.innerHTML = `<b>${name}</b>` + (used.length ? ' used in ' + used.map((p) => `<span>${p}</span>`).join('') : ' · an everyday tool in my work') + ' · <em>Asal site par yeh Skills section kholega</em>';
+    });
+    li.append(b);
+    list.append(li);
+  });
+});
+// Keyboard focus must be able to bring a name into view.
+document.getElementById('view').addEventListener('scroll', (e) => { if (!e.target.matches(':focus-within')) e.target.scrollLeft = 0; });
+
+const strip = document.getElementById('strip');
+document.getElementById('motion').addEventListener('click', (e) => {
+  const paused = strip.classList.toggle('is-paused');
+  e.target.textContent = paused ? 'Play motion' : 'Pause motion';
+});
+document.getElementById('theme').addEventListener('click', (e) => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  e.target.textContent = light ? 'Dark theme' : 'Light theme';
+});
+</script>
+</body>
+</html>
